@@ -18,6 +18,16 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
+# Estado persistente para la semilla aleatoria
+if "semilla" not in st.session_state:
+    st.session_state.semilla = 42
+
+def generar_nueva_semilla():
+    st.session_state.semilla = int(np.random.default_rng().integers(1, 99999))
+
+def restaurar_semilla_original():
+    st.session_state.semilla = 42
+
 st.markdown("""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
@@ -26,7 +36,6 @@ st.markdown("""
         font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
-    /* Animaciones suaves */
     @keyframes gradientFlow {
         0% { background-position: 0% 50%; }
         50% { background-position: 100% 50%; }
@@ -38,7 +47,6 @@ st.markdown("""
         100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
 
-    /* Fondo principal vibrante con auras prismáticas y malla */
     .stApp {
         background-color: #060714;
         background-image:
@@ -53,7 +61,6 @@ st.markdown("""
         color: #f8fafc;
     }
 
-    /* Barra lateral con degradado galáctico y borde neón */
     section[data-testid="stSidebar"] {
         background: linear-gradient(180deg, #130f2e 0%, #0b132b 45%, #060919 100%);
         border-right: 2px solid rgba(192, 132, 252, 0.35);
@@ -89,7 +96,6 @@ st.markdown("""
         margin-top: 3px;
     }
 
-    /* Encabezado Hero Multicolor Animado */
     .hero-container {
         position: relative;
         background: linear-gradient(135deg, rgba(24, 18, 56, 0.92) 0%, rgba(15, 23, 58, 0.88) 50%, rgba(17, 36, 56, 0.92) 100%);
@@ -202,7 +208,6 @@ st.markdown("""
         border-radius: 8px;
     }
 
-    /* Tarjetas KPI Multicolor */
     .kpi-card {
         border-radius: 20px;
         padding: 18px 20px;
@@ -277,7 +282,6 @@ st.markdown("""
         color: #e2e8f0;
     }
 
-    /* Pestañas Multicolor Vibrantes */
     .stTabs [data-baseweb="tab-list"] {
         gap: 10px;
         background: linear-gradient(90deg, rgba(19, 15, 46, 0.92), rgba(11, 23, 48, 0.92));
@@ -309,7 +313,6 @@ st.markdown("""
         box-shadow: 0 0 24px rgba(249, 115, 22, 0.55);
     }
 
-    /* Banners de sección por pestaña */
     .tab-banner {
         border-radius: 16px;
         padding: 16px 22px;
@@ -335,7 +338,6 @@ st.markdown("""
         border-left: 6px solid #c084fc;
     }
 
-    /* Caja del Simulador Neón Dinámico */
     .sim-box {
         border-radius: 18px;
         padding: 18px;
@@ -356,7 +358,6 @@ st.markdown("""
         border-radius: 999px;
     }
 
-    /* Tarjetas de Segmento (U5) y Recomendaciones (U6) */
     .seg-card {
         border-radius: 18px;
         padding: 18px 20px;
@@ -399,7 +400,6 @@ st.markdown("""
         margin: 0;
     }
 
-    /* Encabezados de sección degradados */
     .section-header {
         font-family: 'Outfit', sans-serif;
         font-size: 1.5rem;
@@ -412,7 +412,6 @@ st.markdown("""
         margin: 6px 0 18px 0;
     }
 
-    /* Marco brillante para las gráficas */
     div[data-testid="stPyplot"] {
         border: 1.5px solid rgba(192, 132, 252, 0.38);
         border-radius: 18px;
@@ -422,7 +421,22 @@ st.markdown("""
         padding: 8px;
     }
 
-    /* Botón de descarga con gradiente neón animado */
+    /* Botones de la barra lateral estilizados */
+    section[data-testid="stSidebar"] div.stButton > button {
+        background: linear-gradient(90deg, rgba(168, 85, 247, 0.28), rgba(34, 211, 238, 0.25)) !important;
+        color: #f8fafc !important;
+        border: 1px solid rgba(192, 132, 252, 0.6) !important;
+        border-radius: 10px !important;
+        font-weight: 800 !important;
+        font-size: 0.82rem !important;
+        transition: all 0.2s ease !important;
+    }
+    section[data-testid="stSidebar"] div.stButton > button:hover {
+        background: linear-gradient(90deg, #a855f7, #22d3ee) !important;
+        color: #060714 !important;
+        border-color: transparent !important;
+    }
+
     div.stDownloadButton > button {
         background: linear-gradient(90deg, #fde047 0%, #f97316 45%, #ec4899 100%) !important;
         color: #060714 !important;
@@ -439,7 +453,6 @@ st.markdown("""
         box-shadow: 0 0 36px rgba(251, 191, 36, 0.65) !important;
     }
 
-    /* Pie de página multicolor */
     .footer-bar {
         margin-top: 30px;
         padding: 16px 22px;
@@ -479,11 +492,11 @@ def estilizar_grafica(fig, ax, titulo, xlabel="", ylabel="", color_titulo="#fef0
         ax.spines[spine].set_color('#475569')
 
 # ==========================================================
-# 2. CARGA Y PROCESAMIENTO DE DATOS (U1, U3, U5)
+# 2. CARGA Y PROCESAMIENTO DE DATOS POR SEMILLA (U1, U3, U5)
 # ==========================================================
 @st.cache_data
-def cargar_y_procesar_datos():
-    np.random.seed(42)
+def cargar_y_procesar_datos(semilla: int):
+    np.random.seed(int(semilla))
     n = 150
     id_vivienda = [f"SOL-{i:03d}" for i in range(1, n + 1)]
     temporada = np.random.choice(['Seca', 'Lluvias'], size=n, p=[0.55, 0.45])
@@ -535,11 +548,11 @@ def cargar_y_procesar_datos():
     rango_k = list(range(2, 7))
     siluetas = []
     for k in rango_k:
-        km = KMeans(n_clusters=k, random_state=42, n_init=10)
+        km = KMeans(n_clusters=k, random_state=int(semilla), n_init=10)
         siluetas.append(silhouette_score(X_cluster, km.fit_predict(X_cluster)))
 
     mejor_k = rango_k[np.argmax(siluetas)]
-    km_final = KMeans(n_clusters=mejor_k, random_state=42, n_init=10)
+    km_final = KMeans(n_clusters=mejor_k, random_state=int(semilla), n_init=10)
     df_limpio['cluster'] = km_final.fit_predict(X_cluster)
 
     orden = df_limpio.groupby('cluster')['kwh_generados_dia'].mean().sort_values().index
@@ -548,40 +561,14 @@ def cargar_y_procesar_datos():
     elif mejor_k == 3:
         nombres = ['Bajo Rendimiento (Sombra/Suciedad)', 'Rendimiento Moderado (Estándar)', 'Alto Rendimiento (Óptimo)']
     else:
-        nombres = [f'Segmento {i+1}' for i in range(mejor_k)]
+        nombres = [f'Segmento {i+1} (Nivel {i+1})' for i in range(mejor_k)]
 
     mapa_nombres = dict(zip(orden, nombres))
     df_limpio['segmento'] = df_limpio['cluster'].map(mapa_nombres)
     return df_crudo, df_limpio, rango_k, siluetas, mejor_k, scaler, km_final, mapa_nombres, nombres
 
-df_crudo, df_limpio, rango_k, siluetas, mejor_k, scaler, km_final, mapa_nombres, nombres_seg = cargar_y_procesar_datos()
-
 # ==========================================================
-# 3. ENCABEZADO HERO
-# ==========================================================
-st.markdown("""
-<div class="hero-container">
-    <div class="hero-ribbon"></div>
-    <div class="hero-top-row">
-        <span class="pill">⚡ INC-2505 · Análisis y Exploración de Datos</span>
-        <span class="pill pill-blue">🏠 150 Viviendas Monitoreadas</span>
-        <span class="pill pill-purple">🧠 ML · K-Means + Regresión</span>
-        <span class="pill-live"><span class="live-dot"></span>Telemetría Solar Activa</span>
-    </div>
-    <h1 class="hero-title">☀️ Eficiencia de Paneles Solares y Ahorro Eléctrico</h1>
-    <p class="hero-desc">
-        <b>Pregunta de decisión:</b> <i>¿Qué factores determinan la generación eléctrica diaria y cómo debemos
-        segmentar a las viviendas para priorizar las rutas de mantenimiento preventivo?</i>
-    </p>
-    <div class="author-bar">
-        <span>👨‍💻 <b>Yair Gustavo Tapia Vazquez</b></span>
-        <span class="author-id">No. Control: 23680100</span>
-    </div>
-</div>
-""", unsafe_allow_html=True)
-
-# ==========================================================
-# 4. BARRA LATERAL INTERACTIVA (FILTROS + SIMULADOR DINÁMICO)
+# 3. BARRA LATERAL: CONTROL DE SEMILLA, FILTROS Y SIMULADOR
 # ==========================================================
 st.sidebar.markdown("""
 <div class="sidebar-brand">
@@ -590,6 +577,25 @@ st.sidebar.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
+st.sidebar.markdown("### 🎲 Escenario de Datos (Semilla)")
+st.sidebar.caption("Regenera las 150 viviendas y recalcula todas las unidades en vivo.")
+
+st.sidebar.number_input(
+    "Semilla actual:",
+    min_value=1,
+    max_value=99999,
+    step=1,
+    key="semilla"
+)
+
+btn_col1, btn_col2 = st.sidebar.columns(2)
+btn_col1.button("🎲 Aleatoria", on_click=generar_nueva_semilla, use_container_width=True)
+btn_col2.button("🔄 Original (42)", on_click=restaurar_semilla_original, use_container_width=True)
+
+semilla_activa = int(st.session_state.semilla)
+df_crudo, df_limpio, rango_k, siluetas, mejor_k, scaler, km_final, mapa_nombres, nombres_seg = cargar_y_procesar_datos(semilla_activa)
+
+st.sidebar.divider()
 st.sidebar.markdown("### 🎛️ Filtros de Base de Datos")
 st.sidebar.caption("Modifican KPIs, gráficas y los 150 registros en tiempo real.")
 
@@ -603,7 +609,8 @@ rango_sol = st.sidebar.slider(
     min_value=min_sol,
     max_value=max_sol,
     value=(min_sol, max_sol),
-    step=0.1
+    step=0.1,
+    key=f"rango_sol_{semilla_activa}"
 )
 
 df_filtrado = df_limpio[
@@ -631,12 +638,16 @@ sim_scaled = scaler.transform(pd.DataFrame(
 sim_cluster = km_final.predict(sim_scaled[:, :2])[0]
 sim_segmento = mapa_nombres[sim_cluster]
 
-# Color dinámico de la caja según el perfil asignado
 if "Alto" in sim_segmento:
     sim_bg = "linear-gradient(155deg, rgba(16, 185, 129, 0.28) 0%, rgba(11, 23, 48, 0.96) 78%)"
     sim_border = "rgba(52, 211, 153, 0.75)"
     sim_glow = "rgba(16, 185, 129, 0.28)"
     sim_tag_color = "#34d399"
+elif "Moderado" in sim_segmento:
+    sim_bg = "linear-gradient(155deg, rgba(251, 191, 36, 0.26) 0%, rgba(15, 23, 42, 0.96) 78%)"
+    sim_border = "rgba(251, 191, 36, 0.75)"
+    sim_glow = "rgba(245, 158, 11, 0.28)"
+    sim_tag_color = "#fde047"
 else:
     sim_bg = "linear-gradient(155deg, rgba(244, 63, 94, 0.28) 0%, rgba(24, 15, 45, 0.96) 78%)"
     sim_border = "rgba(251, 113, 133, 0.75)"
@@ -657,6 +668,32 @@ st.sidebar.markdown(f"""
 """, unsafe_allow_html=True)
 
 st.sidebar.info("🔒 **Ética y Privacidad (U1):** Datos 100% anonimizados (`SOL-001` a `SOL-150`) sin direcciones ni medidores reales.")
+
+# ==========================================================
+# 4. ENCABEZADO HERO
+# ==========================================================
+etiqueta_semilla = f"🎲 Semilla: {semilla_activa} (Original)" if semilla_activa == 42 else f"🎲 Semilla Activa: {semilla_activa}"
+
+st.markdown(f"""
+<div class="hero-container">
+    <div class="hero-ribbon"></div>
+    <div class="hero-top-row">
+        <span class="pill">⚡ INC-2505 · Análisis y Exploración de Datos</span>
+        <span class="pill pill-blue">🏠 150 Viviendas Monitoreadas</span>
+        <span class="pill pill-purple">{etiqueta_semilla}</span>
+        <span class="pill-live"><span class="live-dot"></span>Telemetría Solar Activa</span>
+    </div>
+    <h1 class="hero-title">☀️ Eficiencia de Paneles Solares y Ahorro Eléctrico</h1>
+    <p class="hero-desc">
+        <b>Pregunta de decisión:</b> <i>¿Qué factores determinan la generación eléctrica diaria y cómo debemos
+        segmentar a las viviendas para priorizar las rutas de mantenimiento preventivo?</i>
+    </p>
+    <div class="author-bar">
+        <span>👨‍💻 <b>Yair Gustavo Tapia Vazquez</b></span>
+        <span class="author-id">No. Control: 23680100</span>
+    </div>
+</div>
+""", unsafe_allow_html=True)
 
 # ==========================================================
 # 5. KPIs PRINCIPALES MULTICOLOR
@@ -718,9 +755,9 @@ tab1, tab2, tab3, tab4 = st.tabs([
 # ----------------------------------------------------------
 with tab1:
     st.markdown('<div class="section-header">🔥 Diagnóstico de Calidad, Limpieza y Distribución</div>', unsafe_allow_html=True)
-    st.markdown("""
+    st.markdown(f"""
     <div class="tab-banner banner-orange">
-        <b>🔍 Auditoría de datos (U2-U3):</b> Se detectaron <b>8 datos faltantes</b> y <b>3 anomalías extremas</b> con la
+        <b>🔍 Auditoría de datos (Semilla {semilla_activa} · U2-U3):</b> Se detectaron <b>8 datos faltantes</b> y <b>3 anomalías extremas</b> con la
         <b>Regla de Tukey (IQR)</b> (-12.0, 85.0 y 92.5 kWh). Se aplicó <b>imputación por mediana</b> (inmune a extremos),
         <b>capping</b> para contener los fallos de sensor sin perder viviendas y <b>estandarización Z-score</b> para preparar el modelado.
     </div>
@@ -760,13 +797,11 @@ with tab1:
     with c_hist:
         fig_h, ax_h = plt.subplots(figsize=(7, 3.6))
         sns.histplot(df_filtrado['kwh_generados_dia'], bins=16, kde=True, color='#fb923c', edgecolor='#050816', alpha=0.92, ax=ax_h)
-        # Colorear cada barra con un degradado solar vibrante (plasma/autumn)
         cmap_solar = plt.cm.plasma
         barras = [p for p in ax_h.patches]
         for idx, barra in enumerate(barras):
             frac = 0.25 + 0.72 * (idx / max(len(barras) - 1, 1))
             barra.set_facecolor(cmap_solar(frac))
-        # Resaltar la curva KDE en cian neón
         if ax_h.lines:
             ax_h.lines[0].set_color('#22d3ee')
             ax_h.lines[0].set_linewidth(2.8)
@@ -847,7 +882,8 @@ with tab2:
     with i1:
         render_kpi("Ganancia Mantenimiento", f"+{dif:.2f} kWh", f"IC 95%: [{ic_inf:.2f}, {ic_sup:.2f}]", "🛠️", "kpi-emerald")
     with i2:
-        render_kpi("Valor p (Prueba t)", f"{p_val:.5f}", "✅ Significancia p < 0.05", "🔬", "kpi-cyan")
+        sig_txt = "✅ Significancia p < 0.05" if p_val < 0.05 else "⚠️ Revisar significancia"
+        render_kpi("Valor p (Prueba t)", f"{p_val:.5f}", sig_txt, "🔬", "kpi-cyan")
     with i3:
         render_kpi("Pearson (r)", f"{reg_global.rvalue:.3f}", "📈 Correlación positiva fuerte", "⚡", "kpi-gold")
     with i4:
@@ -885,8 +921,7 @@ with tab2:
             f"⭐ **Tu Simulación ({horas_sim:.2f} hrs → {kwh_est:.2f} kWh)** marcada con la estrella neón."
         )
         fig4, ax4 = plt.subplots(figsize=(6, 4.2))
-        # Puntos con degradado de color según kWh generados
-        sc = ax4.scatter(
+        ax4.scatter(
             df_filtrado['horas_sol_dia'],
             df_filtrado['kwh_generados_dia'],
             c=df_filtrado['kwh_generados_dia'],
@@ -898,10 +933,8 @@ with tab2:
         )
         x_line = np.linspace(df_limpio['horas_sol_dia'].min(), df_limpio['horas_sol_dia'].max(), 100)
         y_line = reg_global.intercept + reg_global.slope * x_line
-        # Doble trazo para efecto neón en la recta de regresión
         ax4.plot(x_line, y_line, color='#fb923c', linewidth=7, alpha=0.22)
         ax4.plot(x_line, y_line, color='#fde047', linewidth=2.8, label='Recta OLS (U4)')
-        # Doble halo + estrella dorada en vivo
         ax4.scatter([horas_sim], [kwh_est], color='#ec4899', alpha=0.28, s=900, zorder=4)
         ax4.scatter([horas_sim], [kwh_est], color='#fde047', alpha=0.45, s=520, zorder=5)
         ax4.scatter([horas_sim], [kwh_est], color='#ffffff', edgecolor='#f97316', linewidth=1.8, s=300, marker='*', zorder=6,
@@ -983,9 +1016,8 @@ with tab3:
         Horas_Sol_Prom=('horas_sol_dia', 'mean'),
         kWh_Prom=('kwh_generados_dia', 'mean'),
         Ahorro_Mensual_MXN=('ahorro_mensual_mxn', 'mean')
-    ).round(2).reset_index()
+    ).round(2).sort_values('kWh_Prom').reset_index()
 
-    # Tarjetas visuales coloridas por cada clúster encontrado
     seg_cols = st.columns(len(resumen))
     estilos_seg = [
         ("linear-gradient(145deg, rgba(136, 19, 55, 0.55), rgba(15, 23, 42, 0.95))", "#ff2a85", "#fda4af", "🚨 Acción: Mantenimiento prioritario"),
@@ -993,7 +1025,12 @@ with tab3:
         ("linear-gradient(145deg, rgba(113, 63, 18, 0.55), rgba(15, 23, 42, 0.95))", "#fde047", "#fef08a", "🛠️ Acción: Limpieza semestral")
     ]
     for idx, row in resumen.iterrows():
-        bg, bord, col_txt, accion = estilos_seg[idx % len(estilos_seg)]
+        if "Alto" in row['segmento']:
+            bg, bord, col_txt, accion = estilos_seg[1]
+        elif "Moderado" in row['segmento']:
+            bg, bord, col_txt, accion = estilos_seg[2]
+        else:
+            bg, bord, col_txt, accion = estilos_seg[0]
         with seg_cols[idx]:
             st.markdown(f"""
             <div class="seg-card" style="background:{bg}; border:1px solid {bord}; border-left:6px solid {bord}; box-shadow: 0 8px 22px rgba(0,0,0,0.35);">
@@ -1054,7 +1091,7 @@ with tab4:
         """, unsafe_allow_html=True)
 
     st.write("")
-    st.markdown(f'<div class="section-header">📂 Base de Datos Completa ({len(df_filtrado)} viviendas + ⭐ 1 Simulación en Vivo)</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="section-header">📂 Base de Datos Completa ({len(df_filtrado)} viviendas · Semilla {semilla_activa} + ⭐ 1 Simulación)</div>', unsafe_allow_html=True)
 
     fila_sim = pd.DataFrame([{
         'id_vivienda': '⭐ SIMULACIÓN',
@@ -1097,18 +1134,18 @@ with tab4:
 
     csv_data = df_limpio.to_csv(index=False).encode('utf-8')
     st.download_button(
-        label="📥 Descargar Dataset Completo (150 viviendas en CSV)",
+        label=f"📥 Descargar Dataset Completo (150 viviendas · Semilla {semilla_activa})",
         data=csv_data,
-        file_name="paneles_solares_limpio_150.csv",
+        file_name=f"paneles_solares_limpio_semilla_{semilla_activa}.csv",
         mime="text/csv"
     )
 
 # ==========================================================
 # 7. PIE DE PÁGINA
 # ==========================================================
-st.markdown("""
+st.markdown(f"""
 <div class="footer-bar">
-    ☀️ <b style="color:#fef08a;">Solar Prism Analytics</b> · Proyecto Final INC-2505 Análisis y Exploración de Datos ·
+    ☀️ <b style="color:#fef08a;">Solar Prism Analytics</b> · Proyecto Final INC-2505 Análisis y Exploración de Datos (Semilla {semilla_activa}) ·
     Elaborado por <b style="color:#67e8f9;">Yair Gustavo Tapia Vazquez (23680100)</b>
 </div>
 """, unsafe_allow_html=True)
