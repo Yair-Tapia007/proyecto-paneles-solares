@@ -18,16 +18,6 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Estado persistente para la semilla aleatoria
-if "semilla" not in st.session_state:
-    st.session_state.semilla = 42
-
-def generar_nueva_semilla():
-    st.session_state.semilla = int(np.random.default_rng().integers(1, 99999))
-
-def restaurar_semilla_original():
-    st.session_state.semilla = 42
-
 st.markdown("""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
@@ -421,22 +411,6 @@ st.markdown("""
         padding: 8px;
     }
 
-    /* Botones de la barra lateral estilizados */
-    section[data-testid="stSidebar"] div.stButton > button {
-        background: linear-gradient(90deg, rgba(168, 85, 247, 0.28), rgba(34, 211, 238, 0.25)) !important;
-        color: #f8fafc !important;
-        border: 1px solid rgba(192, 132, 252, 0.6) !important;
-        border-radius: 10px !important;
-        font-weight: 800 !important;
-        font-size: 0.82rem !important;
-        transition: all 0.2s ease !important;
-    }
-    section[data-testid="stSidebar"] div.stButton > button:hover {
-        background: linear-gradient(90deg, #a855f7, #22d3ee) !important;
-        color: #060714 !important;
-        border-color: transparent !important;
-    }
-
     div.stDownloadButton > button {
         background: linear-gradient(90deg, #fde047 0%, #f97316 45%, #ec4899 100%) !important;
         color: #060714 !important;
@@ -494,6 +468,12 @@ def estilizar_grafica(fig, ax, titulo, xlabel="", ylabel="", color_titulo="#fef0
 # ==========================================================
 # 2. CARGA Y PROCESAMIENTO DE DATOS POR SEMILLA (U1, U3, U5)
 # ==========================================================
+SEMILLAS_OPCIONES = {
+    42: "42 · Original (Exposición)",
+    108: "108 · Escenario Alternativo 1",
+    777: "777 · Escenario Alternativo 2"
+}
+
 @st.cache_data
 def cargar_y_procesar_datos(semilla: int):
     np.random.seed(int(semilla))
@@ -567,8 +547,31 @@ def cargar_y_procesar_datos(semilla: int):
     df_limpio['segmento'] = df_limpio['cluster'].map(mapa_nombres)
     return df_crudo, df_limpio, rango_k, siluetas, mejor_k, scaler, km_final, mapa_nombres, nombres
 
+@st.cache_data
+def resumir_las_tres_semillas():
+    filas = []
+    for sem, nombre_esc in SEMILLAS_OPCIONES.items():
+        _, df_l, _, sils, mk, _, _, _, _ = cargar_y_procesar_datos(sem)
+        g_si = df_l[df_l['mantenimiento_reciente'] == 'Si']['kwh_generados_dia']
+        g_no = df_l[df_l['mantenimiento_reciente'] == 'No']['kwh_generados_dia']
+        _, p_lev = stats.levene(g_si, g_no)
+        _, p_t = stats.ttest_ind(g_si, g_no, equal_var=(p_lev > 0.05))
+        reg = stats.linregress(df_l['horas_sol_dia'], df_l['kwh_generados_dia'])
+        filas.append({
+            'Escenario': nombre_esc,
+            'Media (kWh/día)': round(df_l['kwh_generados_dia'].mean(), 2),
+            'Mediana (kWh/día)': round(df_l['kwh_generados_dia'].median(), 2),
+            'Ahorro Prom. (MXN)': round(df_l['ahorro_mensual_mxn'].mean(), 2),
+            'Ganancia Mant. (kWh)': round(g_si.mean() - g_no.mean(), 2),
+            'p-valor (Prueba t)': round(p_t, 5),
+            'Pearson (r)': round(reg.rvalue, 3),
+            'k Óptimo': mk,
+            'Silueta Máx.': round(max(sils), 3)
+        })
+    return pd.DataFrame(filas)
+
 # ==========================================================
-# 3. BARRA LATERAL: CONTROL DE SEMILLA, FILTROS Y SIMULADOR
+# 3. BARRA LATERAL: SELECTOR DE 3 SEMILLAS, FILTROS Y SIMULADOR
 # ==========================================================
 st.sidebar.markdown("""
 <div class="sidebar-brand">
@@ -577,22 +580,16 @@ st.sidebar.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-st.sidebar.markdown("### 🎲 Escenario de Datos (Semilla)")
-st.sidebar.caption("Regenera las 150 viviendas y recalcula todas las unidades en vivo.")
+st.sidebar.markdown("### 🎲 Escenario de Datos (3 Semillas)")
+st.sidebar.caption("Cambia entre la semilla original (42) y las 2 semillas alternativas (108 y 777).")
 
-st.sidebar.number_input(
-    "Semilla actual:",
-    min_value=1,
-    max_value=99999,
-    step=1,
-    key="semilla"
+semilla_activa = st.sidebar.radio(
+    "Selecciona la semilla:",
+    options=[42, 108, 777],
+    format_func=lambda s: SEMILLAS_OPCIONES[s],
+    index=0
 )
 
-btn_col1, btn_col2 = st.sidebar.columns(2)
-btn_col1.button("🎲 Aleatoria", on_click=generar_nueva_semilla, use_container_width=True)
-btn_col2.button("🔄 Original (42)", on_click=restaurar_semilla_original, use_container_width=True)
-
-semilla_activa = int(st.session_state.semilla)
 df_crudo, df_limpio, rango_k, siluetas, mejor_k, scaler, km_final, mapa_nombres, nombres_seg = cargar_y_procesar_datos(semilla_activa)
 
 st.sidebar.divider()
@@ -635,7 +632,7 @@ sim_scaled = scaler.transform(pd.DataFrame(
     [[horas_sim, kwh_est, ahorro_est]],
     columns=['horas_sol_dia', 'kwh_generados_dia', 'ahorro_mensual_mxn']
 ))
-sim_cluster = km_final.predict(sim_scaled[:, :2])[0]
+sim_cluster = km_final.predict(pd.DataFrame(sim_scaled[:, :2], columns=['horas_sol_z', 'kwh_z']))[0]
 sim_segmento = mapa_nombres[sim_cluster]
 
 if "Alto" in sim_segmento:
@@ -670,17 +667,15 @@ st.sidebar.markdown(f"""
 st.sidebar.info("🔒 **Ética y Privacidad (U1):** Datos 100% anonimizados (`SOL-001` a `SOL-150`) sin direcciones ni medidores reales.")
 
 # ==========================================================
-# 4. ENCABEZADO HERO
+# 4. ENCABEZADO HERO Y COMPARADOR DE LAS 3 SEMILLAS
 # ==========================================================
-etiqueta_semilla = f"🎲 Semilla: {semilla_activa} (Original)" if semilla_activa == 42 else f"🎲 Semilla Activa: {semilla_activa}"
-
 st.markdown(f"""
 <div class="hero-container">
     <div class="hero-ribbon"></div>
     <div class="hero-top-row">
         <span class="pill">⚡ INC-2505 · Análisis y Exploración de Datos</span>
         <span class="pill pill-blue">🏠 150 Viviendas Monitoreadas</span>
-        <span class="pill pill-purple">{etiqueta_semilla}</span>
+        <span class="pill pill-purple">🎲 Semilla {SEMILLAS_OPCIONES[semilla_activa]}</span>
         <span class="pill-live"><span class="live-dot"></span>Telemetría Solar Activa</span>
     </div>
     <h1 class="hero-title">☀️ Eficiencia de Paneles Solares y Ahorro Eléctrico</h1>
@@ -694,6 +689,17 @@ st.markdown(f"""
     </div>
 </div>
 """, unsafe_allow_html=True)
+
+with st.expander("🔍 Ver comparativa exacta de los valores que generan las 3 semillas (42, 108 y 777)", expanded=False):
+    st.dataframe(
+        resumir_las_tres_semillas(),
+        use_container_width=True,
+        hide_index=True,
+        column_config={
+            "Ahorro Prom. (MXN)": st.column_config.NumberColumn("Ahorro Prom.", format="$%,.2f MXN"),
+            "p-valor (Prueba t)": st.column_config.NumberColumn("p-valor (t)", format="%.5f")
+        }
+    )
 
 # ==========================================================
 # 5. KPIs PRINCIPALES MULTICOLOR
