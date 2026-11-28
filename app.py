@@ -9,7 +9,7 @@ from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 
 # ==========================================================
-# 1. CONFIGURACIÓN Y DISEÑO CSS AVANZADO (SOLAR EXECUTIVE)
+# 1. CONFIGURACIÓN Y DISEÑO CSS LLAMATIVO (SOLAR NEON)
 # ==========================================================
 st.set_page_config(
     page_title="Solar Analytics · Eficiencia y Ahorro",
@@ -20,174 +20,197 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-    /* Fondo principal con degradado sutil */
+    /* Fondo principal profundo con brillo solar sutil */
     .stApp {
-        background: radial-gradient(circle at top right, #111c33 0%, #090e1a 55%, #060a13 100%);
+        background: radial-gradient(circle at 15% 10%, #172554 0%, #090e1a 45%, #050811 100%);
         color: #f8fafc;
     }
 
-    /* Barra lateral estilizada */
+    /* Barra lateral */
     section[data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #0d1526 0%, #090e1a 100%);
-        border-right: 1px solid #1e293b;
+        background: linear-gradient(180deg, #0c1428 0%, #060a14 100%);
+        border-right: 1px solid rgba(56, 189, 248, 0.25);
     }
 
-    /* Encabezado Hero */
+    /* Encabezado Hero con brillo neón */
     .hero-container {
-        background: linear-gradient(135deg, rgba(30, 41, 59, 0.85) 0%, rgba(15, 23, 42, 0.95) 100%);
-        border: 1px solid rgba(245, 158, 11, 0.35);
-        border-left: 6px solid #f59e0b;
-        border-radius: 18px;
-        padding: 26px 32px;
+        background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(30, 41, 59, 0.78) 100%);
+        border: 1px solid rgba(251, 191, 36, 0.45);
+        border-left: 6px solid #fbbf24;
+        border-radius: 20px;
+        padding: 28px 34px;
         margin-bottom: 24px;
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+        box-shadow: 0 0 30px rgba(245, 158, 11, 0.14), 0 12px 32px rgba(0, 0, 0, 0.5);
     }
     .hero-top-row {
         display: flex;
         flex-wrap: wrap;
         gap: 10px;
-        margin-bottom: 12px;
+        margin-bottom: 14px;
     }
     .pill {
-        background: rgba(245, 158, 11, 0.14);
-        color: #fbbf24;
-        border: 1px solid rgba(245, 158, 11, 0.4);
-        padding: 4px 14px;
+        background: rgba(251, 191, 36, 0.16);
+        color: #fde047;
+        border: 1px solid rgba(251, 191, 36, 0.5);
+        padding: 5px 14px;
         border-radius: 999px;
         font-size: 0.78rem;
-        font-weight: 700;
-        letter-spacing: 0.4px;
+        font-weight: 800;
+        letter-spacing: 0.5px;
     }
     .pill-blue {
-        background: rgba(56, 189, 248, 0.14);
+        background: rgba(56, 189, 248, 0.16);
         color: #38bdf8;
-        border: 1px solid rgba(56, 189, 248, 0.4);
+        border: 1px solid rgba(56, 189, 248, 0.5);
     }
     .pill-green {
-        background: rgba(16, 185, 129, 0.14);
+        background: rgba(16, 185, 129, 0.16);
         color: #34d399;
-        border: 1px solid rgba(16, 185, 129, 0.4);
+        border: 1px solid rgba(16, 185, 129, 0.5);
     }
     .hero-title {
-        background: linear-gradient(90deg, #fde68a 0%, #f59e0b 45%, #38bdf8 100%);
+        background: linear-gradient(90deg, #fef08a 0%, #f59e0b 45%, #38bdf8 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
-        font-size: 2.4rem;
+        font-size: 2.5rem;
         font-weight: 900;
         margin: 0 0 10px 0;
         line-height: 1.15;
     }
     .hero-desc {
         color: #cbd5e1;
-        font-size: 1.02rem;
+        font-size: 1.03rem;
         margin: 0;
-        line-height: 1.5;
+        line-height: 1.55;
     }
 
-    /* Tarjetas KPI */
+    /* Tarjetas KPI con borde luminoso */
     div[data-testid="stMetric"] {
-        background: linear-gradient(145deg, rgba(30, 41, 59, 0.75), rgba(15, 23, 42, 0.92));
-        border: 1px solid #263449;
-        border-top: 3px solid #f59e0b;
+        background: linear-gradient(145deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.96));
+        border: 1px solid rgba(56, 189, 248, 0.28);
+        border-top: 3px solid #fbbf24;
         padding: 18px 20px;
-        border-radius: 14px;
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+        border-radius: 16px;
+        box-shadow: 0 0 18px rgba(56, 189, 248, 0.08), 0 8px 20px rgba(0, 0, 0, 0.35);
     }
     div[data-testid="stMetricLabel"] {
         color: #94a3b8 !important;
-        font-size: 0.80rem !important;
+        font-size: 0.78rem !important;
         font-weight: 700 !important;
         text-transform: uppercase;
-        letter-spacing: 0.7px;
+        letter-spacing: 0.8px;
     }
     div[data-testid="stMetricValue"] {
         color: #f8fafc !important;
-        font-size: 1.85rem !important;
-        font-weight: 800 !important;
+        font-size: 1.9rem !important;
+        font-weight: 900 !important;
     }
 
-    /* Pestañas tipo barra de navegación */
+    /* Pestañas estilo barra brillante */
     .stTabs [data-baseweb="tab-list"] {
         gap: 10px;
-        background: rgba(15, 23, 42, 0.85);
+        background: rgba(15, 23, 42, 0.9);
         padding: 8px;
         border-radius: 14px;
-        border: 1px solid #1e293b;
-        margin-bottom: 16px;
+        border: 1px solid rgba(56, 189, 248, 0.25);
+        margin-bottom: 18px;
     }
     .stTabs [data-baseweb="tab"] {
         background-color: transparent;
         color: #94a3b8;
         border-radius: 10px;
-        padding: 10px 20px;
-        font-weight: 600;
+        padding: 11px 20px;
+        font-weight: 700;
         border: 1px solid transparent;
     }
     .stTabs [data-baseweb="tab"]:hover {
-        background-color: rgba(30, 41, 59, 0.8);
+        background-color: rgba(30, 41, 59, 0.9);
         color: #f8fafc;
     }
     .stTabs [aria-selected="true"] {
-        background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%) !important;
+        background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%) !important;
         color: #090e1a !important;
-        font-weight: 800 !important;
-        box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+        font-weight: 900 !important;
+        box-shadow: 0 0 18px rgba(245, 158, 11, 0.45);
     }
 
     /* Tarjetas de narrativa */
     .glass-card {
-        background: rgba(17, 24, 39, 0.8);
-        border: 1px solid #1e293b;
-        border-left: 4px solid #38bdf8;
-        border-radius: 12px;
-        padding: 16px 20px;
+        background: linear-gradient(135deg, rgba(17, 24, 39, 0.9), rgba(15, 23, 42, 0.85));
+        border: 1px solid rgba(56, 189, 248, 0.25);
+        border-left: 5px solid #38bdf8;
+        border-radius: 14px;
+        padding: 16px 22px;
         margin-bottom: 18px;
         color: #e2e8f0;
-        font-size: 0.95rem;
+        font-size: 0.96rem;
         line-height: 1.6;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
     }
+
+    /* Caja del simulador */
     .sim-box {
-        background: linear-gradient(145deg, rgba(245, 158, 11, 0.12), rgba(15, 23, 42, 0.95));
-        border: 1px solid rgba(245, 158, 11, 0.4);
-        border-radius: 12px;
-        padding: 14px;
-        margin-top: 8px;
-        margin-bottom: 12px;
-    }
-    .rec-card {
-        background: linear-gradient(160deg, #172033 0%, #0f172a 100%);
-        border: 1px solid #263449;
+        background: linear-gradient(145deg, rgba(251, 191, 36, 0.16), rgba(15, 23, 42, 0.96));
+        border: 1px solid rgba(251, 191, 36, 0.55);
         border-radius: 14px;
-        padding: 20px;
+        padding: 16px;
+        margin-top: 8px;
+        margin-bottom: 14px;
+        box-shadow: 0 0 20px rgba(251, 191, 36, 0.12);
+    }
+
+    /* Tarjetas de recomendación con glow */
+    .rec-card {
+        background: linear-gradient(160deg, #172033 0%, #0b1120 100%);
+        border: 1px solid #263449;
+        border-radius: 16px;
+        padding: 22px;
         height: 100%;
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
     }
     .rec-card h4 {
         margin: 0 0 10px 0;
-        font-size: 1.05rem;
-        font-weight: 700;
+        font-size: 1.08rem;
+        font-weight: 800;
     }
     .rec-card p {
         color: #cbd5e1;
-        font-size: 0.91rem;
+        font-size: 0.92rem;
         line-height: 1.55;
         margin: 0;
     }
+
+    /* Encabezados de sección */
     .section-header {
         color: #f8fafc;
-        font-size: 1.3rem;
+        font-size: 1.35rem;
         font-weight: 800;
-        border-bottom: 1px solid #1e293b;
+        border-bottom: 2px solid rgba(251, 191, 36, 0.35);
         padding-bottom: 8px;
-        margin: 8px 0 16px 0;
+        margin: 8px 0 18px 0;
+    }
+
+    /* Botón de descarga degradado dorado */
+    div.stDownloadButton > button {
+        background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%) !important;
+        color: #090e1a !important;
+        font-weight: 800 !important;
+        border: none !important;
+        border-radius: 10px !important;
+        padding: 10px 22px !important;
+        box-shadow: 0 0 16px rgba(245, 158, 11, 0.35) !important;
+    }
+    div.stDownloadButton > button:hover {
+        background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%) !important;
+        transform: translateY(-1px);
     }
 </style>
 """, unsafe_allow_html=True)
 
 def estilizar_grafica(fig, ax, titulo, xlabel="", ylabel=""):
-    fig.patch.set_facecolor('#0f172a')
-    ax.set_facecolor('#0b1120')
-    ax.set_title(titulo, color='#f8fafc', fontsize=11.5, fontweight='bold', pad=12)
+    fig.patch.set_facecolor('#0d1526')
+    ax.set_facecolor('#070c17')
+    ax.set_title(titulo, color='#fef08a', fontsize=11.5, fontweight='bold', pad=12)
     ax.set_xlabel(xlabel, color='#cbd5e1', fontsize=9.5)
     ax.set_ylabel(ylabel, color='#cbd5e1', fontsize=9.5)
     ax.tick_params(colors='#94a3b8', labelsize=9)
@@ -281,9 +304,9 @@ df_crudo, df_limpio, rango_k, siluetas, mejor_k, scaler, km_final, mapa_nombres 
 st.markdown("""
 <div class="hero-container">
     <div class="hero-top-row">
-        <span class="pill">INC-2505 · Análisis y Exploración de Datos</span>
-        <span class="pill pill-blue">150 Viviendas Monitoreadas</span>
-        <span class="pill pill-green">● Sistema Activo</span>
+        <span class="pill">⚡ INC-2505 · Análisis y Exploración de Datos</span>
+        <span class="pill pill-blue">🏠 150 Viviendas Monitoreadas</span>
+        <span class="pill pill-green">● Dashboard Interactivo Activo</span>
     </div>
     <h1 class="hero-title">☀️ Eficiencia de Paneles Solares y Ahorro Eléctrico</h1>
     <p class="hero-desc">
@@ -294,30 +317,41 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ==========================================================
-# 4. BARRA LATERAL INTERACTIVA (FILTROS + SIMULADOR CONECTADO)
+# 4. BARRA LATERAL INTERACTIVA (FILTROS + SIMULADOR)
 # ==========================================================
-st.sidebar.markdown("## 🎛️ Panel de Control")
-st.sidebar.caption("Filtra los datos para actualizar KPIs y gráficas.")
+st.sidebar.markdown("## 🎛️ Filtros de Base de Datos")
+st.sidebar.caption("Modifican KPIs, gráficas y los 150 registros.")
 
 filtro_temp = st.sidebar.multiselect("🌦️ Temporada:", options=['Seca', 'Lluvias'], default=['Seca', 'Lluvias'])
 filtro_mant = st.sidebar.multiselect("🛠️ ¿Mantenimiento Reciente?:", options=['Si', 'No'], default=['Si', 'No'])
 
+min_sol = float(df_limpio['horas_sol_dia'].min())
+max_sol = float(df_limpio['horas_sol_dia'].max())
+rango_sol = st.sidebar.slider(
+    "☀️ Filtrar por Horas de Sol:",
+    min_value=min_sol,
+    max_value=max_sol,
+    value=(min_sol, max_sol),
+    step=0.1
+)
+
 df_filtrado = df_limpio[
     (df_limpio['temporada'].isin(filtro_temp)) &
-    (df_limpio['mantenimiento_reciente'].isin(filtro_mant))
+    (df_limpio['mantenimiento_reciente'].isin(filtro_mant)) &
+    (df_limpio['horas_sol_dia'] >= rango_sol[0]) &
+    (df_limpio['horas_sol_dia'] <= rango_sol[1])
 ]
 
 st.sidebar.divider()
 st.sidebar.markdown("## ⚡ Simulador Predictivo")
-st.sidebar.caption("Proyecta una vivienda hipotética en los modelos de U4 y U5 (sin alterar los 150 datos históricos).")
+st.sidebar.caption("Proyecta una vivienda nueva en U4, U5 y al inicio de la tabla (U6).")
 
 reg_global = stats.linregress(df_limpio['horas_sol_dia'], df_limpio['kwh_generados_dia'])
-horas_sim = st.sidebar.slider("Horas de radiación solar al día:", min_value=2.0, max_value=10.0, value=7.5, step=0.25)
+horas_sim = st.sidebar.slider("Horas de radiación solar (Simulación):", min_value=2.0, max_value=10.0, value=7.5, step=0.25)
 
-kwh_est = reg_global.intercept + reg_global.slope * horas_sim
-ahorro_est = kwh_est * 30 * 3.5
+kwh_est = round(reg_global.intercept + reg_global.slope * horas_sim, 2)
+ahorro_est = round(kwh_est * 30 * 3.5, 2)
 
-# Clasificar la vivienda simulada en K-Means (U5)
 sim_scaled = scaler.transform(pd.DataFrame(
     [[horas_sim, kwh_est, ahorro_est]],
     columns=['horas_sol_dia', 'kwh_generados_dia', 'ahorro_mensual_mxn']
@@ -327,22 +361,22 @@ sim_segmento = mapa_nombres[sim_cluster]
 
 st.sidebar.markdown(f"""
 <div class="sim-box">
-    <div style="font-size:0.78rem; color:#fbbf24; font-weight:700; text-transform:uppercase;">⭐ Resultado Simulado</div>
-    <div style="font-size:1.5rem; font-weight:800; color:#f8fafc; margin:4px 0;">{kwh_est:.2f} kWh/día</div>
-    <div style="font-size:0.95rem; color:#34d399; font-weight:700;">💰 ${ahorro_est:,.0f} MXN / mes</div>
-    <hr style="border-color:rgba(255,255,255,0.1); margin:8px 0;">
-    <div style="font-size:0.78rem; color:#94a3b8;">Perfil K-Means asignado:</div>
-    <div style="font-size:0.86rem; color:#38bdf8; font-weight:700;">{sim_segmento}</div>
+    <div style="font-size:0.76rem; color:#fde047; font-weight:800; text-transform:uppercase; letter-spacing:0.5px;">⭐ Vivienda Simulada</div>
+    <div style="font-size:1.6rem; font-weight:900; color:#f8fafc; margin:4px 0;">{kwh_est:.2f} kWh/día</div>
+    <div style="font-size:0.98rem; color:#34d399; font-weight:800;">💰 ${ahorro_est:,.2f} MXN / mes</div>
+    <hr style="border-color:rgba(255,255,255,0.12); margin:10px 0;">
+    <div style="font-size:0.76rem; color:#94a3b8;">Perfil K-Means asignado:</div>
+    <div style="font-size:0.86rem; color:#38bdf8; font-weight:800;">{sim_segmento}</div>
 </div>
 """, unsafe_allow_html=True)
 
-st.sidebar.info("🔒 **Ética y Privacidad (U1):** Registros anonimizados (`SOL-001` a `SOL-150`) sin direcciones ni medidores reales.")
+st.sidebar.info("🔒 **Ética y Privacidad (U1):** Datos 100% anonimizados (`SOL-001` a `SOL-150`) sin direcciones ni medidores reales.")
 
 # ==========================================================
 # 5. KPIs PRINCIPALES
 # ==========================================================
 if df_filtrado.empty:
-    st.warning("⚠️ Selecciona al menos una opción en los filtros de la barra lateral.")
+    st.warning("⚠️ Ninguna vivienda cumple con los filtros seleccionados. Ajusta los controles de la barra lateral.")
     st.stop()
 
 k1, k2, k3, k4 = st.columns(4)
@@ -402,11 +436,11 @@ with tab1:
 
     with c_hist:
         fig_h, ax_h = plt.subplots(figsize=(7, 3.6))
-        sns.histplot(df_filtrado['kwh_generados_dia'], kde=True, color='#f59e0b', edgecolor='#0b1120', alpha=0.78, ax=ax_h)
+        sns.histplot(df_filtrado['kwh_generados_dia'], kde=True, color='#fbbf24', edgecolor='#070c17', alpha=0.82, ax=ax_h)
         m_f = df_filtrado['kwh_generados_dia'].mean()
         med_f = df_filtrado['kwh_generados_dia'].median()
-        ax_h.axvline(m_f, color='#f43f5e', linestyle='--', linewidth=2, label=f'Media ({m_f:.1f})')
-        ax_h.axvline(med_f, color='#38bdf8', linestyle='-', linewidth=2, label=f'Mediana ({med_f:.1f})')
+        ax_h.axvline(m_f, color='#f43f5e', linestyle='--', linewidth=2.2, label=f'Media ({m_f:.1f})')
+        ax_h.axvline(med_f, color='#38bdf8', linestyle='-', linewidth=2.2, label=f'Mediana ({med_f:.1f})')
         estilizar_grafica(fig_h, ax_h, "Histograma de Generación Limpia (Filtrado)", "kWh por día", "Frecuencia")
         ax_h.legend(facecolor='#1e293b', edgecolor='#334155', labelcolor='#f8fafc')
         plt.tight_layout()
@@ -417,7 +451,7 @@ with tab1:
     with col_a:
         fig1, ax1 = plt.subplots(figsize=(6, 4))
         sns.boxplot(y=df_crudo['kwh_generados_dia'], color='#f43f5e', width=0.38,
-                    flierprops=dict(marker='o', markerfacecolor='#fbbf24', markeredgecolor='#f43f5e', markersize=7), ax=ax1)
+                    flierprops=dict(marker='o', markerfacecolor='#fde047', markeredgecolor='#f43f5e', markersize=7), ax=ax1)
         estilizar_grafica(fig1, ax1, "ANTES: Datos Crudos (Outliers Visibles)", "", "kWh por día")
         plt.tight_layout()
         st.pyplot(fig1)
@@ -425,7 +459,7 @@ with tab1:
     with col_b:
         fig2, ax2 = plt.subplots(figsize=(6, 4))
         sns.boxplot(data=df_filtrado, x='temporada', y='kwh_generados_dia',
-                    palette={'Seca': '#f59e0b', 'Lluvias': '#38bdf8'}, width=0.42, ax=ax2)
+                    palette={'Seca': '#fbbf24', 'Lluvias': '#38bdf8'}, width=0.42, ax=ax2)
         estilizar_grafica(fig2, ax2, "DESPUÉS: Comparación por Temporada", "Temporada", "kWh por día")
         plt.tight_layout()
         st.pyplot(fig2)
@@ -470,22 +504,21 @@ with tab2:
     with c2:
         st.info(
             f"📐 **Ecuación:** `kWh = {reg_global.intercept:.2f} + {reg_global.slope:.2f} × Horas_Sol`  \n"
-            f"⭐ **Tu Simulación ({horas_sim:.2f} hrs)** está marcada con la estrella dorada en la gráfica."
+            f"⭐ **Tu Simulación ({horas_sim:.2f} hrs → {kwh_est:.2f} kWh)** marcada con la estrella dorada."
         )
         fig4, ax4 = plt.subplots(figsize=(6, 4.2))
         sns.regplot(data=df_filtrado, x='horas_sol_dia', y='kwh_generados_dia',
-                    scatter_kws={'color': '#38bdf8', 'alpha': 0.7, 's': 45},
-                    line_kws={'color': '#f59e0b', 'linewidth': 2.5}, ax=ax4)
-        # Punto en vivo del Simulador Predictivo
-        ax4.scatter([horas_sim], [kwh_est], color='#fde047', edgecolor='#090e1a', s=260, marker='*', zorder=5,
-                    label=f'Simulación ({horas_sim:.2f}h → {kwh_est:.1f} kWh)')
+                    scatter_kws={'color': '#38bdf8', 'alpha': 0.72, 's': 48},
+                    line_kws={'color': '#fbbf24', 'linewidth': 2.5}, ax=ax4)
+        ax4.scatter([horas_sim], [kwh_est], color='#fde047', edgecolor='#090e1a', s=290, marker='*', zorder=5,
+                    label=f'⭐ Simulación ({horas_sim:.2f}h → {kwh_est:.1f} kWh)')
         estilizar_grafica(fig4, ax4, "Regresión Lineal + Proyección en Vivo", "Horas de sol al día", "kWh por día")
         ax4.legend(facecolor='#1e293b', edgecolor='#334155', labelcolor='#f8fafc', loc='upper left')
         plt.tight_layout()
         st.pyplot(fig4)
 
     st.markdown("""
-    <div class="glass-card" style="border-left-color: #f59e0b; margin-top: 12px;">
+    <div class="glass-card" style="border-left-color: #fbbf24; margin-top: 12px;">
         ⚠️ <b>Limitación estadística:</b> Aunque existe una correlación positiva fuerte, <b>correlación no implica causalidad absoluta</b>.
         Factores externos no incluidos en este dataset (inclinación del techo, sombras de árboles, temperatura ambiente o antigüedad del panel) también influyen.
     </div>
@@ -507,7 +540,7 @@ with tab3:
     with k_col1:
         fig5, ax5 = plt.subplots(figsize=(6, 4.2))
         ax5.plot(rango_k, siluetas, marker='o', color='#38bdf8', linewidth=2.5, markersize=8)
-        ax5.axvline(mejor_k, color='#f59e0b', linestyle='--', linewidth=2, label=f'Óptimo: k = {mejor_k}')
+        ax5.axvline(mejor_k, color='#fbbf24', linestyle='--', linewidth=2.2, label=f'Óptimo: k = {mejor_k}')
         estilizar_grafica(fig5, ax5, "Evaluación de k (Coeficiente de Silueta)", "Número de clústeres (k)", "Coeficiente de Silueta")
         ax5.legend(facecolor='#1e293b', edgecolor='#334155', labelcolor='#f8fafc')
         plt.tight_layout()
@@ -515,11 +548,10 @@ with tab3:
 
     with k_col2:
         fig6, ax6 = plt.subplots(figsize=(6, 4.2))
-        paleta_seg = ['#f43f5e', '#f59e0b', '#10b981', '#38bdf8', '#a855f7'][:mejor_k]
+        paleta_seg = ['#f43f5e', '#fbbf24', '#10b981', '#38bdf8', '#a855f7'][:mejor_k]
         sns.scatterplot(data=df_filtrado, x='horas_sol_dia', y='kwh_generados_dia',
-                        hue='segmento', palette=paleta_seg, s=80, alpha=0.88, edgecolor='#0b1120', ax=ax6)
-        # Punto en vivo del Simulador Predictivo en K-Means
-        ax6.scatter([horas_sim], [kwh_est], color='#fde047', edgecolor='#090e1a', s=280, marker='*', zorder=6,
+                        hue='segmento', palette=paleta_seg, s=82, alpha=0.9, edgecolor='#070c17', ax=ax6)
+        ax6.scatter([horas_sim], [kwh_est], color='#fde047', edgecolor='#090e1a', s=300, marker='*', zorder=6,
                     label='⭐ Tu Simulación')
         estilizar_grafica(fig6, ax6, f"Mapa de Segmentos (K-Means, k={mejor_k})", "Horas de sol al día", "kWh por día")
         ax6.legend(title="Perfil", facecolor='#1e293b', edgecolor='#334155', labelcolor='#f8fafc', title_fontsize=9, fontsize=8)
@@ -549,7 +581,7 @@ with tab3:
     )
 
 # ----------------------------------------------------------
-# PESTAÑA 4: CONCLUSIONES Y 150 REGISTROS COMPLETOS (U6)
+# PESTAÑA 4: CONCLUSIONES Y 150 REGISTROS + SIMULACIÓN EN VIVO
 # ----------------------------------------------------------
 with tab4:
     st.markdown('<div class="section-header">Plan de Acción Estratégico para la Empresa</div>', unsafe_allow_html=True)
@@ -557,38 +589,52 @@ with tab4:
     r1, r2, r3 = st.columns(3)
     with r1:
         st.markdown("""
-        <div class="rec-card" style="border-top: 4px solid #f43f5e;">
+        <div class="rec-card" style="border-top: 4px solid #f43f5e; box-shadow: 0 0 18px rgba(244,63,94,0.12);">
             <h4 style="color: #fb7185;">🚨 1. Prioridad Alta (Bajo Rendimiento)</h4>
             <p>Enviar cuadrilla técnica de <b>mantenimiento preventivo urgente</b> para lavado de paneles, poda de sombras y revisión de inversores en este segmento.</p>
         </div>
         """, unsafe_allow_html=True)
     with r2:
         st.markdown("""
-        <div class="rec-card" style="border-top: 4px solid #f59e0b;">
-            <h4 style="color: #fbbf24;">🛠️ 2. Campaña Pre-Temporada Seca</h4>
+        <div class="rec-card" style="border-top: 4px solid #fbbf24; box-shadow: 0 0 18px rgba(251,191,36,0.12);">
+            <h4 style="color: #fde047;">🛠️ 2. Campaña Pre-Temporada Seca</h4>
             <p>La prueba <i>t</i> confirmó un incremento significativo por limpieza. Agendar mantenimientos masivos justo antes de la <b>temporada Seca</b> maximiza el ahorro.</p>
         </div>
         """, unsafe_allow_html=True)
     with r3:
         st.markdown("""
-        <div class="rec-card" style="border-top: 4px solid #10b981;">
+        <div class="rec-card" style="border-top: 4px solid #10b981; box-shadow: 0 0 18px rgba(16,185,129,0.12);">
             <h4 style="color: #34d399;">🔋 3. Retención (Alto Rendimiento)</h4>
             <p>No requieren visita inmediata. Ofrecer <b>programas de referidos o expansión de baterías</b> para almacenar excedentes y alertas automáticas vía Tukey.</p>
         </div>
         """, unsafe_allow_html=True)
 
     st.write("")
-    st.markdown(f'<div class="section-header">📂 Base de Datos Completa ({len(df_filtrado)} registros mostrados)</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="section-header">📂 Base de Datos Completa ({len(df_filtrado)} viviendas + ⭐ 1 Simulación en Vivo)</div>', unsafe_allow_html=True)
 
-    df_vista = df_filtrado[[
-        'id_vivienda', 'temporada', 'mantenimiento_reciente',
-        'horas_sol_dia', 'kwh_generados_dia', 'ahorro_mensual_mxn', 'segmento'
-    ]]
+    # Fila dinámica de la vivienda simulada al principio de la tabla
+    fila_sim = pd.DataFrame([{
+        'id_vivienda': '⭐ SIMULACIÓN',
+        'temporada': 'Proyección',
+        'mantenimiento_reciente': 'Modelo U4',
+        'horas_sol_dia': horas_sim,
+        'kwh_generados_dia': kwh_est,
+        'ahorro_mensual_mxn': ahorro_est,
+        'segmento': sim_segmento
+    }])
+
+    df_vista = pd.concat([
+        fila_sim,
+        df_filtrado[[
+            'id_vivienda', 'temporada', 'mantenimiento_reciente',
+            'horas_sol_dia', 'kwh_generados_dia', 'ahorro_mensual_mxn', 'segmento'
+        ]]
+    ], ignore_index=True)
 
     st.dataframe(
         df_vista,
         use_container_width=True,
-        height=540,
+        height=550,
         hide_index=True,
         column_config={
             "id_vivienda": st.column_config.TextColumn("ID Vivienda"),
@@ -599,7 +645,7 @@ with tab4:
                 "Generación Diaria (kWh)",
                 format="%.2f kWh",
                 min_value=0,
-                max_value=float(df_limpio['kwh_generados_dia'].max())
+                max_value=max(float(df_limpio['kwh_generados_dia'].max()), float(kwh_est))
             ),
             "ahorro_mensual_mxn": st.column_config.NumberColumn("Ahorro Mensual", format="$%,.2f MXN"),
             "segmento": st.column_config.TextColumn("Segmento K-Means")
@@ -611,6 +657,5 @@ with tab4:
         label="📥 Descargar Dataset Completo (150 viviendas en CSV)",
         data=csv_data,
         file_name="paneles_solares_limpio_150.csv",
-        mime="text/csv",
-        type="primary"
+        mime="text/csv"
     )
