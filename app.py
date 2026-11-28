@@ -9,7 +9,7 @@ from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 
 # ==========================================================
-# 1. CONFIGURACIÓN Y DISEÑO CSS MULTICOLOR (SOLAR PRISM NEON)
+# 1. CONFIGURACIÓN Y DISEÑO CSS INTEGRAL (SOLAR PRISM NEON)
 # ==========================================================
 st.set_page_config(
     page_title="Solar Prism · Eficiencia y Ahorro",
@@ -37,6 +37,27 @@ st.markdown("""
         100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
     }
 
+    /* Barra superior translúcida */
+    header[data-testid="stHeader"] {
+        background: rgba(6, 7, 20, 0.55) !important;
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+    }
+
+    /* Scrollbar personalizada neón */
+    ::-webkit-scrollbar {
+        width: 9px;
+        height: 9px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #060714;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, #f97316, #a855f7, #22d3ee);
+        border-radius: 999px;
+    }
+
+    /* Fondo principal vibrante con auras prismáticas y malla */
     .stApp {
         background-color: #060714;
         background-image:
@@ -51,10 +72,149 @@ st.markdown("""
         color: #f8fafc;
     }
 
+    /* Divisores luminosos */
+    hr {
+        border: none !important;
+        height: 1.5px !important;
+        background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.65), rgba(236, 72, 153, 0.65), rgba(34, 211, 238, 0.65), transparent) !important;
+        margin: 18px 0 !important;
+    }
+
+    /* Barra lateral */
     section[data-testid="stSidebar"] {
         background: linear-gradient(180deg, #130f2e 0%, #0b132b 45%, #060919 100%);
-        border-right: 2px solid rgba(192, 132, 252, 0.35);
-        box-shadow: 8px 0 35px rgba(0, 0, 0, 0.6);
+        border-right: 2px solid rgba(192, 132, 252, 0.38);
+        box-shadow: 8px 0 35px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Radio buttons de semillas tipo tarjetas seleccionables */
+    section[data-testid="stSidebar"] div[role="radiogroup"] {
+        gap: 8px;
+    }
+    section[data-testid="stSidebar"] div[role="radiogroup"] label {
+        background: linear-gradient(135deg, rgba(30, 41, 59, 0.65), rgba(15, 23, 42, 0.90));
+        border: 1px solid rgba(148, 163, 184, 0.26);
+        border-radius: 12px;
+        padding: 9px 12px !important;
+        transition: all 0.2s ease;
+        width: 100%;
+    }
+    section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+        border-color: rgba(34, 211, 238, 0.75);
+        background: linear-gradient(135deg, rgba(8, 51, 68, 0.65), rgba(30, 27, 75, 0.85));
+        box-shadow: 0 0 14px rgba(34, 211, 238, 0.22);
+    }
+    section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.28), rgba(168, 85, 247, 0.26));
+        border: 1.5px solid #fbbf24;
+        box-shadow: 0 0 18px rgba(251, 191, 36, 0.28);
+    }
+
+    /* Etiquetas de multiselect con degradado vibrante */
+    span[data-baseweb="tag"] {
+        background: linear-gradient(90deg, #0284c7, #7c3aed) !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(125, 211, 252, 0.6) !important;
+        border-radius: 999px !important;
+        font-weight: 700 !important;
+    }
+
+    /* Contenedores de inputs y selects */
+    div[data-baseweb="select"] > div {
+        background-color: rgba(15, 23, 42, 0.88) !important;
+        border: 1px solid rgba(56, 189, 248, 0.35) !important;
+        border-radius: 12px !important;
+    }
+
+    /* Expanders con estilo glassmorphism neón */
+    div[data-testid="stExpander"] {
+        background: linear-gradient(145deg, rgba(19, 18, 48, 0.86), rgba(10, 16, 36, 0.94)) !important;
+        border: 1.5px solid rgba(192, 132, 252, 0.42) !important;
+        border-radius: 18px !important;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 22px rgba(168, 85, 247, 0.14) !important;
+        overflow: hidden;
+        margin-bottom: 18px;
+    }
+    div[data-testid="stExpander"] summary {
+        background: linear-gradient(90deg, rgba(168, 85, 247, 0.16), rgba(34, 211, 238, 0.12));
+        padding: 12px 18px !important;
+        font-weight: 800 !important;
+        color: #fef08a !important;
+        border-bottom: 1px solid rgba(192, 132, 252, 0.22);
+    }
+    div[data-testid="stExpander"] summary:hover {
+        color: #ffffff !important;
+        background: linear-gradient(90deg, rgba(168, 85, 247, 0.26), rgba(34, 211, 238, 0.20));
+    }
+
+    /* TODAS LAS TABLAS (st.dataframe) con marco neón y glow */
+    div[data-testid="stDataFrame"] {
+        border: 1.5px solid rgba(56, 189, 248, 0.45) !important;
+        border-radius: 16px !important;
+        overflow: hidden !important;
+        background: linear-gradient(180deg, #0b1229 0%, #070b19 100%) !important;
+        box-shadow:
+            0 0 26px rgba(56, 189, 248, 0.16),
+            0 12px 30px rgba(0, 0, 0, 0.55) !important;
+        padding: 4px;
+        margin-bottom: 14px;
+    }
+
+    /* Cinta decorativa encima de cada tabla */
+    .table-header-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        background: linear-gradient(90deg, rgba(30, 27, 75, 0.90), rgba(12, 34, 58, 0.88));
+        border: 1px solid rgba(56, 189, 248, 0.40);
+        border-bottom: none;
+        border-radius: 14px 14px 0 0;
+        padding: 10px 16px;
+        margin-bottom: -4px;
+        margin-top: 8px;
+    }
+    .table-header-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: 0.98rem;
+        font-weight: 800;
+        color: #fef08a;
+        letter-spacing: 0.2px;
+    }
+    .table-header-badge {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #67e8f9;
+        background: rgba(34, 211, 238, 0.16);
+        border: 1px solid rgba(34, 211, 238, 0.45);
+        padding: 2px 10px;
+        border-radius: 999px;
+    }
+
+    /* Leyenda de colores de la tabla principal */
+    .legend-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 10px;
+        font-size: 0.76rem;
+        font-weight: 700;
+    }
+    .legend-chip {
+        padding: 4px 11px;
+        border-radius: 999px;
+        border: 1px solid;
+    }
+
+    /* Alertas nativas de Streamlit (st.info, st.success, st.warning) */
+    div[data-testid="stAlert"] {
+        border-radius: 14px !important;
+        border: 1px solid rgba(56, 189, 248, 0.35) !important;
+        background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.72)) !important;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35) !important;
+        backdrop-filter: blur(8px);
     }
 
     .sidebar-brand {
@@ -92,7 +252,7 @@ st.markdown("""
         border: 1.5px solid rgba(251, 191, 36, 0.5);
         border-radius: 24px;
         padding: 30px 36px 26px 36px;
-        margin-bottom: 24px;
+        margin-bottom: 20px;
         overflow: hidden;
         box-shadow:
             0 0 45px rgba(245, 158, 11, 0.20),
@@ -328,6 +488,26 @@ st.markdown("""
         border-left: 6px solid #c084fc;
     }
 
+    .diag-card {
+        border-radius: 16px;
+        padding: 14px 18px;
+        margin-bottom: 14px;
+        font-size: 0.92rem;
+        line-height: 1.55;
+        color: #f8fafc;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+    }
+    .diag-green {
+        background: linear-gradient(135deg, rgba(6, 78, 59, 0.58), rgba(12, 19, 42, 0.94));
+        border: 1px solid rgba(52, 211, 153, 0.55);
+        border-left: 5px solid #10b981;
+    }
+    .diag-blue {
+        background: linear-gradient(135deg, rgba(12, 74, 110, 0.58), rgba(12, 19, 42, 0.94));
+        border: 1px solid rgba(56, 189, 248, 0.55);
+        border-left: 5px solid #38bdf8;
+    }
+
     .sim-box {
         border-radius: 18px;
         padding: 18px;
@@ -403,10 +583,10 @@ st.markdown("""
     }
 
     div[data-testid="stPyplot"] {
-        border: 1.5px solid rgba(192, 132, 252, 0.38);
+        border: 1.5px solid rgba(192, 132, 252, 0.42);
         border-radius: 18px;
         overflow: hidden;
-        box-shadow: 0 0 24px rgba(56, 189, 248, 0.14), 0 12px 30px rgba(0, 0, 0, 0.55);
+        box-shadow: 0 0 26px rgba(56, 189, 248, 0.16), 0 12px 30px rgba(0, 0, 0, 0.55);
         background: #090e21;
         padding: 8px;
     }
@@ -430,12 +610,13 @@ st.markdown("""
     .footer-bar {
         margin-top: 30px;
         padding: 16px 22px;
-        background: linear-gradient(90deg, rgba(24, 18, 56, 0.85), rgba(11, 23, 48, 0.85), rgba(6, 48, 45, 0.85));
-        border: 1px solid rgba(56, 189, 248, 0.35);
+        background: linear-gradient(90deg, rgba(24, 18, 56, 0.88), rgba(11, 23, 48, 0.88), rgba(6, 48, 45, 0.88));
+        border: 1.5px solid rgba(56, 189, 248, 0.38);
         border-radius: 16px;
         text-align: center;
         color: #cbd5e1;
         font-size: 0.86rem;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
     }
 </style>
 """, unsafe_allow_html=True)
@@ -449,6 +630,14 @@ def render_kpi(titulo, valor, subtitulo, icono, estilo="kpi-gold"):
         </div>
         <div class="kpi-value">{valor}</div>
         <div class="kpi-sub">{subtitulo}</div>
+    </div>
+    """, unsafe_allow_html=True)
+
+def render_table_header(titulo, badge):
+    st.markdown(f"""
+    <div class="table-header-bar">
+        <span class="table-header-title">{titulo}</span>
+        <span class="table-header-badge">{badge}</span>
     </div>
     """, unsafe_allow_html=True)
 
@@ -469,7 +658,94 @@ def cero_limpio(val):
     return 0.0 if abs(val) < 1e-10 else round(float(val), 2)
 
 # ==========================================================
-# 2. CARGA Y PROCESAMIENTO DE DATOS POR SEMILLA (U1, U3, U5)
+# 2. FUNCIONES DE ESTILO PARA TABLAS (PANDAS STYLER NEÓN)
+# ==========================================================
+def estilizar_tabla_semillas(df, semilla_actual):
+    nombre_activo = SEMILLAS_OPCIONES[semilla_actual]
+    def estilos_fila(row):
+        es_activa = row['Escenario'] == nombre_activo
+        estilos = []
+        for col in row.index:
+            if es_activa:
+                if col == 'Escenario':
+                    estilos.append('background-color: #451a03; color: #fef08a; font-weight: 900;')
+                elif col == 'p-valor (Prueba t)':
+                    estilos.append('background-color: #064e3b; color: #34d399; font-weight: 800;')
+                else:
+                    estilos.append('background-color: #312e81; color: #ffffff; font-weight: 800;')
+            else:
+                if col == 'Escenario':
+                    estilos.append('background-color: #0f172a; color: #cbd5e1; font-weight: 700;')
+                elif col == 'Ahorro Prom. (MXN)':
+                    estilos.append('background-color: #072924; color: #6ee7b7; font-weight: 700;')
+                elif col == 'p-valor (Prueba t)':
+                    estilos.append('background-color: #06332c; color: #34d399; font-weight: 700;')
+                elif col in ['Pearson (r)', 'Silueta Máx.']:
+                    estilos.append('background-color: #172554; color: #7dd3fc; font-weight: 700;')
+                else:
+                    estilos.append('background-color: #0b1226; color: #e2e8f0;')
+        return estilos
+    return df.style.apply(estilos_fila, axis=1)
+
+def estilizar_tabla_segmento(df, col_seg='segmento'):
+    def estilos_fila(row):
+        seg = str(row[col_seg])
+        if 'Alto' in seg:
+            bg_main, txt_main = '#063d34', '#6ee7b7'
+        elif 'Moderado' in seg:
+            bg_main, txt_main = '#3d2606', '#fef08a'
+        else:
+            bg_main, txt_main = '#450a26', '#fda4af'
+        estilos = []
+        for col in row.index:
+            if col in ['cluster', 'Cluster_ID', col_seg]:
+                estilos.append(f'background-color: {bg_main}; color: {txt_main}; font-weight: 800;')
+            elif 'Ahorro' in col:
+                estilos.append('background-color: #062e29; color: #34d399; font-weight: 800;')
+            elif 'Z' in col:
+                estilos.append('background-color: #1e1b4b; color: #c4b5fd; font-weight: 700;')
+            else:
+                estilos.append('background-color: #0b1226; color: #f8fafc; font-weight: 700;')
+        return estilos
+    return df.style.apply(estilos_fila, axis=1)
+
+def estilizar_base_completa(df):
+    def estilos_fila(row):
+        if row['id_vivienda'] == '⭐ SIMULACIÓN':
+            return ['background-color: #451a03; color: #fef08a; font-weight: 900;'] * len(row)
+
+        estilos = []
+        for col in row.index:
+            val = row[col]
+            if col == 'id_vivienda':
+                estilos.append('background-color: #0f172a; color: #7dd3fc; font-weight: 800;')
+            elif col == 'temporada':
+                if val == 'Seca':
+                    estilos.append('background-color: #431407; color: #fdba74; font-weight: 700;')
+                else:
+                    estilos.append('background-color: #083344; color: #67e8f9; font-weight: 700;')
+            elif col == 'mantenimiento_reciente':
+                if val == 'Si':
+                    estilos.append('background-color: #064e3b; color: #6ee7b7; font-weight: 800;')
+                else:
+                    estilos.append('background-color: #4c0519; color: #fda4af; font-weight: 800;')
+            elif col == 'ahorro_mensual_mxn':
+                estilos.append('background-color: #072924; color: #34d399; font-weight: 800;')
+            elif col == 'segmento':
+                s = str(val)
+                if 'Alto' in s:
+                    estilos.append('background-color: #063d34; color: #34d399; font-weight: 800;')
+                elif 'Moderado' in s:
+                    estilos.append('background-color: #422006; color: #fde047; font-weight: 800;')
+                else:
+                    estilos.append('background-color: #450a26; color: #fb7185; font-weight: 800;')
+            else:
+                estilos.append('background-color: #0b1226; color: #f8fafc; font-weight: 600;')
+        return estilos
+    return df.style.apply(estilos_fila, axis=1)
+
+# ==========================================================
+# 3. CARGA Y PROCESAMIENTO DE DATOS POR SEMILLA (U1, U3, U5)
 # ==========================================================
 SEMILLAS_OPCIONES = {
     42: "42 · Original (Exposición)",
@@ -549,7 +825,6 @@ def cargar_y_procesar_datos(semilla: int):
     mapa_nombres = dict(zip(orden, nombres))
     df_limpio['segmento'] = df_limpio['cluster'].map(mapa_nombres)
 
-    # Coordenadas reales (desescaladas) y estandarizadas de los centroides (Pasos 4 y 6)
     centroides_reales = km_final.cluster_centers_ * scaler.scale_[:2] + scaler.mean_[:2]
     df_centroides = pd.DataFrame({
         'Cluster_ID': list(range(mejor_k)),
@@ -586,7 +861,7 @@ def resumir_las_tres_semillas():
     return pd.DataFrame(filas)
 
 # ==========================================================
-# 3. BARRA LATERAL: SELECTOR DE 3 SEMILLAS, FILTROS Y SIMULADOR
+# 4. BARRA LATERAL: SELECTOR DE 3 SEMILLAS, FILTROS Y SIMULADOR
 # ==========================================================
 st.sidebar.markdown("""
 <div class="sidebar-brand">
@@ -596,7 +871,7 @@ st.sidebar.markdown("""
 """, unsafe_allow_html=True)
 
 st.sidebar.markdown("### 🎲 Escenario de Datos (3 Semillas)")
-st.sidebar.caption("Cambia entre la semilla original (42) y las 2 semillas alternativas (108 y 777).")
+st.sidebar.caption("Cambia entre la semilla original (42) y las 2 alternativas (108 y 777).")
 
 semilla_activa = st.sidebar.radio(
     "Selecciona la semilla:",
@@ -677,7 +952,7 @@ st.sidebar.markdown(f"""
     <div class="sim-bar-bg"><div class="sim-bar-fill" style="width:{potencial_pct}%;"></div></div>
     <div style="font-size:0.73rem; color:#e2e8f0; margin-bottom:8px;">Potencial solar: <b>{potencial_pct}%</b> del máximo histórico</div>
     <hr style="border-color:rgba(255,255,255,0.16); margin:8px 0;">
-    <div style="font-size:0.73rem; color:#cbd5e1;">Perfil K-Means asignado (Clúster {sim_cluster}):</div>
+    <div style="font-size:0.73rem; color:#cbd5e1;">Perfil K-Means asignado (Clúster C{sim_cluster}):</div>
     <div style="font-size:0.88rem; color:{sim_tag_color}; font-weight:900; margin-top:2px;">● {sim_segmento}</div>
 </div>
 """, unsafe_allow_html=True)
@@ -685,7 +960,7 @@ st.sidebar.markdown(f"""
 st.sidebar.info("🔒 **Ética y Privacidad (U1):** Datos 100% anonimizados (`SOL-001` a `SOL-150`) sin direcciones ni medidores reales.")
 
 # ==========================================================
-# 4. ENCABEZADO HERO Y COMPARADOR DE LAS 3 SEMILLAS
+# 5. ENCABEZADO HERO Y COMPARADOR DE LAS 3 SEMILLAS
 # ==========================================================
 st.markdown(f"""
 <div class="hero-container">
@@ -708,19 +983,26 @@ st.markdown(f"""
 </div>
 """, unsafe_allow_html=True)
 
-with st.expander("🔍 Ver comparativa exacta de los valores que generan las 3 semillas (42, 108 y 777)", expanded=False):
+with st.expander("🔍 Comparativa exacta de los 3 escenarios de semilla (42, 108 y 777)", expanded=False):
+    df_3_sem = resumir_las_tres_semillas()
+    render_table_header("🎲 Resumen Multiescenario (Fila resaltada = Semilla Activa)", f"Activa: {semilla_activa}")
     st.dataframe(
-        resumir_las_tres_semillas(),
+        estilizar_tabla_semillas(df_3_sem, semilla_activa),
         use_container_width=True,
         hide_index=True,
         column_config={
+            "Media (kWh/día)": st.column_config.NumberColumn("Media", format="%.2f kWh"),
+            "Mediana (kWh/día)": st.column_config.NumberColumn("Mediana", format="%.2f kWh"),
             "Ahorro Prom. (MXN)": st.column_config.NumberColumn("Ahorro Prom.", format="$%,.2f MXN"),
-            "p-valor (Prueba t)": st.column_config.NumberColumn("p-valor (t)", format="%.5f")
+            "Ganancia Mant. (kWh)": st.column_config.NumberColumn("Bono Mant.", format="+%.2f kWh"),
+            "p-valor (Prueba t)": st.column_config.NumberColumn("p-valor (t)", format="%.5f"),
+            "Pearson (r)": st.column_config.NumberColumn("Pearson r", format="%.3f"),
+            "Silueta Máx.": st.column_config.NumberColumn("Silueta Máx.", format="%.3f")
         }
     )
 
 # ==========================================================
-# 5. KPIs PRINCIPALES MULTICOLOR
+# 6. KPIs PRINCIPALES MULTICOLOR
 # ==========================================================
 if df_filtrado.empty:
     st.warning("⚠️ Ninguna vivienda cumple con los filtros seleccionados. Ajusta los controles de la barra lateral.")
@@ -765,7 +1047,7 @@ with k4:
 st.write("")
 
 # ==========================================================
-# 6. PESTAÑAS DE STORYTELLING
+# 7. PESTAÑAS DE STORYTELLING
 # ==========================================================
 tab1, tab2, tab3, tab4 = st.tabs([
     "📊 1. Exploración y Limpieza (U2-U3)",
@@ -788,6 +1070,14 @@ with tab1:
     """, unsafe_allow_html=True)
 
     comp_df = pd.DataFrame({
+        'Métrica': [
+            'Datos Faltantes (NaN)',
+            'Media (kWh/día)',
+            'Mediana (kWh/día)',
+            'Desviación Estándar',
+            'Mínimo (kWh)',
+            'Máximo (kWh)'
+        ],
         'Antes (Crudo)': [
             int(df_crudo['kwh_generados_dia'].isna().sum()),
             round(df_crudo['kwh_generados_dia'].mean(), 2),
@@ -804,22 +1094,23 @@ with tab1:
             round(df_limpio['kwh_generados_dia'].min(), 2),
             round(df_limpio['kwh_generados_dia'].max(), 2)
         ]
-    }, index=['Datos Faltantes (NaN)', 'Media (kWh/día)', 'Mediana (kWh/día)', 'Desviación Estándar', 'Mínimo (kWh)', 'Máximo (kWh)'])
+    })
 
     styled_comp = (
         comp_df.style
-        .format("{:.2f}")
-        .set_properties(subset=['Antes (Crudo)'], **{'background-color': '#3b0d1f', 'color': '#fda4af', 'font-weight': 'bold'})
-        .set_properties(subset=['Después (Limpio)'], **{'background-color': '#06332c', 'color': '#6ee7b7', 'font-weight': 'bold'})
+        .format({'Antes (Crudo)': '{:.2f}', 'Después (Limpio)': '{:.2f}'})
+        .set_properties(subset=['Métrica'], **{'background-color': '#0f172a', 'color': '#e2e8f0', 'font-weight': '800'})
+        .set_properties(subset=['Antes (Crudo)'], **{'background-color': '#450a26', 'color': '#fda4af', 'font-weight': '800'})
+        .set_properties(subset=['Después (Limpio)'], **{'background-color': '#063d34', 'color': '#6ee7b7', 'font-weight': '800'})
     )
 
-    c_tab, c_hist = st.columns([1, 1.45])
+    c_tab, c_hist = st.columns([1.05, 1.4])
     with c_tab:
-        st.markdown("**📋 Comparativa Numérica (Antes vs. Después)**")
-        st.dataframe(styled_comp, use_container_width=True, height=265)
+        render_table_header("📋 Comparativa Numérica", "Crudo vs. Limpio")
+        st.dataframe(styled_comp, use_container_width=True, hide_index=True, height=265)
 
     with c_hist:
-        fig_h, ax_h = plt.subplots(figsize=(7, 3.6))
+        fig_h, ax_h = plt.subplots(figsize=(7, 3.8))
         sns.histplot(df_filtrado['kwh_generados_dia'], bins=16, kde=True, color='#fb923c', edgecolor='#050816', alpha=0.92, ax=ax_h)
         cmap_solar = plt.cm.plasma
         barras = [p for p in ax_h.patches]
@@ -916,10 +1207,12 @@ with tab2:
     st.write("")
     c1, c2 = st.columns(2)
     with c1:
-        st.success(
-            f"✅ **Prueba t confirmada:** Los paneles limpios generan entre **{ic_inf:.2f} y {ic_sup:.2f} kWh/día** "
-            f"extra (IC 95%). Supuestos: Shapiro-Wilk p={p_norm_si:.3f} / {p_norm_no:.3f} | Levene p={p_levene:.3f}."
-        )
+        st.markdown(f"""
+        <div class="diag-card diag-green">
+            ✅ <b>Prueba t confirmada:</b> Los paneles limpios generan entre <b>{ic_inf:.2f} y {ic_sup:.2f} kWh/día</b> extra (IC 95%).<br>
+            <span style="color:#a7f3d0; font-size:0.84rem;">Supuestos: Shapiro-Wilk p={p_norm_si:.3f} / {p_norm_no:.3f} · Levene p={p_levene:.3f}</span>
+        </div>
+        """, unsafe_allow_html=True)
         fig3, ax3 = plt.subplots(figsize=(6, 4.2))
         sns.boxplot(
             data=df_limpio,
@@ -940,10 +1233,12 @@ with tab2:
         plt.close(fig3)
 
     with c2:
-        st.info(
-            f"📐 **Ecuación:** `kWh = {reg_global.intercept:.2f} + {reg_global.slope:.2f} × Horas_Sol`  \n"
-            f"⭐ **Tu Simulación ({horas_sim:.2f} hrs → {kwh_est:.2f} kWh)** marcada con la estrella neón."
-        )
+        st.markdown(f"""
+        <div class="diag-card diag-blue">
+            📐 <b>Ecuación OLS:</b> <code style="color:#fef08a;">kWh = {reg_global.intercept:.2f} + {reg_global.slope:.2f} × Horas_Sol</code><br>
+            <span style="color:#bae6fd; font-size:0.84rem;">⭐ Tu Simulación ({horas_sim:.2f} hrs → {kwh_est:.2f} kWh) marcada con la estrella neón.</span>
+        </div>
+        """, unsafe_allow_html=True)
         fig4, ax4 = plt.subplots(figsize=(6, 4.2))
         ax4.scatter(
             df_filtrado['horas_sol_dia'],
@@ -989,20 +1284,19 @@ with tab3:
     </div>
     """, unsafe_allow_html=True)
 
-    # --- AJUSTE 1: PASOS 1 Y 2 VISIBLES (SCATTER SIN ETIQUETAS + COMPROBACIÓN Z-SCORE) ---
-    with st.expander("🔎 Pasos 1 y 2: Nube de Puntos Inicial (Sin Etiquetas) y Comprobación Z-Score", expanded=True):
-        p1_col, p2_col = st.columns([1.2, 1])
+    with st.expander("🔎 Pasos 1, 2 y 4: Nube Inicial (Sin Etiquetas), Comprobación Z-Score y Centroides", expanded=True):
+        p1_col, p2_col = st.columns([1.15, 1.05])
 
         with p1_col:
-            fig_pre, ax_pre = plt.subplots(figsize=(6.4, 3.8))
+            fig_pre, ax_pre = plt.subplots(figsize=(6.4, 4.1))
             ax_pre.scatter(
                 df_filtrado['horas_sol_dia'],
                 df_filtrado['kwh_generados_dia'],
                 color='#94a3b8',
                 edgecolor='#38bdf8',
-                linewidth=0.7,
-                s=65,
-                alpha=0.85,
+                linewidth=0.75,
+                s=68,
+                alpha=0.86,
                 label='Viviendas sin clasificar'
             )
             estilizar_grafica(
@@ -1018,53 +1312,44 @@ with tab3:
             plt.close(fig_pre)
 
         with p2_col:
-            st.markdown("**⚖️ Paso 2: Verificación de Escalamiento (`StandardScaler`)**")
-            st.caption(
-                "K-Means calcula distancias Euclidianas; escalar con Z-score garantiza que las horas de sol y los kWh "
-                "tengan exactamente el mismo peso geométrico (Media = 0.00 y Desv. Est. = 1.00)."
-            )
+            render_table_header("⚖️ Paso 2: Verificación StandardScaler", "Media = 0 · Desv = 1")
             z_check_df = pd.DataFrame({
                 'Variable': ['Horas de Sol / día', 'Generación (kWh/día)'],
-                'Media Original': [
+                'Media Orig.': [
                     round(df_limpio['horas_sol_dia'].mean(), 2),
                     round(df_limpio['kwh_generados_dia'].mean(), 2)
                 ],
-                'Desv. Original': [
+                'Desv. Orig.': [
                     round(df_limpio['horas_sol_dia'].std(ddof=0), 2),
                     round(df_limpio['kwh_generados_dia'].std(ddof=0), 2)
                 ],
-                'Media Z-Score': [
+                'Media Z': [
                     cero_limpio(df_limpio['horas_sol_z'].mean()),
                     cero_limpio(df_limpio['kwh_z'].mean())
                 ],
-                'Desv. Z-Score': [
+                'Desv. Z': [
                     round(df_limpio['horas_sol_z'].std(ddof=0), 2),
                     round(df_limpio['kwh_z'].std(ddof=0), 2)
                 ]
             })
             styled_z = (
                 z_check_df.style
-                .format({
-                    'Media Original': '{:.2f}',
-                    'Desv. Original': '{:.2f}',
-                    'Media Z-Score': '{:.2f}',
-                    'Desv. Z-Score': '{:.2f}'
-                })
-                .set_properties(subset=['Media Z-Score', 'Desv. Z-Score'], **{
-                    'background-color': '#06332c',
-                    'color': '#6ee7b7',
-                    'font-weight': 'bold'
-                })
+                .format({'Media Orig.': '{:.2f}', 'Desv. Orig.': '{:.2f}', 'Media Z': '{:.2f}', 'Desv. Z': '{:.2f}'})
+                .set_properties(subset=['Variable'], **{'background-color': '#0f172a', 'color': '#fef08a', 'font-weight': '800'})
+                .set_properties(subset=['Media Orig.', 'Desv. Orig.'], **{'background-color': '#172554', 'color': '#bae6fd', 'font-weight': '700'})
+                .set_properties(subset=['Media Z', 'Desv. Z'], **{'background-color': '#063d34', 'color': '#6ee7b7', 'font-weight': '800'})
             )
             st.dataframe(styled_z, use_container_width=True, hide_index=True)
 
-            st.markdown("**📍 Paso 4: Coordenadas de Centroides (Z-Score → Reales)**")
+            render_table_header("📍 Paso 4: Coordenadas de Centroides", f"k = {mejor_k}")
+            df_cent_vista = df_centroides[['Cluster_ID', 'Segmento', 'Centroide_Horas_Z', 'Centroide_kWh_Z', 'Centroide_Horas_Sol', 'Centroide_kWh_Dia']]
             st.dataframe(
-                df_centroides[['Cluster_ID', 'Centroide_Horas_Z', 'Centroide_kWh_Z', 'Centroide_Horas_Sol', 'Centroide_kWh_Dia']],
+                estilizar_tabla_segmento(df_cent_vista, col_seg='Segmento'),
                 use_container_width=True,
                 hide_index=True,
                 column_config={
-                    "Cluster_ID": st.column_config.NumberColumn("Clúster", format="C%d"),
+                    "Cluster_ID": st.column_config.NumberColumn("ID", format="C%d"),
+                    "Segmento": st.column_config.TextColumn("Perfil"),
                     "Centroide_Horas_Z": st.column_config.NumberColumn("Sol (Z)", format="%.2f"),
                     "Centroide_kWh_Z": st.column_config.NumberColumn("kWh (Z)", format="%.2f"),
                     "Centroide_Horas_Sol": st.column_config.NumberColumn("Sol Real", format="%.2f hrs"),
@@ -1074,7 +1359,6 @@ with tab3:
 
     st.write("")
 
-    # --- PASOS 3 Y 6: SILUETA + MAPA FINAL CON CENTROIDES MARCADOS (X) ---
     colores_base = ['#ff2a85', '#00f5d4', '#fde047', '#a855f7', '#fb923c']
     paleta_dict = {nombre: colores_base[i % len(colores_base)] for i, nombre in enumerate(nombres_seg)}
 
@@ -1097,7 +1381,6 @@ with tab3:
         plt.close(fig5)
 
     with k_col2:
-        # --- AJUSTE 2: CENTROIDES REALES DIBUJADOS CON CRUZ (X) LLAMATIVA ---
         fig6, ax6 = plt.subplots(figsize=(6, 4.3))
         sns.scatterplot(
             data=df_filtrado,
@@ -1111,7 +1394,6 @@ with tab3:
             linewidth=0.8,
             ax=ax6
         )
-        # Halo + Cruz brillante para los centroides de K-Means (Paso 6)
         ax6.scatter(
             df_centroides['Centroide_Horas_Sol'],
             df_centroides['Centroide_kWh_Dia'],
@@ -1144,7 +1426,6 @@ with tab3:
                 zorder=8
             )
 
-        # Estrella dorada en vivo del Simulador Predictivo
         ax6.scatter([horas_sim], [kwh_est], color='#ec4899', alpha=0.28, s=850, zorder=5)
         ax6.scatter([horas_sim], [kwh_est], color='#fde047', alpha=0.45, s=500, zorder=6)
         ax6.scatter([horas_sim], [kwh_est], color='#ffffff', edgecolor='#f97316', linewidth=1.8, s=300, marker='*', zorder=7,
@@ -1157,7 +1438,7 @@ with tab3:
         plt.close(fig6)
 
     st.write("")
-    st.markdown("**📊 Paso 5: Perfilamiento de Negocio (Promedios Reales y Etiquetas de Clúster)**")
+    st.markdown('<div class="section-header" style="font-size:1.25rem;">📊 Paso 5: Perfilamiento de Negocio (Promedios Reales)</div>', unsafe_allow_html=True)
     resumen = df_limpio.groupby(['cluster', 'segmento']).agg(
         Viviendas=('id_vivienda', 'count'),
         Horas_Sol_Prom=('horas_sol_dia', 'mean'),
@@ -1194,8 +1475,9 @@ with tab3:
             </div>
             """, unsafe_allow_html=True)
 
+    render_table_header("📋 Tabla Consolidada por Segmento K-Means", f"{len(resumen)} Perfiles Detectados")
     st.dataframe(
-        resumen,
+        estilizar_tabla_segmento(resumen, col_seg='segmento'),
         use_container_width=True,
         hide_index=True,
         column_config={
@@ -1243,6 +1525,16 @@ with tab4:
     st.write("")
     st.markdown(f'<div class="section-header">📂 Base de Datos Completa ({len(df_filtrado)} viviendas · Semilla {semilla_activa} + ⭐ 1 Simulación)</div>', unsafe_allow_html=True)
 
+    st.markdown("""
+    <div class="legend-strip">
+        <span class="legend-chip" style="background:#451a03; color:#fef08a; border-color:#fbbf24;">⭐ Fila Dorada: Simulación en Vivo</span>
+        <span class="legend-chip" style="background:#431407; color:#fdba74; border-color:#fb923c;">☀️ Seca</span>
+        <span class="legend-chip" style="background:#083344; color:#67e8f9; border-color:#22d3ee;">🌧️ Lluvias</span>
+        <span class="legend-chip" style="background:#064e3b; color:#6ee7b7; border-color:#10b981;">✅ Mant. Sí / Alto Rendimiento</span>
+        <span class="legend-chip" style="background:#4c0519; color:#fda4af; border-color:#f43f5e;">🚨 Mant. No / Prioridad</span>
+    </div>
+    """, unsafe_allow_html=True)
+
     fila_sim = pd.DataFrame([{
         'id_vivienda': '⭐ SIMULACIÓN',
         'temporada': 'Proyección',
@@ -1261,10 +1553,14 @@ with tab4:
         ]]
     ], ignore_index=True)
 
+    render_table_header(
+        "📊 Registro Detallado de Telemetría Solar (Con Código de Color por Estado)",
+        f"{len(df_filtrado)} registros + 1 simulación"
+    )
     st.dataframe(
-        df_vista,
+        estilizar_base_completa(df_vista),
         use_container_width=True,
-        height=550,
+        height=560,
         hide_index=True,
         column_config={
             "id_vivienda": st.column_config.TextColumn("ID Vivienda"),
@@ -1291,7 +1587,7 @@ with tab4:
     )
 
 # ==========================================================
-# 7. PIE DE PÁGINA
+# 8. PIE DE PÁGINA
 # ==========================================================
 st.markdown(f"""
 <div class="footer-bar">
