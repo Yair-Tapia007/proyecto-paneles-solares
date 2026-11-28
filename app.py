@@ -465,6 +465,9 @@ def estilizar_grafica(fig, ax, titulo, xlabel="", ylabel="", color_titulo="#fef0
     for spine in ['bottom', 'left']:
         ax.spines[spine].set_color('#475569')
 
+def cero_limpio(val):
+    return 0.0 if abs(val) < 1e-10 else round(float(val), 2)
+
 # ==========================================================
 # 2. CARGA Y PROCESAMIENTO DE DATOS POR SEMILLA (U1, U3, U5)
 # ==========================================================
@@ -545,13 +548,25 @@ def cargar_y_procesar_datos(semilla: int):
 
     mapa_nombres = dict(zip(orden, nombres))
     df_limpio['segmento'] = df_limpio['cluster'].map(mapa_nombres)
-    return df_crudo, df_limpio, rango_k, siluetas, mejor_k, scaler, km_final, mapa_nombres, nombres
+
+    # Coordenadas reales (desescaladas) y estandarizadas de los centroides (Pasos 4 y 6)
+    centroides_reales = km_final.cluster_centers_ * scaler.scale_[:2] + scaler.mean_[:2]
+    df_centroides = pd.DataFrame({
+        'Cluster_ID': list(range(mejor_k)),
+        'Segmento': [mapa_nombres[c] for c in range(mejor_k)],
+        'Centroide_Horas_Sol': np.round(centroides_reales[:, 0], 2),
+        'Centroide_kWh_Dia': np.round(centroides_reales[:, 1], 2),
+        'Centroide_Horas_Z': np.round(km_final.cluster_centers_[:, 0], 2),
+        'Centroide_kWh_Z': np.round(km_final.cluster_centers_[:, 1], 2)
+    }).sort_values('Centroide_kWh_Dia').reset_index(drop=True)
+
+    return df_crudo, df_limpio, rango_k, siluetas, mejor_k, scaler, km_final, mapa_nombres, nombres, df_centroides
 
 @st.cache_data
 def resumir_las_tres_semillas():
     filas = []
     for sem, nombre_esc in SEMILLAS_OPCIONES.items():
-        _, df_l, _, sils, mk, _, _, _, _ = cargar_y_procesar_datos(sem)
+        _, df_l, _, sils, mk, _, _, _, _, _ = cargar_y_procesar_datos(sem)
         g_si = df_l[df_l['mantenimiento_reciente'] == 'Si']['kwh_generados_dia']
         g_no = df_l[df_l['mantenimiento_reciente'] == 'No']['kwh_generados_dia']
         _, p_lev = stats.levene(g_si, g_no)
@@ -590,7 +605,10 @@ semilla_activa = st.sidebar.radio(
     index=0
 )
 
-df_crudo, df_limpio, rango_k, siluetas, mejor_k, scaler, km_final, mapa_nombres, nombres_seg = cargar_y_procesar_datos(semilla_activa)
+(
+    df_crudo, df_limpio, rango_k, siluetas, mejor_k,
+    scaler, km_final, mapa_nombres, nombres_seg, df_centroides
+) = cargar_y_procesar_datos(semilla_activa)
 
 st.sidebar.divider()
 st.sidebar.markdown("### 🎛️ Filtros de Base de Datos")
@@ -659,7 +677,7 @@ st.sidebar.markdown(f"""
     <div class="sim-bar-bg"><div class="sim-bar-fill" style="width:{potencial_pct}%;"></div></div>
     <div style="font-size:0.73rem; color:#e2e8f0; margin-bottom:8px;">Potencial solar: <b>{potencial_pct}%</b> del máximo histórico</div>
     <hr style="border-color:rgba(255,255,255,0.16); margin:8px 0;">
-    <div style="font-size:0.73rem; color:#cbd5e1;">Perfil K-Means asignado:</div>
+    <div style="font-size:0.73rem; color:#cbd5e1;">Perfil K-Means asignado (Clúster {sim_cluster}):</div>
     <div style="font-size:0.88rem; color:{sim_tag_color}; font-weight:900; margin-top:2px;">● {sim_segmento}</div>
 </div>
 """, unsafe_allow_html=True)
@@ -959,23 +977,110 @@ with tab2:
     """, unsafe_allow_html=True)
 
 # ----------------------------------------------------------
-# PESTAÑA 3: SEGMENTACIÓN K-MEANS (U5)
+# PESTAÑA 3: SEGMENTACIÓN K-MEANS COMPLETA (PASOS 1 A 6 · U5)
 # ----------------------------------------------------------
 with tab3:
     st.markdown(f'<div class="section-header">🎯 Segmentación Inteligente con K-Means (k = {mejor_k})</div>', unsafe_allow_html=True)
     st.markdown(f"""
     <div class="tab-banner banner-purple">
-        <b>🧠 Selección óptima por Silueta (U5):</b> Se evaluaron valores de <b>k = 2 hasta 6</b> sobre las variables estandarizadas (Z-score).
-        El <b>Coeficiente de Silueta máximo ({max(siluetas):.3f})</b> se obtuvo en <b>k = {mejor_k}</b>. La <b>estrella luminosa ⭐</b> ubica tu vivienda simulada en el mapa.
+        <b>🧠 Ruta completa de la Unidad 5 (Pasos 1 a 6):</b> Exploración inicial sin etiquetas → Estandarización <b>Z-score</b> (media 0, desv. est. 1)
+        → Búsqueda óptima de <b>k = 2 a 6</b> mediante <b>Coeficiente de Silueta (máx. {max(siluetas):.3f} en k = {mejor_k})</b> → Entrenamiento K-Means con
+        <b>centroides marcados (✖)</b> y perfilamiento de negocio en unidades reales.
     </div>
     """, unsafe_allow_html=True)
 
+    # --- AJUSTE 1: PASOS 1 Y 2 VISIBLES (SCATTER SIN ETIQUETAS + COMPROBACIÓN Z-SCORE) ---
+    with st.expander("🔎 Pasos 1 y 2: Nube de Puntos Inicial (Sin Etiquetas) y Comprobación Z-Score", expanded=True):
+        p1_col, p2_col = st.columns([1.2, 1])
+
+        with p1_col:
+            fig_pre, ax_pre = plt.subplots(figsize=(6.4, 3.8))
+            ax_pre.scatter(
+                df_filtrado['horas_sol_dia'],
+                df_filtrado['kwh_generados_dia'],
+                color='#94a3b8',
+                edgecolor='#38bdf8',
+                linewidth=0.7,
+                s=65,
+                alpha=0.85,
+                label='Viviendas sin clasificar'
+            )
+            estilizar_grafica(
+                fig_pre, ax_pre,
+                "Paso 1: Exploración Inicial (Sin Etiquetas ni Clústeres)",
+                "Horas de sol al día",
+                "kWh por día",
+                "#e2e8f0"
+            )
+            ax_pre.legend(facecolor='#0f172a', edgecolor='#475569', labelcolor='#f8fafc', loc='upper left')
+            plt.tight_layout()
+            st.pyplot(fig_pre)
+            plt.close(fig_pre)
+
+        with p2_col:
+            st.markdown("**⚖️ Paso 2: Verificación de Escalamiento (`StandardScaler`)**")
+            st.caption(
+                "K-Means calcula distancias Euclidianas; escalar con Z-score garantiza que las horas de sol y los kWh "
+                "tengan exactamente el mismo peso geométrico (Media = 0.00 y Desv. Est. = 1.00)."
+            )
+            z_check_df = pd.DataFrame({
+                'Variable': ['Horas de Sol / día', 'Generación (kWh/día)'],
+                'Media Original': [
+                    round(df_limpio['horas_sol_dia'].mean(), 2),
+                    round(df_limpio['kwh_generados_dia'].mean(), 2)
+                ],
+                'Desv. Original': [
+                    round(df_limpio['horas_sol_dia'].std(ddof=0), 2),
+                    round(df_limpio['kwh_generados_dia'].std(ddof=0), 2)
+                ],
+                'Media Z-Score': [
+                    cero_limpio(df_limpio['horas_sol_z'].mean()),
+                    cero_limpio(df_limpio['kwh_z'].mean())
+                ],
+                'Desv. Z-Score': [
+                    round(df_limpio['horas_sol_z'].std(ddof=0), 2),
+                    round(df_limpio['kwh_z'].std(ddof=0), 2)
+                ]
+            })
+            styled_z = (
+                z_check_df.style
+                .format({
+                    'Media Original': '{:.2f}',
+                    'Desv. Original': '{:.2f}',
+                    'Media Z-Score': '{:.2f}',
+                    'Desv. Z-Score': '{:.2f}'
+                })
+                .set_properties(subset=['Media Z-Score', 'Desv. Z-Score'], **{
+                    'background-color': '#06332c',
+                    'color': '#6ee7b7',
+                    'font-weight': 'bold'
+                })
+            )
+            st.dataframe(styled_z, use_container_width=True, hide_index=True)
+
+            st.markdown("**📍 Paso 4: Coordenadas de Centroides (Z-Score → Reales)**")
+            st.dataframe(
+                df_centroides[['Cluster_ID', 'Centroide_Horas_Z', 'Centroide_kWh_Z', 'Centroide_Horas_Sol', 'Centroide_kWh_Dia']],
+                use_container_width=True,
+                hide_index=True,
+                column_config={
+                    "Cluster_ID": st.column_config.NumberColumn("Clúster", format="C%d"),
+                    "Centroide_Horas_Z": st.column_config.NumberColumn("Sol (Z)", format="%.2f"),
+                    "Centroide_kWh_Z": st.column_config.NumberColumn("kWh (Z)", format="%.2f"),
+                    "Centroide_Horas_Sol": st.column_config.NumberColumn("Sol Real", format="%.2f hrs"),
+                    "Centroide_kWh_Dia": st.column_config.NumberColumn("kWh Real", format="%.2f kWh")
+                }
+            )
+
+    st.write("")
+
+    # --- PASOS 3 Y 6: SILUETA + MAPA FINAL CON CENTROIDES MARCADOS (X) ---
     colores_base = ['#ff2a85', '#00f5d4', '#fde047', '#a855f7', '#fb923c']
     paleta_dict = {nombre: colores_base[i % len(colores_base)] for i, nombre in enumerate(nombres_seg)}
 
     k_col1, k_col2 = st.columns(2)
     with k_col1:
-        fig5, ax5 = plt.subplots(figsize=(6, 4.2))
+        fig5, ax5 = plt.subplots(figsize=(6, 4.3))
         ax5.fill_between(rango_k, siluetas, color='#c084fc', alpha=0.18)
         ax5.plot(rango_k, siluetas, color='#e879f9', linewidth=7, alpha=0.22)
         ax5.plot(rango_k, siluetas, marker='o', color='#22d3ee', linewidth=2.8, markersize=9, markerfacecolor='#050816', markeredgewidth=2.5)
@@ -985,39 +1090,75 @@ with tab3:
             ax5.annotate(f"{s_val:.3f}", (k_val, s_val), textcoords="offset points", xytext=(0, 10),
                          ha='center', color='#f8fafc', fontsize=8.5, fontweight='bold')
         ax5.set_ylim(min(siluetas) - 0.06, max(siluetas) + 0.08)
-        estilizar_grafica(fig5, ax5, "Evaluación de k (Coeficiente de Silueta)", "Número de clústeres (k)", "Coeficiente de Silueta", "#f5d0fe")
+        estilizar_grafica(fig5, ax5, "Paso 3: Evaluación de k (Coeficiente de Silueta)", "Número de clústeres (k)", "Coeficiente de Silueta", "#f5d0fe")
         ax5.legend(facecolor='#0f172a', edgecolor='#475569', labelcolor='#f8fafc')
         plt.tight_layout()
         st.pyplot(fig5)
         plt.close(fig5)
 
     with k_col2:
-        fig6, ax6 = plt.subplots(figsize=(6, 4.2))
+        # --- AJUSTE 2: CENTROIDES REALES DIBUJADOS CON CRUZ (X) LLAMATIVA ---
+        fig6, ax6 = plt.subplots(figsize=(6, 4.3))
         sns.scatterplot(
             data=df_filtrado,
             x='horas_sol_dia',
             y='kwh_generados_dia',
             hue='segmento',
             palette=paleta_dict,
-            s=90,
-            alpha=0.92,
+            s=88,
+            alpha=0.88,
             edgecolor='#050816',
             linewidth=0.8,
             ax=ax6
         )
-        ax6.scatter([horas_sim], [kwh_est], color='#ec4899', alpha=0.30, s=900, zorder=5)
-        ax6.scatter([horas_sim], [kwh_est], color='#fde047', alpha=0.45, s=540, zorder=6)
-        ax6.scatter([horas_sim], [kwh_est], color='#ffffff', edgecolor='#f97316', linewidth=1.8, s=320, marker='*', zorder=7,
+        # Halo + Cruz brillante para los centroides de K-Means (Paso 6)
+        ax6.scatter(
+            df_centroides['Centroide_Horas_Sol'],
+            df_centroides['Centroide_kWh_Dia'],
+            color='#22d3ee',
+            alpha=0.28,
+            s=650,
+            zorder=5
+        )
+        ax6.scatter(
+            df_centroides['Centroide_Horas_Sol'],
+            df_centroides['Centroide_kWh_Dia'],
+            color='#ffffff',
+            edgecolor='#060714',
+            linewidth=2.0,
+            s=230,
+            marker='X',
+            zorder=6,
+            label='✖ Centroides K-Means'
+        )
+        for _, c_row in df_centroides.iterrows():
+            ax6.annotate(
+                f"C{int(c_row['Cluster_ID'])}",
+                (c_row['Centroide_Horas_Sol'], c_row['Centroide_kWh_Dia']),
+                textcoords="offset points",
+                xytext=(9, 8),
+                color='#ffffff',
+                fontsize=9,
+                fontweight='bold',
+                bbox=dict(boxstyle='round,pad=0.22', facecolor='#0f172a', edgecolor='#22d3ee', alpha=0.92),
+                zorder=8
+            )
+
+        # Estrella dorada en vivo del Simulador Predictivo
+        ax6.scatter([horas_sim], [kwh_est], color='#ec4899', alpha=0.28, s=850, zorder=5)
+        ax6.scatter([horas_sim], [kwh_est], color='#fde047', alpha=0.45, s=500, zorder=6)
+        ax6.scatter([horas_sim], [kwh_est], color='#ffffff', edgecolor='#f97316', linewidth=1.8, s=300, marker='*', zorder=7,
                     label='⭐ Tu Simulación')
-        estilizar_grafica(fig6, ax6, f"Mapa de Segmentos Neón (K-Means, k={mejor_k})", "Horas de sol al día", "kWh por día", "#67e8f9")
-        ax6.legend(title="Perfil", facecolor='#0f172a', edgecolor='#475569', labelcolor='#f8fafc', title_fontsize=9, fontsize=8)
+
+        estilizar_grafica(fig6, ax6, f"Paso 6: Mapa de Segmentos y Centroides (k={mejor_k})", "Horas de sol al día", "kWh por día", "#67e8f9")
+        ax6.legend(title="Perfil y Referencias", facecolor='#0f172a', edgecolor='#475569', labelcolor='#f8fafc', title_fontsize=8.5, fontsize=7.8, loc='upper left')
         plt.tight_layout()
         st.pyplot(fig6)
         plt.close(fig6)
 
     st.write("")
-    st.markdown("**📊 Tarjetas y Resumen Real por Segmento**")
-    resumen = df_limpio.groupby('segmento').agg(
+    st.markdown("**📊 Paso 5: Perfilamiento de Negocio (Promedios Reales y Etiquetas de Clúster)**")
+    resumen = df_limpio.groupby(['cluster', 'segmento']).agg(
         Viviendas=('id_vivienda', 'count'),
         Horas_Sol_Prom=('horas_sol_dia', 'mean'),
         kWh_Prom=('kwh_generados_dia', 'mean'),
@@ -1040,12 +1181,14 @@ with tab3:
         with seg_cols[idx]:
             st.markdown(f"""
             <div class="seg-card" style="background:{bg}; border:1px solid {bord}; border-left:6px solid {bord}; box-shadow: 0 8px 22px rgba(0,0,0,0.35);">
-                <div style="font-size:0.80rem; font-weight:800; color:{col_txt}; text-transform:uppercase;">{row['segmento']}</div>
-                <div style="font-family:'Outfit',sans-serif; font-size:1.75rem; font-weight:900; color:#ffffff; margin:6px 0;">
+                <div style="font-size:0.78rem; font-weight:800; color:{col_txt}; text-transform:uppercase;">
+                    Clúster C{int(row['cluster'])} · {row['segmento']}
+                </div>
+                <div style="font-family:'Outfit',sans-serif; font-size:1.72rem; font-weight:900; color:#ffffff; margin:6px 0;">
                     {int(row['Viviendas'])} viviendas · {row['kWh_Prom']:.2f} kWh/día
                 </div>
-                <div style="font-size:0.88rem; color:#e2e8f0;">
-                    ☀️ Sol prom.: <b>{row['Horas_Sol_Prom']:.2f} hrs</b> &nbsp;|&nbsp; 💰 Ahorro: <b>${row['Ahorro_Mensual_MXN']:,.2f} MXN/mes</b>
+                <div style="font-size:0.86rem; color:#e2e8f0;">
+                    ✖ Centroide: <b>{row['Horas_Sol_Prom']:.2f} hrs</b> / <b>{row['kWh_Prom']:.2f} kWh</b> &nbsp;|&nbsp; 💰 <b>${row['Ahorro_Mensual_MXN']:,.2f} MXN/mes</b>
                 </div>
                 <div style="font-size:0.82rem; color:{col_txt}; font-weight:700; margin-top:8px;">{accion}</div>
             </div>
@@ -1056,11 +1199,12 @@ with tab3:
         use_container_width=True,
         hide_index=True,
         column_config={
-            "segmento": st.column_config.TextColumn("Segmento"),
+            "cluster": st.column_config.NumberColumn("Clúster ID", format="C%d"),
+            "segmento": st.column_config.TextColumn("Perfil de Negocio"),
             "Viviendas": st.column_config.NumberColumn("Viviendas", format="%d casas"),
-            "Horas_Sol_Prom": st.column_config.NumberColumn("Sol Promedio", format="%.2f hrs"),
-            "kWh_Prom": st.column_config.NumberColumn("Generación Prom.", format="%.2f kWh"),
-            "Ahorro_Mensual_MXN": st.column_config.NumberColumn("Ahorro Mensual", format="$%,.2f MXN")
+            "Horas_Sol_Prom": st.column_config.NumberColumn("Centroide Sol", format="%.2f hrs"),
+            "kWh_Prom": st.column_config.NumberColumn("Centroide Generación", format="%.2f kWh"),
+            "Ahorro_Mensual_MXN": st.column_config.NumberColumn("Ahorro Mensual Prom.", format="$%,.2f MXN")
         }
     )
 
@@ -1106,7 +1250,7 @@ with tab4:
         'horas_sol_dia': horas_sim,
         'kwh_generados_dia': kwh_est,
         'ahorro_mensual_mxn': ahorro_est,
-        'segmento': sim_segmento
+        'segmento': f"C{sim_cluster} · {sim_segmento}"
     }])
 
     df_vista = pd.concat([
