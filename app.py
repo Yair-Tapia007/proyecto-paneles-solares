@@ -312,6 +312,7 @@ st.markdown("""
     <p class="hero-desc">
         <b>Pregunta de decisión:</b> <i>¿Qué factores determinan la generación eléctrica diaria y cómo debemos
         segmentar a las viviendas para priorizar las rutas de mantenimiento preventivo?</i>
+        <b>Yair Gustavo Tapia Vazquez 23680100</b>
     </p>
 </div>
 """, unsafe_allow_html=True)
