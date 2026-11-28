@@ -9,10 +9,10 @@ from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 
 # ==========================================================
-# 1. CONFIGURACIÓN Y DISEÑO CSS AVANZADO (SOLAR AURORA NEON)
+# 1. CONFIGURACIÓN Y DISEÑO CSS MULTICOLOR (SOLAR PRISM NEON)
 # ==========================================================
 st.set_page_config(
-    page_title="Solar Analytics · Eficiencia y Ahorro",
+    page_title="Solar Prism · Eficiencia y Ahorro",
     page_icon="☀️",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -20,173 +20,223 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-    /* Tipografía global */
     html, body, [class*="css"] {
         font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
-    /* Fondo principal con aura solar, cian y malla tecnológica */
+    /* Animaciones suaves */
+    @keyframes gradientFlow {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+    @keyframes pulseDot {
+        0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.85); }
+        70% { transform: scale(1.1); box-shadow: 0 0 0 10px rgba(16, 185, 129, 0); }
+        100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    /* Fondo principal vibrante con auras prismáticas y malla */
     .stApp {
-        background-color: #050814;
+        background-color: #060714;
         background-image:
-            radial-gradient(circle at 12% 8%, rgba(245, 158, 11, 0.22) 0%, transparent 38%),
-            radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.20) 0%, transparent 40%),
-            radial-gradient(circle at 75% 85%, rgba(16, 185, 129, 0.14) 0%, transparent 42%),
-            radial-gradient(circle at 20% 80%, rgba(139, 92, 246, 0.14) 0%, transparent 40%),
-            linear-gradient(rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
-        background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 38px 38px, 38px 38px;
+            radial-gradient(circle at 8% 10%, rgba(251, 146, 60, 0.30) 0%, transparent 36%),
+            radial-gradient(circle at 92% 10%, rgba(34, 211, 238, 0.28) 0%, transparent 38%),
+            radial-gradient(circle at 52% 42%, rgba(192, 132, 252, 0.16) 0%, transparent 45%),
+            radial-gradient(circle at 85% 88%, rgba(16, 185, 129, 0.24) 0%, transparent 40%),
+            radial-gradient(circle at 12% 88%, rgba(244, 63, 94, 0.24) 0%, transparent 40%),
+            linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 34px 34px, 34px 34px;
         color: #f8fafc;
     }
 
-    /* Barra lateral futurista */
+    /* Barra lateral con degradado galáctico y borde neón */
     section[data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #0b132b 0%, #070d1f 55%, #040712 100%);
-        border-right: 1px solid rgba(251, 191, 36, 0.28);
-        box-shadow: 6px 0 30px rgba(0, 0, 0, 0.45);
+        background: linear-gradient(180deg, #130f2e 0%, #0b132b 45%, #060919 100%);
+        border-right: 2px solid rgba(192, 132, 252, 0.35);
+        box-shadow: 8px 0 35px rgba(0, 0, 0, 0.6);
     }
 
     .sidebar-brand {
-        background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(56, 189, 248, 0.14));
-        border: 1px solid rgba(251, 191, 36, 0.45);
-        border-radius: 16px;
-        padding: 14px 16px;
+        background: linear-gradient(135deg, rgba(251, 191, 36, 0.25) 0%, rgba(236, 72, 153, 0.22) 50%, rgba(34, 211, 238, 0.25) 100%);
+        border: 1.5px solid rgba(251, 191, 36, 0.6);
+        border-radius: 18px;
+        padding: 16px;
         text-align: center;
-        margin-bottom: 16px;
-        box-shadow: 0 0 22px rgba(245, 158, 11, 0.15);
+        margin-bottom: 18px;
+        box-shadow: 0 0 28px rgba(236, 72, 153, 0.22), inset 0 0 18px rgba(251, 191, 36, 0.12);
     }
     .sidebar-brand-title {
         font-family: 'Outfit', sans-serif;
-        font-size: 1.2rem;
+        font-size: 1.32rem;
         font-weight: 900;
-        background: linear-gradient(90deg, #fef08a, #f59e0b, #38bdf8);
+        background: linear-gradient(90deg, #fef08a, #fb923c, #f472b6, #22d3ee);
+        background-size: 200% auto;
+        animation: gradientFlow 5s ease infinite;
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         margin: 0;
     }
     .sidebar-brand-sub {
-        font-size: 0.74rem;
-        color: #94a3b8;
-        letter-spacing: 0.8px;
+        font-size: 0.72rem;
+        color: #e2e8f0;
+        letter-spacing: 1px;
         text-transform: uppercase;
         font-weight: 700;
-        margin-top: 2px;
+        margin-top: 3px;
     }
 
-    /* Encabezado Hero Premium */
+    /* Encabezado Hero Multicolor Animado */
     .hero-container {
         position: relative;
-        background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(23, 37, 84, 0.78) 55%, rgba(15, 23, 42, 0.95) 100%);
-        border: 1px solid rgba(251, 191, 36, 0.45);
-        border-radius: 22px;
-        padding: 28px 34px 24px 34px;
+        background: linear-gradient(135deg, rgba(24, 18, 56, 0.92) 0%, rgba(15, 23, 58, 0.88) 50%, rgba(17, 36, 56, 0.92) 100%);
+        border: 1.5px solid rgba(251, 191, 36, 0.5);
+        border-radius: 24px;
+        padding: 30px 36px 26px 36px;
         margin-bottom: 24px;
         overflow: hidden;
-        box-shadow: 0 0 40px rgba(245, 158, 11, 0.16), 0 18px 36px rgba(0, 0, 0, 0.55);
+        box-shadow:
+            0 0 45px rgba(245, 158, 11, 0.20),
+            0 0 30px rgba(168, 85, 247, 0.18),
+            0 20px 42px rgba(0, 0, 0, 0.6);
     }
     .hero-ribbon {
         position: absolute;
         top: 0;
         left: 0;
         right: 0;
-        height: 5px;
-        background: linear-gradient(90deg, #fde047, #f59e0b, #f97316, #38bdf8, #10b981);
+        height: 6px;
+        background: linear-gradient(90deg, #fde047, #f97316, #ec4899, #a855f7, #22d3ee, #10b981, #fde047);
+        background-size: 250% 250%;
+        animation: gradientFlow 6s linear infinite;
     }
     .hero-top-row {
         display: flex;
         flex-wrap: wrap;
+        align-items: center;
         gap: 10px;
         margin-bottom: 14px;
     }
     .pill {
-        background: rgba(251, 191, 36, 0.16);
+        background: linear-gradient(90deg, rgba(251, 191, 36, 0.22), rgba(249, 115, 22, 0.22));
         color: #fef08a;
-        border: 1px solid rgba(251, 191, 36, 0.55);
+        border: 1px solid rgba(251, 191, 36, 0.65);
         padding: 5px 14px;
         border-radius: 999px;
         font-size: 0.76rem;
         font-weight: 800;
-        letter-spacing: 0.5px;
         font-family: 'JetBrains Mono', monospace;
     }
     .pill-blue {
-        background: rgba(56, 189, 248, 0.16);
-        color: #7dd3fc;
-        border: 1px solid rgba(56, 189, 248, 0.55);
+        background: linear-gradient(90deg, rgba(34, 211, 238, 0.22), rgba(59, 130, 246, 0.22));
+        color: #67e8f9;
+        border-color: rgba(34, 211, 238, 0.65);
     }
-    .pill-green {
-        background: rgba(16, 185, 129, 0.16);
+    .pill-purple {
+        background: linear-gradient(90deg, rgba(192, 132, 252, 0.22), rgba(236, 72, 153, 0.22));
+        color: #f5d0fe;
+        border-color: rgba(232, 121, 249, 0.65);
+    }
+    .pill-live {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(16, 185, 129, 0.20);
         color: #6ee7b7;
-        border: 1px solid rgba(16, 185, 129, 0.55);
+        border: 1px solid rgba(16, 185, 129, 0.65);
+        padding: 5px 14px;
+        border-radius: 999px;
+        font-size: 0.76rem;
+        font-weight: 800;
+        font-family: 'JetBrains Mono', monospace;
+    }
+    .live-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background-color: #34d399;
+        display: inline-block;
+        animation: pulseDot 1.8s infinite;
     }
     .hero-title {
         font-family: 'Outfit', sans-serif;
-        background: linear-gradient(90deg, #fef08a 0%, #fbbf24 35%, #fb923c 65%, #38bdf8 100%);
+        background: linear-gradient(90deg, #fef08a 0%, #fb923c 30%, #f472b6 62%, #22d3ee 100%);
+        background-size: 200% auto;
+        animation: gradientFlow 7s ease infinite;
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
-        font-size: 2.55rem;
+        font-size: 2.7rem;
         font-weight: 900;
         margin: 0 0 10px 0;
         line-height: 1.12;
-        letter-spacing: -0.5px;
+        letter-spacing: -0.6px;
     }
     .hero-desc {
-        color: #dbeafe;
-        font-size: 1.02rem;
-        margin: 0 0 16px 0;
+        color: #e0f2fe;
+        font-size: 1.03rem;
+        margin: 0 0 18px 0;
         line-height: 1.55;
     }
     .author-bar {
         display: inline-flex;
+        flex-wrap: wrap;
         align-items: center;
         gap: 12px;
-        background: rgba(5, 8, 20, 0.65);
-        border: 1px solid rgba(56, 189, 248, 0.35);
-        padding: 8px 18px;
-        border-radius: 12px;
-        font-size: 0.88rem;
-        color: #e2e8f0;
+        background: linear-gradient(90deg, rgba(15, 23, 42, 0.85), rgba(49, 46, 129, 0.55));
+        border: 1px solid rgba(168, 85, 247, 0.55);
+        padding: 9px 20px;
+        border-radius: 14px;
+        font-size: 0.90rem;
+        color: #f8fafc;
+        box-shadow: 0 0 18px rgba(168, 85, 247, 0.22);
     }
     .author-id {
         font-family: 'JetBrains Mono', monospace;
-        color: #fde047;
-        font-weight: 700;
-        background: rgba(251, 191, 36, 0.14);
-        padding: 2px 10px;
-        border-radius: 6px;
+        color: #060714;
+        font-weight: 800;
+        background: linear-gradient(90deg, #fde047, #fb923c);
+        padding: 3px 11px;
+        border-radius: 8px;
     }
 
-    /* Tarjetas KPI personalizadas de alto impacto */
+    /* Tarjetas KPI Multicolor */
     .kpi-card {
-        background: linear-gradient(155deg, rgba(22, 33, 62, 0.92) 0%, rgba(10, 15, 32, 0.96) 100%);
-        border: 1px solid rgba(148, 163, 184, 0.22);
-        border-radius: 18px;
+        border-radius: 20px;
         padding: 18px 20px;
         position: relative;
         overflow: hidden;
         transition: transform 0.25s ease, box-shadow 0.25s ease;
-        margin-bottom: 10px;
+        margin-bottom: 12px;
     }
     .kpi-card:hover {
-        transform: translateY(-4px);
-    }
-    .kpi-gold {
-        border-top: 4px solid #fbbf24;
-        box-shadow: 0 10px 26px rgba(245, 158, 11, 0.16);
+        transform: translateY(-5px) scale(1.01);
     }
     .kpi-cyan {
-        border-top: 4px solid #38bdf8;
-        box-shadow: 0 10px 26px rgba(56, 189, 248, 0.16);
+        background: linear-gradient(145deg, rgba(8, 51, 68, 0.85) 0%, rgba(12, 19, 45, 0.96) 100%);
+        border: 1px solid rgba(34, 211, 238, 0.45);
+        border-top: 4px solid #22d3ee;
+        box-shadow: 0 10px 28px rgba(34, 211, 238, 0.20);
+    }
+    .kpi-gold {
+        background: linear-gradient(145deg, rgba(69, 26, 3, 0.85) 0%, rgba(15, 19, 42, 0.96) 100%);
+        border: 1px solid rgba(251, 191, 36, 0.50);
+        border-top: 4px solid #fbbf24;
+        box-shadow: 0 10px 28px rgba(245, 158, 11, 0.22);
+    }
+    .kpi-magenta {
+        background: linear-gradient(145deg, rgba(74, 4, 78, 0.80) 0%, rgba(15, 19, 45, 0.96) 100%);
+        border: 1px solid rgba(232, 121, 249, 0.48);
+        border-top: 4px solid #e879f9;
+        box-shadow: 0 10px 28px rgba(217, 70, 239, 0.20);
     }
     .kpi-emerald {
-        border-top: 4px solid #10b981;
-        box-shadow: 0 10px 26px rgba(16, 185, 129, 0.16);
-    }
-    .kpi-purple {
-        border-top: 4px solid #a855f7;
-        box-shadow: 0 10px 26px rgba(168, 85, 247, 0.16);
+        background: linear-gradient(145deg, rgba(6, 78, 59, 0.82) 0%, rgba(11, 20, 42, 0.96) 100%);
+        border: 1px solid rgba(52, 211, 153, 0.50);
+        border-top: 4px solid #34d399;
+        box-shadow: 0 10px 28px rgba(16, 185, 129, 0.22);
     }
     .kpi-top {
         display: flex;
@@ -198,176 +248,207 @@ st.markdown("""
         font-size: 0.74rem;
         font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.8px;
-        color: #94a3b8;
+        letter-spacing: 0.9px;
+        color: #cbd5e1;
     }
     .kpi-icon {
-        width: 34px;
-        height: 34px;
-        border-radius: 10px;
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.1rem;
-        background: rgba(255, 255, 255, 0.07);
+        font-size: 1.2rem;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.20);
     }
     .kpi-value {
         font-family: 'Outfit', sans-serif;
-        font-size: 1.95rem;
+        font-size: 2.05rem;
         font-weight: 900;
         color: #ffffff;
-        line-height: 1.15;
+        line-height: 1.12;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
     }
     .kpi-sub {
         font-size: 0.78rem;
         margin-top: 6px;
-        font-weight: 600;
-        color: #cbd5e1;
+        font-weight: 700;
+        color: #e2e8f0;
     }
 
-    /* Pestañas estilo barra neón */
+    /* Pestañas Multicolor Vibrantes */
     .stTabs [data-baseweb="tab-list"] {
         gap: 10px;
-        background: rgba(11, 19, 43, 0.9);
-        padding: 9px;
-        border-radius: 16px;
-        border: 1px solid rgba(56, 189, 248, 0.28);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-        margin-bottom: 20px;
+        background: linear-gradient(90deg, rgba(19, 15, 46, 0.92), rgba(11, 23, 48, 0.92));
+        padding: 10px;
+        border-radius: 18px;
+        border: 1.5px solid rgba(168, 85, 247, 0.35);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+        margin-bottom: 22px;
     }
     .stTabs [data-baseweb="tab"] {
-        background-color: rgba(30, 41, 59, 0.45);
-        color: #cbd5e1;
-        border-radius: 11px;
+        background-color: rgba(30, 41, 59, 0.55);
+        color: #e2e8f0;
+        border-radius: 12px;
         padding: 12px 20px;
         font-weight: 700;
-        border: 1px solid transparent;
-        transition: all 0.2s ease;
+        border: 1px solid rgba(148, 163, 184, 0.18);
+        transition: all 0.25s ease;
     }
     .stTabs [data-baseweb="tab"]:hover {
-        background-color: rgba(56, 189, 248, 0.16);
+        background: linear-gradient(90deg, rgba(56, 189, 248, 0.25), rgba(192, 132, 252, 0.25));
         color: #ffffff;
-        border-color: rgba(56, 189, 248, 0.4);
+        border-color: rgba(56, 189, 248, 0.6);
     }
     .stTabs [aria-selected="true"] {
-        background: linear-gradient(90deg, #fde047 0%, #f59e0b 55%, #ea580c 100%) !important;
-        color: #050814 !important;
+        background: linear-gradient(90deg, #fde047 0%, #f97316 48%, #ec4899 100%) !important;
+        color: #060714 !important;
         font-weight: 900 !important;
-        box-shadow: 0 0 22px rgba(245, 158, 11, 0.55);
+        border: none !important;
+        box-shadow: 0 0 24px rgba(249, 115, 22, 0.55);
     }
 
-    /* Tarjetas de narrativa (Glassmorphism) */
-    .glass-card {
-        background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.72));
-        border: 1px solid rgba(56, 189, 248, 0.3);
-        border-left: 5px solid #38bdf8;
-        border-radius: 14px;
+    /* Banners de sección por pestaña */
+    .tab-banner {
+        border-radius: 16px;
         padding: 16px 22px;
         margin-bottom: 18px;
-        color: #e2e8f0;
+        color: #f8fafc;
         font-size: 0.95rem;
-        line-height: 1.62;
-        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+        line-height: 1.6;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .banner-orange {
+        background: linear-gradient(135deg, rgba(124, 45, 18, 0.45), rgba(15, 23, 42, 0.90));
+        border: 1px solid rgba(251, 146, 60, 0.45);
+        border-left: 6px solid #fb923c;
+    }
+    .banner-cyan {
+        background: linear-gradient(135deg, rgba(8, 51, 68, 0.55), rgba(15, 23, 42, 0.90));
+        border: 1px solid rgba(34, 211, 238, 0.45);
+        border-left: 6px solid #22d3ee;
+    }
+    .banner-purple {
+        background: linear-gradient(135deg, rgba(88, 28, 135, 0.48), rgba(15, 23, 42, 0.90));
+        border: 1px solid rgba(192, 132, 252, 0.50);
+        border-left: 6px solid #c084fc;
     }
 
-    /* Caja del Simulador en la barra lateral */
+    /* Caja del Simulador Neón Dinámico */
     .sim-box {
-        background: linear-gradient(155deg, rgba(251, 191, 36, 0.20) 0%, rgba(15, 23, 42, 0.96) 75%);
-        border: 1px solid rgba(251, 191, 36, 0.65);
-        border-radius: 16px;
-        padding: 16px;
+        border-radius: 18px;
+        padding: 18px;
         margin-top: 10px;
         margin-bottom: 14px;
-        box-shadow: 0 0 26px rgba(245, 158, 11, 0.22);
     }
     .sim-bar-bg {
         width: 100%;
-        height: 9px;
-        background: rgba(148, 163, 184, 0.2);
+        height: 11px;
+        background: rgba(255, 255, 255, 0.12);
         border-radius: 999px;
         overflow: hidden;
-        margin: 8px 0 4px 0;
+        margin: 10px 0 5px 0;
     }
     .sim-bar-fill {
         height: 100%;
-        background: linear-gradient(90deg, #f97316, #fbbf24, #34d399);
+        background: linear-gradient(90deg, #f43f5e, #fb923c, #fde047, #34d399, #22d3ee);
         border-radius: 999px;
     }
 
-    /* Tarjetas de recomendación */
-    .rec-card {
-        background: linear-gradient(160deg, rgba(23, 37, 84, 0.72) 0%, rgba(10, 15, 32, 0.96) 100%);
-        border: 1px solid rgba(148, 163, 184, 0.24);
+    /* Tarjetas de Segmento (U5) y Recomendaciones (U6) */
+    .seg-card {
         border-radius: 18px;
+        padding: 18px 20px;
+        height: 100%;
+        margin-bottom: 12px;
+        transition: transform 0.25s ease;
+    }
+    .seg-card:hover {
+        transform: translateY(-4px);
+    }
+    .rec-card {
+        border-radius: 20px;
         padding: 22px;
         height: 100%;
         transition: transform 0.25s ease;
     }
     .rec-card:hover {
-        transform: translateY(-4px);
+        transform: translateY(-5px);
+    }
+    .rec-badge {
+        display: inline-block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.72rem;
+        font-weight: 800;
+        padding: 3px 10px;
+        border-radius: 999px;
+        margin-bottom: 10px;
+        letter-spacing: 0.5px;
     }
     .rec-card h4 {
         font-family: 'Outfit', sans-serif;
         margin: 0 0 10px 0;
-        font-size: 1.12rem;
-        font-weight: 800;
+        font-size: 1.15rem;
+        font-weight: 900;
     }
     .rec-card p {
-        color: #dbeafe;
+        color: #e2e8f0;
         font-size: 0.92rem;
         line-height: 1.58;
         margin: 0;
     }
 
-    /* Encabezados de sección */
+    /* Encabezados de sección degradados */
     .section-header {
         font-family: 'Outfit', sans-serif;
-        color: #fef08a;
-        font-size: 1.42rem;
-        font-weight: 800;
+        font-size: 1.5rem;
+        font-weight: 900;
+        background: linear-gradient(90deg, #fef08a, #fb923c, #38bdf8);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
         border-bottom: 2px solid rgba(251, 191, 36, 0.35);
         padding-bottom: 8px;
         margin: 6px 0 18px 0;
-        letter-spacing: 0.2px;
     }
 
-    /* Marco luminoso para todas las gráficas de Matplotlib */
+    /* Marco brillante para las gráficas */
     div[data-testid="stPyplot"] {
-        border: 1px solid rgba(56, 189, 248, 0.28);
-        border-radius: 16px;
+        border: 1.5px solid rgba(192, 132, 252, 0.38);
+        border-radius: 18px;
         overflow: hidden;
-        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-        background: #091022;
-        padding: 6px;
+        box-shadow: 0 0 24px rgba(56, 189, 248, 0.14), 0 12px 30px rgba(0, 0, 0, 0.55);
+        background: #090e21;
+        padding: 8px;
     }
 
-    /* Botón de descarga degradado llamativo */
+    /* Botón de descarga con gradiente neón animado */
     div.stDownloadButton > button {
-        background: linear-gradient(90deg, #fde047 0%, #f59e0b 50%, #ea580c 100%) !important;
-        color: #050814 !important;
+        background: linear-gradient(90deg, #fde047 0%, #f97316 45%, #ec4899 100%) !important;
+        color: #060714 !important;
         font-weight: 900 !important;
         border: none !important;
-        border-radius: 12px !important;
-        padding: 12px 26px !important;
-        font-size: 0.96rem !important;
-        box-shadow: 0 0 22px rgba(245, 158, 11, 0.45) !important;
-        transition: transform 0.2s ease !important;
+        border-radius: 14px !important;
+        padding: 13px 28px !important;
+        font-size: 0.98rem !important;
+        box-shadow: 0 0 26px rgba(236, 72, 153, 0.45) !important;
+        transition: all 0.25s ease !important;
     }
     div.stDownloadButton > button:hover {
-        transform: translateY(-2px) !important;
-        box-shadow: 0 0 30px rgba(251, 191, 36, 0.65) !important;
+        transform: translateY(-2px) scale(1.01) !important;
+        box-shadow: 0 0 36px rgba(251, 191, 36, 0.65) !important;
     }
 
-    /* Footer */
+    /* Pie de página multicolor */
     .footer-bar {
-        margin-top: 28px;
-        padding: 14px 20px;
-        background: rgba(11, 19, 43, 0.78);
-        border: 1px solid rgba(56, 189, 248, 0.22);
-        border-radius: 14px;
+        margin-top: 30px;
+        padding: 16px 22px;
+        background: linear-gradient(90deg, rgba(24, 18, 56, 0.85), rgba(11, 23, 48, 0.85), rgba(6, 48, 45, 0.85));
+        border: 1px solid rgba(56, 189, 248, 0.35);
+        border-radius: 16px;
         text-align: center;
-        color: #94a3b8;
-        font-size: 0.84rem;
+        color: #cbd5e1;
+        font-size: 0.86rem;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -384,18 +465,18 @@ def render_kpi(titulo, valor, subtitulo, icono, estilo="kpi-gold"):
     </div>
     """, unsafe_allow_html=True)
 
-def estilizar_grafica(fig, ax, titulo, xlabel="", ylabel=""):
-    fig.patch.set_facecolor('#091022')
-    ax.set_facecolor('#050914')
-    ax.set_title(titulo, color='#fef08a', fontsize=12, fontweight='bold', pad=13)
-    ax.set_xlabel(xlabel, color='#cbd5e1', fontsize=9.8, fontweight='semibold')
-    ax.set_ylabel(ylabel, color='#cbd5e1', fontsize=9.8, fontweight='semibold')
+def estilizar_grafica(fig, ax, titulo, xlabel="", ylabel="", color_titulo="#fef08a"):
+    fig.patch.set_facecolor('#090e21')
+    ax.set_facecolor('#050816')
+    ax.set_title(titulo, color=color_titulo, fontsize=12.2, fontweight='bold', pad=14)
+    ax.set_xlabel(xlabel, color='#e2e8f0', fontsize=9.8, fontweight='semibold')
+    ax.set_ylabel(ylabel, color='#e2e8f0', fontsize=9.8, fontweight='semibold')
     ax.tick_params(colors='#94a3b8', labelsize=9)
-    ax.grid(color='#1e293b', linestyle='--', linewidth=0.75, alpha=0.8)
+    ax.grid(color='#1e293b', linestyle='--', linewidth=0.8, alpha=0.85)
     for spine in ['top', 'right']:
         ax.spines[spine].set_visible(False)
     for spine in ['bottom', 'left']:
-        ax.spines[spine].set_color('#334155')
+        ax.spines[spine].set_color('#475569')
 
 # ==========================================================
 # 2. CARGA Y PROCESAMIENTO DE DATOS (U1, U3, U5)
@@ -484,7 +565,8 @@ st.markdown("""
     <div class="hero-top-row">
         <span class="pill">⚡ INC-2505 · Análisis y Exploración de Datos</span>
         <span class="pill pill-blue">🏠 150 Viviendas Monitoreadas</span>
-        <span class="pill pill-green">● Telemetría Solar en Vivo</span>
+        <span class="pill pill-purple">🧠 ML · K-Means + Regresión</span>
+        <span class="pill-live"><span class="live-dot"></span>Telemetría Solar Activa</span>
     </div>
     <h1 class="hero-title">☀️ Eficiencia de Paneles Solares y Ahorro Eléctrico</h1>
     <p class="hero-desc">
@@ -499,17 +581,17 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ==========================================================
-# 4. BARRA LATERAL INTERACTIVA (FILTROS + SIMULADOR)
+# 4. BARRA LATERAL INTERACTIVA (FILTROS + SIMULADOR DINÁMICO)
 # ==========================================================
 st.sidebar.markdown("""
 <div class="sidebar-brand">
-    <div class="sidebar-brand-title">☀️ SOLAR ANALYTICS</div>
+    <div class="sidebar-brand-title">☀️ SOLAR PRISM</div>
     <div class="sidebar-brand-sub">Centro de Control Interactivo</div>
 </div>
 """, unsafe_allow_html=True)
 
 st.sidebar.markdown("### 🎛️ Filtros de Base de Datos")
-st.sidebar.caption("Modifican KPIs, gráficas y los 150 registros.")
+st.sidebar.caption("Modifican KPIs, gráficas y los 150 registros en tiempo real.")
 
 filtro_temp = st.sidebar.multiselect("🌦️ Temporada:", options=['Seca', 'Lluvias'], default=['Seca', 'Lluvias'])
 filtro_mant = st.sidebar.multiselect("🛠️ ¿Mantenimiento Reciente?:", options=['Si', 'No'], default=['Si', 'No'])
@@ -549,23 +631,35 @@ sim_scaled = scaler.transform(pd.DataFrame(
 sim_cluster = km_final.predict(sim_scaled[:, :2])[0]
 sim_segmento = mapa_nombres[sim_cluster]
 
+# Color dinámico de la caja según el perfil asignado
+if "Alto" in sim_segmento:
+    sim_bg = "linear-gradient(155deg, rgba(16, 185, 129, 0.28) 0%, rgba(11, 23, 48, 0.96) 78%)"
+    sim_border = "rgba(52, 211, 153, 0.75)"
+    sim_glow = "rgba(16, 185, 129, 0.28)"
+    sim_tag_color = "#34d399"
+else:
+    sim_bg = "linear-gradient(155deg, rgba(244, 63, 94, 0.28) 0%, rgba(24, 15, 45, 0.96) 78%)"
+    sim_border = "rgba(251, 113, 133, 0.75)"
+    sim_glow = "rgba(244, 63, 94, 0.28)"
+    sim_tag_color = "#fb7185"
+
 st.sidebar.markdown(f"""
-<div class="sim-box">
+<div class="sim-box" style="background:{sim_bg}; border:1.5px solid {sim_border}; box-shadow: 0 0 28px {sim_glow};">
     <div style="font-size:0.74rem; color:#fef08a; font-weight:800; text-transform:uppercase; letter-spacing:0.6px;">⭐ Vivienda Simulada en Vivo</div>
-    <div style="font-family:'Outfit',sans-serif; font-size:1.75rem; font-weight:900; color:#ffffff; margin:4px 0;">{kwh_est:.2f} kWh/día</div>
-    <div style="font-size:1.0rem; color:#34d399; font-weight:800;">💰 ${ahorro_est:,.2f} MXN / mes</div>
+    <div style="font-family:'Outfit',sans-serif; font-size:1.85rem; font-weight:900; color:#ffffff; margin:4px 0;">{kwh_est:.2f} kWh/día</div>
+    <div style="font-size:1.05rem; color:#fde047; font-weight:800;">💰 ${ahorro_est:,.2f} MXN / mes</div>
     <div class="sim-bar-bg"><div class="sim-bar-fill" style="width:{potencial_pct}%;"></div></div>
-    <div style="font-size:0.72rem; color:#cbd5e1; margin-bottom:8px;">Potencial estimado: <b>{potencial_pct}%</b> del máximo histórico</div>
-    <hr style="border-color:rgba(255,255,255,0.14); margin:8px 0;">
-    <div style="font-size:0.74rem; color:#94a3b8;">Perfil K-Means asignado:</div>
-    <div style="font-size:0.86rem; color:#38bdf8; font-weight:800; margin-top:2px;">{sim_segmento}</div>
+    <div style="font-size:0.73rem; color:#e2e8f0; margin-bottom:8px;">Potencial solar: <b>{potencial_pct}%</b> del máximo histórico</div>
+    <hr style="border-color:rgba(255,255,255,0.16); margin:8px 0;">
+    <div style="font-size:0.73rem; color:#cbd5e1;">Perfil K-Means asignado:</div>
+    <div style="font-size:0.88rem; color:{sim_tag_color}; font-weight:900; margin-top:2px;">● {sim_segmento}</div>
 </div>
 """, unsafe_allow_html=True)
 
 st.sidebar.info("🔒 **Ética y Privacidad (U1):** Datos 100% anonimizados (`SOL-001` a `SOL-150`) sin direcciones ni medidores reales.")
 
 # ==========================================================
-# 5. KPIs PRINCIPALES (TARJETAS DE ALTO CONTRASTE)
+# 5. KPIs PRINCIPALES MULTICOLOR
 # ==========================================================
 if df_filtrado.empty:
     st.warning("⚠️ Ninguna vivienda cumple con los filtros seleccionados. Ajusta los controles de la barra lateral.")
@@ -578,7 +672,7 @@ with k1:
     render_kpi(
         "Viviendas Filtradas",
         f"{len(df_filtrado)} / 150",
-        f"{len(df_filtrado)/150*100:.1f}% de la muestra total",
+        f"📌 {len(df_filtrado)/150*100:.1f}% de la muestra total",
         "🏠",
         "kpi-cyan"
     )
@@ -586,23 +680,23 @@ with k2:
     render_kpi(
         "Generación Promedio",
         f"{df_filtrado['kwh_generados_dia'].mean():.2f} kWh",
-        f"Desviación est.: ±{df_filtrado['kwh_generados_dia'].std():.2f} kWh",
-        "⚡",
+        f"⚡ Dispersión: ±{df_filtrado['kwh_generados_dia'].std():.2f} kWh",
+        "☀️",
         "kpi-gold"
     )
 with k3:
     render_kpi(
         "Mediana Generación",
         f"{df_filtrado['kwh_generados_dia'].median():.2f} kWh",
-        f"Sol promedio: {df_filtrado['horas_sol_dia'].mean():.2f} hrs/día",
+        f"🌤️ Sol promedio: {df_filtrado['horas_sol_dia'].mean():.2f} hrs/día",
         "📊",
-        "kpi-purple"
+        "kpi-magenta"
     )
 with k4:
     render_kpi(
         "Ahorro Mensual Prom.",
         f"${df_filtrado['ahorro_mensual_mxn'].mean():,.0f} MXN",
-        f"Total flota: ${ahorro_total_flota:,.0f} MXN/mes",
+        f"💵 Flota: ${ahorro_total_flota:,.0f} MXN/mes",
         "💰",
         "kpi-emerald"
     )
@@ -623,11 +717,11 @@ tab1, tab2, tab3, tab4 = st.tabs([
 # PESTAÑA 1: DESCRIPTIVA Y LIMPIEZA (U2-U3)
 # ----------------------------------------------------------
 with tab1:
-    st.markdown('<div class="section-header">Diagnóstico de Calidad, Limpieza y Distribución</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-header">🔥 Diagnóstico de Calidad, Limpieza y Distribución</div>', unsafe_allow_html=True)
     st.markdown("""
-    <div class="glass-card">
-        <b>🔍 Diagnóstico técnico:</b> Se detectaron <b>8 datos faltantes</b> y <b>3 anomalías extremas</b> con la
-        <b>Regla de Tukey (IQR)</b> (-12.0, 85.0 y 92.5 kWh). Se aplicó <b>imputación por mediana</b> (robusta ante extremos),
+    <div class="tab-banner banner-orange">
+        <b>🔍 Auditoría de datos (U2-U3):</b> Se detectaron <b>8 datos faltantes</b> y <b>3 anomalías extremas</b> con la
+        <b>Regla de Tukey (IQR)</b> (-12.0, 85.0 y 92.5 kWh). Se aplicó <b>imputación por mediana</b> (inmune a extremos),
         <b>capping</b> para contener los fallos de sensor sin perder viviendas y <b>estandarización Z-score</b> para preparar el modelado.
     </div>
     """, unsafe_allow_html=True)
@@ -651,20 +745,37 @@ with tab1:
         ]
     }, index=['Datos Faltantes (NaN)', 'Media (kWh/día)', 'Mediana (kWh/día)', 'Desviación Estándar', 'Mínimo (kWh)', 'Máximo (kWh)'])
 
+    styled_comp = (
+        comp_df.style
+        .format("{:.2f}")
+        .set_properties(subset=['Antes (Crudo)'], **{'background-color': '#3b0d1f', 'color': '#fda4af', 'font-weight': 'bold'})
+        .set_properties(subset=['Después (Limpio)'], **{'background-color': '#06332c', 'color': '#6ee7b7', 'font-weight': 'bold'})
+    )
+
     c_tab, c_hist = st.columns([1, 1.45])
     with c_tab:
         st.markdown("**📋 Comparativa Numérica (Antes vs. Después)**")
-        st.dataframe(comp_df, use_container_width=True, height=265)
+        st.dataframe(styled_comp, use_container_width=True, height=265)
 
     with c_hist:
         fig_h, ax_h = plt.subplots(figsize=(7, 3.6))
-        sns.histplot(df_filtrado['kwh_generados_dia'], kde=True, color='#fbbf24', edgecolor='#050914', alpha=0.82, ax=ax_h)
+        sns.histplot(df_filtrado['kwh_generados_dia'], bins=16, kde=True, color='#fb923c', edgecolor='#050816', alpha=0.92, ax=ax_h)
+        # Colorear cada barra con un degradado solar vibrante (plasma/autumn)
+        cmap_solar = plt.cm.plasma
+        barras = [p for p in ax_h.patches]
+        for idx, barra in enumerate(barras):
+            frac = 0.25 + 0.72 * (idx / max(len(barras) - 1, 1))
+            barra.set_facecolor(cmap_solar(frac))
+        # Resaltar la curva KDE en cian neón
+        if ax_h.lines:
+            ax_h.lines[0].set_color('#22d3ee')
+            ax_h.lines[0].set_linewidth(2.8)
         m_f = df_filtrado['kwh_generados_dia'].mean()
         med_f = df_filtrado['kwh_generados_dia'].median()
-        ax_h.axvline(m_f, color='#f43f5e', linestyle='--', linewidth=2.3, label=f'Media ({m_f:.1f})')
-        ax_h.axvline(med_f, color='#38bdf8', linestyle='-', linewidth=2.3, label=f'Mediana ({med_f:.1f})')
-        estilizar_grafica(fig_h, ax_h, "Histograma de Generación Limpia (Filtrado)", "kWh por día", "Frecuencia")
-        ax_h.legend(facecolor='#0f172a', edgecolor='#334155', labelcolor='#f8fafc')
+        ax_h.axvline(m_f, color='#ff2a85', linestyle='--', linewidth=2.4, label=f'Media ({m_f:.1f})')
+        ax_h.axvline(med_f, color='#34d399', linestyle='-', linewidth=2.4, label=f'Mediana ({med_f:.1f})')
+        estilizar_grafica(fig_h, ax_h, "Histograma Multicolor de Generación Limpia", "kWh por día", "Frecuencia", "#fde047")
+        ax_h.legend(facecolor='#0f172a', edgecolor='#475569', labelcolor='#f8fafc')
         plt.tight_layout()
         st.pyplot(fig_h)
         plt.close(fig_h)
@@ -677,10 +788,14 @@ with tab1:
             y=df_crudo['kwh_generados_dia'],
             color='#f43f5e',
             width=0.38,
-            flierprops=dict(marker='o', markerfacecolor='#fde047', markeredgecolor='#f43f5e', markersize=8),
+            boxprops=dict(edgecolor='#fda4af', linewidth=1.8),
+            medianprops=dict(color='#fef08a', linewidth=2.5),
+            whiskerprops=dict(color='#fda4af', linewidth=1.6),
+            capprops=dict(color='#fda4af', linewidth=1.6),
+            flierprops=dict(marker='D', markerfacecolor='#fde047', markeredgecolor='#f43f5e', markersize=8.5),
             ax=ax1
         )
-        estilizar_grafica(fig1, ax1, "ANTES: Datos Crudos (Outliers Visibles)", "", "kWh por día")
+        estilizar_grafica(fig1, ax1, "ANTES: Datos Crudos (Outliers en Diamante)", "", "kWh por día", "#fda4af")
         plt.tight_layout()
         st.pyplot(fig1)
         plt.close(fig1)
@@ -692,12 +807,15 @@ with tab1:
             x='temporada',
             y='kwh_generados_dia',
             hue='temporada',
-            palette={'Seca': '#fbbf24', 'Lluvias': '#38bdf8'},
+            palette={'Seca': '#fb923c', 'Lluvias': '#22d3ee'},
             legend=False,
-            width=0.42,
+            width=0.44,
+            medianprops=dict(color='#ffffff', linewidth=2.4),
+            whiskerprops=dict(color='#cbd5e1', linewidth=1.5),
+            capprops=dict(color='#cbd5e1', linewidth=1.5),
             ax=ax2
         )
-        estilizar_grafica(fig2, ax2, "DESPUÉS: Comparación por Temporada", "Temporada", "kWh por día")
+        estilizar_grafica(fig2, ax2, "DESPUÉS: Comparación por Temporada", "Temporada", "kWh por día", "#67e8f9")
         plt.tight_layout()
         st.pyplot(fig2)
         plt.close(fig2)
@@ -706,7 +824,13 @@ with tab1:
 # PESTAÑA 2: ANÁLISIS INFERENCIAL (U4)
 # ----------------------------------------------------------
 with tab2:
-    st.markdown('<div class="section-header">Prueba t de Student y Regresión Lineal Simple</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-header">⚡ Prueba t de Student y Regresión Lineal Simple</div>', unsafe_allow_html=True)
+    st.markdown("""
+    <div class="tab-banner banner-cyan">
+        <b>📐 Validación estadística (U4):</b> Se comprobó con la <b>Prueba t de Student</b> que el mantenimiento preventivo genera una ganancia real
+        (con supuestos de normalidad y homogeneidad validados), mientras que la <b>Regresión Lineal Simple</b> cuantifica el aporte de cada hora solar.
+    </div>
+    """, unsafe_allow_html=True)
 
     g_si = df_limpio[df_limpio['mantenimiento_reciente'] == 'Si']['kwh_generados_dia']
     g_no = df_limpio[df_limpio['mantenimiento_reciente'] == 'No']['kwh_generados_dia']
@@ -723,11 +847,11 @@ with tab2:
     with i1:
         render_kpi("Ganancia Mantenimiento", f"+{dif:.2f} kWh", f"IC 95%: [{ic_inf:.2f}, {ic_sup:.2f}]", "🛠️", "kpi-emerald")
     with i2:
-        render_kpi("Valor p (Prueba t)", f"{p_val:.5f}", "Significancia estadística < 0.05", "✅", "kpi-cyan")
+        render_kpi("Valor p (Prueba t)", f"{p_val:.5f}", "✅ Significancia p < 0.05", "🔬", "kpi-cyan")
     with i3:
-        render_kpi("Pearson (r)", f"{reg_global.rvalue:.3f}", "Correlación positiva fuerte", "📈", "kpi-gold")
+        render_kpi("Pearson (r)", f"{reg_global.rvalue:.3f}", "📈 Correlación positiva fuerte", "⚡", "kpi-gold")
     with i4:
-        render_kpi("Explicación (R²)", f"{reg_global.rvalue**2 * 100:.1f}%", f"+{reg_global.slope:.2f} kWh por hora solar", "🎯", "kpi-purple")
+        render_kpi("Explicación (R²)", f"{reg_global.rvalue**2 * 100:.1f}%", f"+{reg_global.slope:.2f} kWh por hora solar", "🎯", "kpi-magenta")
 
     st.write("")
     c1, c2 = st.columns(2)
@@ -744,10 +868,13 @@ with tab2:
             hue='mantenimiento_reciente',
             palette={'Si': '#10b981', 'No': '#f43f5e'},
             legend=False,
-            width=0.42,
+            width=0.44,
+            medianprops=dict(color='#fef08a', linewidth=2.5),
+            whiskerprops=dict(color='#cbd5e1', linewidth=1.5),
+            capprops=dict(color='#cbd5e1', linewidth=1.5),
             ax=ax3
         )
-        estilizar_grafica(fig3, ax3, "Impacto del Mantenimiento Preventivo", "¿Mantenimiento reciente?", "kWh por día")
+        estilizar_grafica(fig3, ax3, "Impacto del Mantenimiento Preventivo", "¿Mantenimiento reciente?", "kWh por día", "#6ee7b7")
         plt.tight_layout()
         st.pyplot(fig3)
         plt.close(fig3)
@@ -755,30 +882,39 @@ with tab2:
     with c2:
         st.info(
             f"📐 **Ecuación:** `kWh = {reg_global.intercept:.2f} + {reg_global.slope:.2f} × Horas_Sol`  \n"
-            f"⭐ **Tu Simulación ({horas_sim:.2f} hrs → {kwh_est:.2f} kWh)** marcada con la estrella dorada."
+            f"⭐ **Tu Simulación ({horas_sim:.2f} hrs → {kwh_est:.2f} kWh)** marcada con la estrella neón."
         )
         fig4, ax4 = plt.subplots(figsize=(6, 4.2))
-        sns.regplot(
-            data=df_filtrado,
-            x='horas_sol_dia',
-            y='kwh_generados_dia',
-            scatter_kws={'color': '#38bdf8', 'alpha': 0.72, 's': 50, 'edgecolor': '#050914'},
-            line_kws={'color': '#fbbf24', 'linewidth': 2.8},
-            ax=ax4
+        # Puntos con degradado de color según kWh generados
+        sc = ax4.scatter(
+            df_filtrado['horas_sol_dia'],
+            df_filtrado['kwh_generados_dia'],
+            c=df_filtrado['kwh_generados_dia'],
+            cmap='cool',
+            s=58,
+            alpha=0.85,
+            edgecolor='#050816',
+            linewidth=0.6
         )
-        # Halo luminoso + estrella dorada en vivo
-        ax4.scatter([horas_sim], [kwh_est], color='#fbbf24', alpha=0.28, s=680, zorder=4)
-        ax4.scatter([horas_sim], [kwh_est], color='#fef08a', edgecolor='#050914', s=320, marker='*', zorder=5,
+        x_line = np.linspace(df_limpio['horas_sol_dia'].min(), df_limpio['horas_sol_dia'].max(), 100)
+        y_line = reg_global.intercept + reg_global.slope * x_line
+        # Doble trazo para efecto neón en la recta de regresión
+        ax4.plot(x_line, y_line, color='#fb923c', linewidth=7, alpha=0.22)
+        ax4.plot(x_line, y_line, color='#fde047', linewidth=2.8, label='Recta OLS (U4)')
+        # Doble halo + estrella dorada en vivo
+        ax4.scatter([horas_sim], [kwh_est], color='#ec4899', alpha=0.28, s=900, zorder=4)
+        ax4.scatter([horas_sim], [kwh_est], color='#fde047', alpha=0.45, s=520, zorder=5)
+        ax4.scatter([horas_sim], [kwh_est], color='#ffffff', edgecolor='#f97316', linewidth=1.8, s=300, marker='*', zorder=6,
                     label=f'⭐ Simulación ({horas_sim:.2f}h → {kwh_est:.1f} kWh)')
-        estilizar_grafica(fig4, ax4, "Regresión Lineal + Proyección en Vivo", "Horas de sol al día", "kWh por día")
-        ax4.legend(facecolor='#0f172a', edgecolor='#334155', labelcolor='#f8fafc', loc='upper left')
+        estilizar_grafica(fig4, ax4, "Regresión Lineal Neón + Proyección en Vivo", "Horas de sol al día", "kWh por día", "#67e8f9")
+        ax4.legend(facecolor='#0f172a', edgecolor='#475569', labelcolor='#f8fafc', loc='upper left')
         plt.tight_layout()
         st.pyplot(fig4)
         plt.close(fig4)
 
     st.markdown("""
-    <div class="glass-card" style="border-left-color: #fbbf24; margin-top: 12px;">
-        ⚠️ <b>Limitación estadística:</b> Aunque existe una correlación positiva fuerte, <b>correlación no implica causalidad absoluta</b>.
+    <div class="tab-banner banner-orange" style="margin-top: 12px;">
+        ⚠️ <b>Limitación estadística:</b> Aunque existe una correlación positiva muy fuerte, <b>correlación no implica causalidad absoluta</b>.
         Factores externos no incluidos en este dataset (inclinación del techo, sombras de árboles, temperatura ambiente o antigüedad del panel) también influyen.
     </div>
     """, unsafe_allow_html=True)
@@ -787,26 +923,31 @@ with tab2:
 # PESTAÑA 3: SEGMENTACIÓN K-MEANS (U5)
 # ----------------------------------------------------------
 with tab3:
-    st.markdown(f'<div class="section-header">Segmentación de Viviendas con K-Means (k = {mejor_k})</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="section-header">🎯 Segmentación Inteligente con K-Means (k = {mejor_k})</div>', unsafe_allow_html=True)
     st.markdown(f"""
-    <div class="glass-card">
-        <b>🎯 Selección óptima de grupos:</b> Se evaluaron valores de <b>k = 2 hasta 6</b> sobre las variables estandarizadas (Z-score).
-        El <b>Coeficiente de Silueta máximo ({max(siluetas):.3f})</b> se obtuvo en <b>k = {mejor_k}</b>. La <b>estrella dorada ⭐</b> muestra dónde cae tu vivienda simulada.
+    <div class="tab-banner banner-purple">
+        <b>🧠 Selección óptima por Silueta (U5):</b> Se evaluaron valores de <b>k = 2 hasta 6</b> sobre las variables estandarizadas (Z-score).
+        El <b>Coeficiente de Silueta máximo ({max(siluetas):.3f})</b> se obtuvo en <b>k = {mejor_k}</b>. La <b>estrella luminosa ⭐</b> ubica tu vivienda simulada en el mapa.
     </div>
     """, unsafe_allow_html=True)
 
-    colores_base = ['#f43f5e', '#10b981', '#fbbf24', '#38bdf8', '#a855f7']
+    colores_base = ['#ff2a85', '#00f5d4', '#fde047', '#a855f7', '#fb923c']
     paleta_dict = {nombre: colores_base[i % len(colores_base)] for i, nombre in enumerate(nombres_seg)}
 
     k_col1, k_col2 = st.columns(2)
     with k_col1:
         fig5, ax5 = plt.subplots(figsize=(6, 4.2))
-        ax5.fill_between(rango_k, siluetas, color='#38bdf8', alpha=0.14)
-        ax5.plot(rango_k, siluetas, marker='o', color='#38bdf8', linewidth=2.8, markersize=9, markerfacecolor='#050914', markeredgewidth=2.5)
-        ax5.axvline(mejor_k, color='#fbbf24', linestyle='--', linewidth=2.2, label=f'Óptimo: k = {mejor_k} ({max(siluetas):.3f})')
-        ax5.scatter([mejor_k], [max(siluetas)], color='#fef08a', s=130, zorder=5)
-        estilizar_grafica(fig5, ax5, "Evaluación de k (Coeficiente de Silueta)", "Número de clústeres (k)", "Coeficiente de Silueta")
-        ax5.legend(facecolor='#0f172a', edgecolor='#334155', labelcolor='#f8fafc')
+        ax5.fill_between(rango_k, siluetas, color='#c084fc', alpha=0.18)
+        ax5.plot(rango_k, siluetas, color='#e879f9', linewidth=7, alpha=0.22)
+        ax5.plot(rango_k, siluetas, marker='o', color='#22d3ee', linewidth=2.8, markersize=9, markerfacecolor='#050816', markeredgewidth=2.5)
+        ax5.axvline(mejor_k, color='#fde047', linestyle='--', linewidth=2.2, label=f'Óptimo: k = {mejor_k} ({max(siluetas):.3f})')
+        ax5.scatter([mejor_k], [max(siluetas)], color='#fde047', edgecolor='#f97316', s=180, zorder=6)
+        for k_val, s_val in zip(rango_k, siluetas):
+            ax5.annotate(f"{s_val:.3f}", (k_val, s_val), textcoords="offset points", xytext=(0, 10),
+                         ha='center', color='#f8fafc', fontsize=8.5, fontweight='bold')
+        ax5.set_ylim(min(siluetas) - 0.06, max(siluetas) + 0.08)
+        estilizar_grafica(fig5, ax5, "Evaluación de k (Coeficiente de Silueta)", "Número de clústeres (k)", "Coeficiente de Silueta", "#f5d0fe")
+        ax5.legend(facecolor='#0f172a', edgecolor='#475569', labelcolor='#f8fafc')
         plt.tight_layout()
         st.pyplot(fig5)
         plt.close(fig5)
@@ -819,28 +960,53 @@ with tab3:
             y='kwh_generados_dia',
             hue='segmento',
             palette=paleta_dict,
-            s=86,
-            alpha=0.9,
-            edgecolor='#050914',
+            s=90,
+            alpha=0.92,
+            edgecolor='#050816',
+            linewidth=0.8,
             ax=ax6
         )
-        ax6.scatter([horas_sim], [kwh_est], color='#fbbf24', alpha=0.28, s=720, zorder=5)
-        ax6.scatter([horas_sim], [kwh_est], color='#fef08a', edgecolor='#050914', s=330, marker='*', zorder=6,
+        ax6.scatter([horas_sim], [kwh_est], color='#ec4899', alpha=0.30, s=900, zorder=5)
+        ax6.scatter([horas_sim], [kwh_est], color='#fde047', alpha=0.45, s=540, zorder=6)
+        ax6.scatter([horas_sim], [kwh_est], color='#ffffff', edgecolor='#f97316', linewidth=1.8, s=320, marker='*', zorder=7,
                     label='⭐ Tu Simulación')
-        estilizar_grafica(fig6, ax6, f"Mapa de Segmentos (K-Means, k={mejor_k})", "Horas de sol al día", "kWh por día")
-        ax6.legend(title="Perfil", facecolor='#0f172a', edgecolor='#334155', labelcolor='#f8fafc', title_fontsize=9, fontsize=8)
+        estilizar_grafica(fig6, ax6, f"Mapa de Segmentos Neón (K-Means, k={mejor_k})", "Horas de sol al día", "kWh por día", "#67e8f9")
+        ax6.legend(title="Perfil", facecolor='#0f172a', edgecolor='#475569', labelcolor='#f8fafc', title_fontsize=9, fontsize=8)
         plt.tight_layout()
         st.pyplot(fig6)
         plt.close(fig6)
 
     st.write("")
-    st.markdown("**📊 Perfil Promedio Real por Segmento**")
+    st.markdown("**📊 Tarjetas y Resumen Real por Segmento**")
     resumen = df_limpio.groupby('segmento').agg(
         Viviendas=('id_vivienda', 'count'),
         Horas_Sol_Prom=('horas_sol_dia', 'mean'),
         kWh_Prom=('kwh_generados_dia', 'mean'),
         Ahorro_Mensual_MXN=('ahorro_mensual_mxn', 'mean')
     ).round(2).reset_index()
+
+    # Tarjetas visuales coloridas por cada clúster encontrado
+    seg_cols = st.columns(len(resumen))
+    estilos_seg = [
+        ("linear-gradient(145deg, rgba(136, 19, 55, 0.55), rgba(15, 23, 42, 0.95))", "#ff2a85", "#fda4af", "🚨 Acción: Mantenimiento prioritario"),
+        ("linear-gradient(145deg, rgba(6, 78, 59, 0.55), rgba(15, 23, 42, 0.95))", "#00f5d4", "#6ee7b7", "🌟 Acción: Plan referidos / baterías"),
+        ("linear-gradient(145deg, rgba(113, 63, 18, 0.55), rgba(15, 23, 42, 0.95))", "#fde047", "#fef08a", "🛠️ Acción: Limpieza semestral")
+    ]
+    for idx, row in resumen.iterrows():
+        bg, bord, col_txt, accion = estilos_seg[idx % len(estilos_seg)]
+        with seg_cols[idx]:
+            st.markdown(f"""
+            <div class="seg-card" style="background:{bg}; border:1px solid {bord}; border-left:6px solid {bord}; box-shadow: 0 8px 22px rgba(0,0,0,0.35);">
+                <div style="font-size:0.80rem; font-weight:800; color:{col_txt}; text-transform:uppercase;">{row['segmento']}</div>
+                <div style="font-family:'Outfit',sans-serif; font-size:1.75rem; font-weight:900; color:#ffffff; margin:6px 0;">
+                    {int(row['Viviendas'])} viviendas · {row['kWh_Prom']:.2f} kWh/día
+                </div>
+                <div style="font-size:0.88rem; color:#e2e8f0;">
+                    ☀️ Sol prom.: <b>{row['Horas_Sol_Prom']:.2f} hrs</b> &nbsp;|&nbsp; 💰 Ahorro: <b>${row['Ahorro_Mensual_MXN']:,.2f} MXN/mes</b>
+                </div>
+                <div style="font-size:0.82rem; color:{col_txt}; font-weight:700; margin-top:8px;">{accion}</div>
+            </div>
+            """, unsafe_allow_html=True)
 
     st.dataframe(
         resumen,
@@ -859,27 +1025,30 @@ with tab3:
 # PESTAÑA 4: CONCLUSIONES Y 150 REGISTROS + SIMULACIÓN EN VIVO
 # ----------------------------------------------------------
 with tab4:
-    st.markdown('<div class="section-header">Plan de Acción Estratégico para la Empresa</div>', unsafe_allow_html=True)
+    st.markdown('<div class="section-header">🚀 Plan de Acción Estratégico para la Empresa</div>', unsafe_allow_html=True)
 
     r1, r2, r3 = st.columns(3)
     with r1:
         st.markdown("""
-        <div class="rec-card" style="border-top: 4px solid #f43f5e; box-shadow: 0 0 24px rgba(244,63,94,0.18);">
-            <h4 style="color: #fb7185;">🚨 1. Prioridad Alta (Bajo Rendimiento)</h4>
+        <div class="rec-card" style="background:linear-gradient(155deg, rgba(136,19,55,0.55), rgba(12,16,38,0.96)); border:1px solid rgba(251,113,133,0.5); border-top:5px solid #ff2a85; box-shadow: 0 0 28px rgba(244,63,94,0.22);">
+            <span class="rec-badge" style="background:rgba(255,42,133,0.22); color:#fda4af; border:1px solid #ff2a85;">01 · IMPACTO INMEDIATO</span>
+            <h4 style="color: #fda4af;">🚨 Prioridad Alta (Bajo Rendimiento)</h4>
             <p>Enviar cuadrilla técnica de <b>mantenimiento preventivo urgente</b> para lavado de paneles, poda de sombras y revisión de inversores en este segmento.</p>
         </div>
         """, unsafe_allow_html=True)
     with r2:
         st.markdown("""
-        <div class="rec-card" style="border-top: 4px solid #fbbf24; box-shadow: 0 0 24px rgba(251,191,36,0.18);">
-            <h4 style="color: #fef08a;">🛠️ 2. Campaña Pre-Temporada Seca</h4>
+        <div class="rec-card" style="background:linear-gradient(155deg, rgba(120,53,15,0.55), rgba(12,16,38,0.96)); border:1px solid rgba(251,191,36,0.5); border-top:5px solid #fbbf24; box-shadow: 0 0 28px rgba(245,158,11,0.22);">
+            <span class="rec-badge" style="background:rgba(251,191,36,0.22); color:#fef08a; border:1px solid #fbbf24;">02 · MÁXIMO RETORNO</span>
+            <h4 style="color: #fef08a;">🛠️ Campaña Pre-Temporada Seca</h4>
             <p>La prueba <i>t</i> confirmó un incremento significativo por limpieza. Agendar mantenimientos masivos justo antes de la <b>temporada Seca</b> maximiza el ahorro.</p>
         </div>
         """, unsafe_allow_html=True)
     with r3:
         st.markdown("""
-        <div class="rec-card" style="border-top: 4px solid #10b981; box-shadow: 0 0 24px rgba(16,185,129,0.18);">
-            <h4 style="color: #34d399;">🔋 3. Retención (Alto Rendimiento)</h4>
+        <div class="rec-card" style="background:linear-gradient(155deg, rgba(6,78,59,0.55), rgba(12,16,38,0.96)); border:1px solid rgba(52,211,153,0.5); border-top:5px solid #00f5d4; box-shadow: 0 0 28px rgba(16,185,129,0.22);">
+            <span class="rec-badge" style="background:rgba(0,245,212,0.18); color:#6ee7b7; border:1px solid #00f5d4;">03 · FIDELIZACIÓN</span>
+            <h4 style="color: #6ee7b7;">🔋 Retención (Alto Rendimiento)</h4>
             <p>No requieren visita inmediata. Ofrecer <b>programas de referidos o expansión de baterías</b> para almacenar excedentes y alertas automáticas vía Tukey.</p>
         </div>
         """, unsafe_allow_html=True)
@@ -939,7 +1108,7 @@ with tab4:
 # ==========================================================
 st.markdown("""
 <div class="footer-bar">
-    ☀️ <b>Solar Analytics</b> · Proyecto Final INC-2505 Análisis y Exploración de Datos ·
-    Elaborado por <b>Yair Gustavo Tapia Vazquez (23680100)</b>
+    ☀️ <b style="color:#fef08a;">Solar Prism Analytics</b> · Proyecto Final INC-2505 Análisis y Exploración de Datos ·
+    Elaborado por <b style="color:#67e8f9;">Yair Gustavo Tapia Vazquez (23680100)</b>
 </div>
 """, unsafe_allow_html=True)
