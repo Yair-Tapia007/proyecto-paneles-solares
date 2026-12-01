@@ -40,20 +40,15 @@ st.markdown("""
         border-bottom: 1px solid rgba(56, 189, 248, 0.16);
     }
 
-    /* Scrollbar sutil solar-cielo */
-    ::-webkit-scrollbar {
-        width: 9px;
-        height: 9px;
-    }
-    ::-webkit-scrollbar-track {
-        background: #070d19;
-    }
+    /* Scrollbar sutil */
+    ::-webkit-scrollbar { width: 9px; height: 9px; }
+    ::-webkit-scrollbar-track { background: #070d19; }
     ::-webkit-scrollbar-thumb {
         background: linear-gradient(180deg, #f59e0b, #0ea5e9);
         border-radius: 999px;
     }
 
-    /* Fondo principal limpio: azul fotovoltaico profundo con iluminación controlada */
+    /* Fondo principal limpio */
     .stApp {
         background-color: #070d19;
         background-image:
@@ -66,7 +61,7 @@ st.markdown("""
         color: #f8fafc;
     }
 
-    /* Divisores limpios */
+    /* Divisores */
     hr {
         border: none !important;
         height: 1px !important;
@@ -74,7 +69,7 @@ st.markdown("""
         margin: 18px 0 !important;
     }
 
-    /* Barra lateral con claro contraste frente al fondo */
+    /* Barra lateral */
     section[data-testid="stSidebar"] {
         background: linear-gradient(180deg, #0c162b 0%, #091122 60%, #060b16 100%);
         border-right: 1.5px solid rgba(56, 189, 248, 0.25);
@@ -82,9 +77,7 @@ st.markdown("""
     }
 
     /* Radio buttons de semillas */
-    section[data-testid="stSidebar"] div[role="radiogroup"] {
-        gap: 8px;
-    }
+    section[data-testid="stSidebar"] div[role="radiogroup"] { gap: 8px; }
     section[data-testid="stSidebar"] div[role="radiogroup"] label {
         background: #101d35;
         border: 1px solid rgba(148, 163, 184, 0.22);
@@ -103,7 +96,7 @@ st.markdown("""
         box-shadow: 0 0 14px rgba(245, 158, 11, 0.22);
     }
 
-    /* Etiquetas de multiselect armonizadas en azul cielo */
+    /* Etiquetas de multiselect */
     span[data-baseweb="tag"] {
         background: #0284c7 !important;
         color: #ffffff !important;
@@ -121,7 +114,7 @@ st.markdown("""
         color: #f8fafc !important;
     }
 
-    /* Expanders bien diferenciados */
+    /* Expanders */
     div[data-testid="stExpander"] {
         background: #0e182c !important;
         border: 1px solid rgba(56, 189, 248, 0.30) !important;
@@ -142,7 +135,7 @@ st.markdown("""
         background: #182b4d;
     }
 
-    /* Contenedor de todas las tablas */
+    /* Contenedor de tablas */
     div[data-testid="stDataFrame"] {
         border: 1px solid rgba(56, 189, 248, 0.35) !important;
         border-radius: 0 0 14px 14px !important;
@@ -185,14 +178,94 @@ st.markdown("""
         border-radius: 999px;
     }
 
-    /* Tarjetas de flujo de seguridad (U1) */
-    .sec-step-card {
+    /* Tarjetas temáticas de subtemas por unidad */
+    .topic-card {
+        background: linear-gradient(160deg, #12203a 0%, #0c1528 100%);
+        border: 1px solid rgba(148, 163, 184, 0.22);
         border-radius: 16px;
         padding: 18px 20px;
         height: 100%;
-        background: #0f1b31;
-        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+        margin-bottom: 12px;
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
     }
+    .topic-code {
+        display: inline-block;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.71rem;
+        font-weight: 800;
+        letter-spacing: 0.5px;
+        padding: 3px 10px;
+        border-radius: 999px;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+    }
+    .topic-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.08rem;
+        font-weight: 800;
+        color: #ffffff;
+        margin: 0 0 6px 0;
+    }
+    .topic-body {
+        color: #cbd5e1;
+        font-size: 0.89rem;
+        line-height: 1.56;
+        margin: 0;
+    }
+    .formula-pill {
+        margin-top: 10px;
+        padding: 7px 12px;
+        border-radius: 10px;
+        background: #08101f;
+        border: 1px solid rgba(56, 189, 248, 0.25);
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.80rem;
+        color: #fde68a;
+        display: block;
+    }
+
+    /* Encabezados de unidad y subsección */
+    .unit-intro {
+        background: linear-gradient(135deg, #0f1c35 0%, #132544 100%);
+        border: 1px solid rgba(56, 189, 248, 0.30);
+        border-radius: 18px;
+        padding: 20px 24px;
+        margin-bottom: 18px;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+    }
+    .unit-tag {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.74rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        margin-bottom: 6px;
+    }
+    .unit-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.58rem;
+        font-weight: 900;
+        color: #ffffff;
+        margin: 0 0 6px 0;
+    }
+    .unit-desc {
+        color: #cbd5e1;
+        font-size: 0.94rem;
+        line-height: 1.58;
+        margin: 0;
+    }
+
+    .sub-header {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.18rem;
+        font-weight: 800;
+        color: #f8fafc;
+        border-left: 4px solid #fbbf24;
+        padding-left: 12px;
+        margin: 18px 0 12px 0;
+    }
+
+    /* Salida en vivo U1 */
     .sec-output-box {
         background: linear-gradient(155deg, rgba(16, 185, 129, 0.14), #0e192d 75%);
         border: 1.5px solid rgba(52, 211, 153, 0.50);
@@ -212,7 +285,7 @@ st.markdown("""
         border: 1px solid rgba(148, 163, 184, 0.20);
         margin-bottom: 8px;
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.85rem;
+        font-size: 0.84rem;
     }
 
     /* Leyenda de colores */
@@ -265,22 +338,20 @@ st.markdown("""
         margin-top: 3px;
     }
 
-    /* Encabezado Hero elegante y legible */
+    /* Encabezado Hero */
     .hero-container {
         position: relative;
         background: linear-gradient(135deg, #0f1b33 0%, #122442 60%, #0d1d36 100%);
         border: 1px solid rgba(56, 189, 248, 0.35);
         border-radius: 22px;
-        padding: 28px 34px 24px 34px;
-        margin-bottom: 20px;
+        padding: 26px 32px 22px 32px;
+        margin-bottom: 18px;
         overflow: hidden;
         box-shadow: 0 18px 40px rgba(0, 0, 0, 0.50);
     }
     .hero-ribbon {
         position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
+        top: 0; left: 0; right: 0;
         height: 5px;
         background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 38%, #38bdf8 72%, #10b981 100%);
     }
@@ -289,7 +360,7 @@ st.markdown("""
         flex-wrap: wrap;
         align-items: center;
         gap: 10px;
-        margin-bottom: 14px;
+        margin-bottom: 12px;
     }
     .pill {
         background: rgba(245, 158, 11, 0.16);
@@ -325,8 +396,7 @@ st.markdown("""
         font-family: 'JetBrains Mono', monospace;
     }
     .live-dot {
-        width: 8px;
-        height: 8px;
+        width: 8px; height: 8px;
         border-radius: 50%;
         background-color: #34d399;
         display: inline-block;
@@ -337,7 +407,7 @@ st.markdown("""
         background: linear-gradient(90deg, #fef08a 0%, #fbbf24 45%, #7dd3fc 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
-        font-size: 2.55rem;
+        font-size: 2.45rem;
         font-weight: 900;
         margin: 0 0 10px 0;
         line-height: 1.14;
@@ -345,8 +415,8 @@ st.markdown("""
     }
     .hero-desc {
         color: #dbeafe;
-        font-size: 1.01rem;
-        margin: 0 0 18px 0;
+        font-size: 0.99rem;
+        margin: 0 0 16px 0;
         line-height: 1.55;
     }
     .author-bar {
@@ -358,7 +428,7 @@ st.markdown("""
         border: 1px solid rgba(56, 189, 248, 0.35);
         padding: 8px 18px;
         border-radius: 12px;
-        font-size: 0.89rem;
+        font-size: 0.88rem;
         color: #f8fafc;
     }
     .author-id {
@@ -370,86 +440,76 @@ st.markdown("""
         border-radius: 7px;
     }
 
-    /* Tarjetas KPI con contraste limpio y acentos bien diferenciados */
+    /* Tarjetas KPI */
     .kpi-card {
         background: linear-gradient(160deg, #12203a 0%, #0c1528 100%);
         border: 1px solid rgba(148, 163, 184, 0.22);
         border-radius: 18px;
-        padding: 18px 20px;
-        transition: transform 0.22s ease, border-color 0.22s ease;
+        padding: 16px 18px;
+        transition: transform 0.22s ease;
         margin-bottom: 12px;
         box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
     }
-    .kpi-card:hover {
-        transform: translateY(-4px);
-    }
-    .kpi-sky {
-        border-top: 4px solid #38bdf8;
-    }
-    .kpi-amber {
-        border-top: 4px solid #fbbf24;
-    }
-    .kpi-emerald {
-        border-top: 4px solid #10b981;
-    }
-    .kpi-coral {
-        border-top: 4px solid #f43f5e;
-    }
+    .kpi-card:hover { transform: translateY(-3px); }
+    .kpi-sky { border-top: 4px solid #38bdf8; }
+    .kpi-amber { border-top: 4px solid #fbbf24; }
+    .kpi-emerald { border-top: 4px solid #10b981; }
+    .kpi-coral { border-top: 4px solid #f43f5e; }
     .kpi-top {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        margin-bottom: 8px;
+        margin-bottom: 6px;
     }
     .kpi-label {
-        font-size: 0.73rem;
+        font-size: 0.72rem;
         font-weight: 800;
         text-transform: uppercase;
-        letter-spacing: 0.85px;
+        letter-spacing: 0.8px;
         color: #94a3b8;
     }
     .kpi-icon {
-        width: 36px;
-        height: 36px;
+        width: 34px; height: 34px;
         border-radius: 10px;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 1.15rem;
+        font-size: 1.1rem;
         background: rgba(255, 255, 255, 0.06);
         border: 1px solid rgba(148, 163, 184, 0.18);
     }
     .kpi-value {
         font-family: 'Outfit', sans-serif;
-        font-size: 2.0rem;
+        font-size: 1.9rem;
         font-weight: 900;
         color: #ffffff;
         line-height: 1.12;
     }
     .kpi-sub {
-        font-size: 0.79rem;
+        font-size: 0.78rem;
         margin-top: 6px;
         font-weight: 600;
         color: #cbd5e1;
     }
 
-    /* Pestañas limpias y muy diferenciadas */
+    /* Pestañas (6 Unidades) */
     .stTabs [data-baseweb="tab-list"] {
-        gap: 8px;
+        gap: 6px;
+        flex-wrap: wrap;
         background: #0d172a;
         padding: 8px;
         border-radius: 16px;
         border: 1px solid rgba(56, 189, 248, 0.25);
         box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
-        margin-bottom: 22px;
+        margin-bottom: 20px;
     }
     .stTabs [data-baseweb="tab"] {
         background-color: #13213a;
         color: #cbd5e1;
-        border-radius: 11px;
-        padding: 11px 16px;
+        border-radius: 10px;
+        padding: 10px 14px;
         font-weight: 700;
-        font-size: 0.89rem;
+        font-size: 0.84rem;
         border: 1px solid rgba(148, 163, 184, 0.14);
         transition: all 0.2s ease;
     }
@@ -466,29 +526,13 @@ st.markdown("""
         box-shadow: 0 0 18px rgba(245, 158, 11, 0.40);
     }
 
-    /* Banners de sección armonizados */
-    .tab-banner {
-        border-radius: 14px;
-        padding: 15px 20px;
-        margin-bottom: 18px;
-        color: #e2e8f0;
-        font-size: 0.94rem;
-        line-height: 1.6;
-        background: #0f1b31;
-        border: 1px solid rgba(148, 163, 184, 0.22);
-        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.30);
-    }
-    .banner-emerald { border-left: 5px solid #10b981; }
-    .banner-amber { border-left: 5px solid #f59e0b; }
-    .banner-sky { border-left: 5px solid #38bdf8; }
-
-    /* Tarjetas de diagnóstico U4 */
+    /* Tarjetas de diagnóstico y alertas internas */
     .diag-card {
         border-radius: 14px;
         padding: 14px 18px;
         margin-bottom: 14px;
-        font-size: 0.92rem;
-        line-height: 1.55;
+        font-size: 0.91rem;
+        line-height: 1.56;
         color: #f8fafc;
         background: #0f1b31;
         border: 1px solid rgba(148, 163, 184, 0.22);
@@ -496,6 +540,8 @@ st.markdown("""
     }
     .diag-green { border-left: 5px solid #10b981; }
     .diag-blue { border-left: 5px solid #38bdf8; }
+    .diag-amber { border-left: 5px solid #f59e0b; }
+    .diag-coral { border-left: 5px solid #f43f5e; }
 
     /* Caja del Simulador */
     .sim-box {
@@ -505,8 +551,7 @@ st.markdown("""
         margin-bottom: 14px;
     }
     .sim-bar-bg {
-        width: 100%;
-        height: 10px;
+        width: 100%; height: 10px;
         background: rgba(148, 163, 184, 0.22);
         border-radius: 999px;
         overflow: hidden;
@@ -532,7 +577,7 @@ st.markdown("""
 
     .rec-card {
         border-radius: 18px;
-        padding: 22px;
+        padding: 20px;
         height: 100%;
         background: linear-gradient(160deg, #12203a 0%, #0c1528 100%);
         border: 1px solid rgba(148, 163, 184, 0.22);
@@ -543,7 +588,7 @@ st.markdown("""
     .rec-badge {
         display: inline-block;
         font-family: 'JetBrains Mono', monospace;
-        font-size: 0.72rem;
+        font-size: 0.71rem;
         font-weight: 800;
         padding: 3px 10px;
         border-radius: 999px;
@@ -552,26 +597,15 @@ st.markdown("""
     }
     .rec-card h4 {
         font-family: 'Outfit', sans-serif;
-        margin: 0 0 10px 0;
-        font-size: 1.14rem;
+        margin: 0 0 8px 0;
+        font-size: 1.10rem;
         font-weight: 800;
     }
     .rec-card p {
         color: #cbd5e1;
-        font-size: 0.92rem;
-        line-height: 1.58;
+        font-size: 0.90rem;
+        line-height: 1.56;
         margin: 0;
-    }
-
-    /* Títulos de sección */
-    .section-header {
-        font-family: 'Outfit', sans-serif;
-        font-size: 1.46rem;
-        font-weight: 900;
-        color: #f8fafc;
-        border-bottom: 2px solid rgba(251, 191, 36, 0.38);
-        padding-bottom: 8px;
-        margin: 6px 0 18px 0;
     }
 
     /* Marco para gráficas */
@@ -584,7 +618,7 @@ st.markdown("""
         padding: 8px;
     }
 
-    /* Botón de descarga dorado solar */
+    /* Botón de descarga */
     div.stDownloadButton > button {
         background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%) !important;
         color: #070d19 !important;
@@ -627,6 +661,26 @@ def render_kpi(titulo, valor, subtitulo, icono, estilo="kpi-amber"):
     </div>
     """, unsafe_allow_html=True)
 
+def render_unit_intro(etiqueta, titulo, descripcion, color_acento="#fbbf24"):
+    st.markdown(f"""
+    <div class="unit-intro" style="border-left: 6px solid {color_acento};">
+        <div class="unit-tag" style="color: {color_acento};">{etiqueta}</div>
+        <div class="unit-title">{titulo}</div>
+        <p class="unit-desc">{descripcion}</p>
+    </div>
+    """, unsafe_allow_html=True)
+
+def render_topic_card(codigo, titulo, cuerpo, color="#38bdf8", formula=None):
+    formula_html = f'<span class="formula-pill">{formula}</span>' if formula else ''
+    st.markdown(f"""
+    <div class="topic-card" style="border-top: 4px solid {color};">
+        <span class="topic-code" style="background: rgba(15,23,42,0.9); color: {color}; border: 1px solid {color};">{codigo}</span>
+        <div class="topic-title">{titulo}</div>
+        <p class="topic-body">{cuerpo}</p>
+        {formula_html}
+    </div>
+    """, unsafe_allow_html=True)
+
 def render_table_header(titulo, badge):
     st.markdown(f"""
     <div class="table-header-bar">
@@ -638,9 +692,9 @@ def render_table_header(titulo, badge):
 def estilizar_grafica(fig, ax, titulo, xlabel="", ylabel="", color_titulo="#f8fafc"):
     fig.patch.set_facecolor('#0d1629')
     ax.set_facecolor('#08101f')
-    ax.set_title(titulo, color=color_titulo, fontsize=12, fontweight='bold', pad=13)
-    ax.set_xlabel(xlabel, color='#cbd5e1', fontsize=9.8, fontweight='semibold')
-    ax.set_ylabel(ylabel, color='#cbd5e1', fontsize=9.8, fontweight='semibold')
+    ax.set_title(titulo, color=color_titulo, fontsize=11.8, fontweight='bold', pad=12)
+    ax.set_xlabel(xlabel, color='#cbd5e1', fontsize=9.6, fontweight='semibold')
+    ax.set_ylabel(ylabel, color='#cbd5e1', fontsize=9.6, fontweight='semibold')
     ax.tick_params(colors='#94a3b8', labelsize=9)
     ax.grid(color='#1e293b', linestyle='--', linewidth=0.8, alpha=0.9)
     for spine in ['top', 'right']:
@@ -659,20 +713,16 @@ def formatear_p(p: float) -> str:
 # 2. MOTOR DE ENMASCARAMIENTO PII COMPATIBLE CON RE2 (UNIDAD 1)
 # ==========================================================
 def enmascarar_email_re2(email: str) -> str:
-    """Equivalente exacto a DuckDB: regexp_replace(email, '^(.{2}).*(@.*)$', '$1*****$2')"""
     return re.sub(r'^(.{2}).*(@.*)$', r'\1*****\2', str(email).strip())
 
 def enmascarar_telefono_re2(telefono: str) -> str:
-    """Equivalente exacto a DuckDB: regexp_replace(phone, '.*(.{4})$', '***-***-$1')"""
     return re.sub(r'.*(.{4})$', r'***-***-\1', str(telefono).strip())
 
 def enmascarar_medidor_re2(medidor: str) -> str:
-    """Oculta el número de servicio CFE dejando solo los últimos 3 dígitos."""
     return re.sub(r'.*(.{3})$', r'CFE-******-\1', str(medidor).strip())
 
 @st.cache_data
 def generar_demo_privacidad_u1(semilla: int):
-    """Genera registros ficticios de CRM sin alterar la semilla estadística principal."""
     rng = np.random.default_rng(int(semilla) + 999)
     nombres = ['Carlos', 'Mariana', 'Jorge', 'Sofía', 'Luis', 'Valeria', 'Andrés', 'Fernanda', 'Diego', 'Camila', 'Héctor', 'Paola']
     apellidos = ['Hernández', 'Martínez', 'López', 'González', 'Pérez', 'Sánchez', 'Ramírez', 'Torres', 'Flores', 'Vargas']
@@ -711,7 +761,7 @@ def generar_demo_privacidad_u1(semilla: int):
     return df_pii_crudo, df_pii_protegido
 
 # ==========================================================
-# 3. FUNCIONES DE ESTILO PARA TABLAS (ALTO CONTRASTE COHESIVO)
+# 3. FUNCIONES DE ESTILO PARA TABLAS (ALTO CONTRASTE)
 # ==========================================================
 def estilizar_tabla_semillas(df, semilla_actual):
     nombre_activo = SEMILLAS_OPCIONES[semilla_actual]
@@ -737,6 +787,23 @@ def estilizar_tabla_semillas(df, semilla_actual):
                     estilos.append('background-color: #0b1324; color: #cbd5e1;')
         return estilos
     return df.style.apply(estilos_fila, axis=1)
+
+def estilizar_tabla_anomalias(df):
+    def estilos_fila(row):
+        diag = str(row['Diagnostico'])
+        estilos = []
+        for col in row.index:
+            if col == 'id_vivienda':
+                estilos.append('background-color: #0e1a30; color: #7dd3fc; font-weight: 800;')
+            elif col == 'Diagnostico':
+                if 'Outlier' in diag:
+                    estilos.append('background-color: #3f1224; color: #fda4af; font-weight: 800;')
+                else:
+                    estilos.append('background-color: #3f2806; color: #fde68a; font-weight: 800;')
+            else:
+                estilos.append('background-color: #0b1324; color: #f8fafc; font-weight: 600;')
+        return estilos
+    return df.style.format({'horas_sol_dia': '{:.2f}', 'kwh_generados_dia': '{:.2f}'}, na_rep='NULL (Vacío)').apply(estilos_fila, axis=1)
 
 def estilizar_tabla_segmento(df, col_seg='segmento'):
     def estilos_fila(row):
@@ -764,7 +831,6 @@ def estilizar_base_completa(df):
     def estilos_fila(row):
         if row['id_vivienda'] == '⭐ SIMULACIÓN':
             return ['background-color: #3f2806; color: #fef08a; font-weight: 900;'] * len(row)
-
         estilos = []
         for col in row.index:
             val = row[col]
@@ -831,7 +897,7 @@ def cargar_y_procesar_datos(semilla: int):
         'ahorro_mensual_mxn': ahorro
     })
 
-    # Inyección intencional de calidad (U3)
+    # Inyección intencional de calidad (U2-U3)
     df_crudo.loc[[5, 18, 42, 77, 110], 'kwh_generados_dia'] = np.nan
     df_crudo.loc[[12, 65, 99], 'horas_sol_dia'] = np.nan
     df_crudo.loc[10, 'kwh_generados_dia'] = 85.0
@@ -840,13 +906,30 @@ def cargar_y_procesar_datos(semilla: int):
 
     # Limpieza (U3): Imputación por mediana + Capping + Z-score
     df_limpio = df_crudo.copy()
-    df_limpio['horas_sol_dia'] = df_limpio['horas_sol_dia'].fillna(df_limpio['horas_sol_dia'].median())
-    df_limpio['kwh_generados_dia'] = df_limpio['kwh_generados_dia'].fillna(df_limpio['kwh_generados_dia'].median())
+    mediana_sol = float(df_limpio['horas_sol_dia'].median())
+    mediana_kwh = float(df_limpio['kwh_generados_dia'].median())
+    df_limpio['horas_sol_dia'] = df_limpio['horas_sol_dia'].fillna(mediana_sol)
+    df_limpio['kwh_generados_dia'] = df_limpio['kwh_generados_dia'].fillna(mediana_kwh)
 
-    Q1 = df_limpio['kwh_generados_dia'].quantile(0.25)
-    Q3 = df_limpio['kwh_generados_dia'].quantile(0.75)
+    Q1 = float(df_limpio['kwh_generados_dia'].quantile(0.25))
+    Q3 = float(df_limpio['kwh_generados_dia'].quantile(0.75))
     IQR = Q3 - Q1
-    df_limpio['kwh_generados_dia'] = df_limpio['kwh_generados_dia'].clip(Q1 - 1.5 * IQR, Q3 + 1.5 * IQR)
+    lim_inf = Q1 - 1.5 * IQR
+    lim_sup = Q3 + 1.5 * IQR
+    df_limpio['kwh_generados_dia'] = df_limpio['kwh_generados_dia'].clip(lim_inf, lim_sup)
+
+    tukey_info = {
+        'Q1': round(Q1, 2),
+        'Q3': round(Q3, 2),
+        'IQR': round(IQR, 2),
+        'lim_inf': round(lim_inf, 2),
+        'lim_sup': round(lim_sup, 2),
+        'mediana_sol': round(mediana_sol, 2),
+        'mediana_kwh': round(mediana_kwh, 2),
+        'nulos_kwh': int(df_crudo['kwh_generados_dia'].isna().sum()),
+        'nulos_sol': int(df_crudo['horas_sol_dia'].isna().sum()),
+        'n_outliers': int(((df_crudo['kwh_generados_dia'] < lim_inf) | (df_crudo['kwh_generados_dia'] > lim_sup)).sum())
+    }
 
     scaler = StandardScaler()
     df_limpio[['horas_sol_z', 'kwh_z', 'ahorro_z']] = scaler.fit_transform(
@@ -886,13 +969,13 @@ def cargar_y_procesar_datos(semilla: int):
         'Centroide_kWh_Z': np.round(km_final.cluster_centers_[:, 1], 2)
     }).sort_values('Centroide_kWh_Dia').reset_index(drop=True)
 
-    return df_crudo, df_limpio, rango_k, siluetas, mejor_k, scaler, km_final, mapa_nombres, nombres, df_centroides
+    return df_crudo, df_limpio, rango_k, siluetas, mejor_k, scaler, km_final, mapa_nombres, nombres, df_centroides, tukey_info
 
 @st.cache_data
 def resumir_las_tres_semillas():
     filas = []
     for sem, nombre_esc in SEMILLAS_OPCIONES.items():
-        _, df_l, _, sils, mk, _, _, _, _, _ = cargar_y_procesar_datos(sem)
+        _, df_l, _, sils, mk, _, _, _, _, _, _ = cargar_y_procesar_datos(sem)
         g_si = df_l[df_l['mantenimiento_reciente'] == 'Si']['kwh_generados_dia']
         g_no = df_l[df_l['mantenimiento_reciente'] == 'No']['kwh_generados_dia']
         _, p_lev = stats.levene(g_si, g_no)
@@ -918,12 +1001,12 @@ def resumir_las_tres_semillas():
 st.sidebar.markdown("""
 <div class="sidebar-brand">
     <div class="sidebar-brand-title">☀️ SOLAR ANALYTICS</div>
-    <div class="sidebar-brand-sub">Centro de Control Interactivo</div>
+    <div class="sidebar-brand-sub">Centro de Control · 6 Unidades</div>
 </div>
 """, unsafe_allow_html=True)
 
 st.sidebar.markdown("### 🎲 Escenario de Datos (3 Semillas)")
-st.sidebar.caption("Cambia entre la semilla original (42) y las 2 alternativas (108 y 777).")
+st.sidebar.caption("Alterna entre la semilla original (42) y las 2 alternativas (108 y 777).")
 
 semilla_activa = st.sidebar.radio(
     "Selecciona la semilla:",
@@ -934,14 +1017,14 @@ semilla_activa = st.sidebar.radio(
 
 (
     df_crudo, df_limpio, rango_k, siluetas, mejor_k,
-    scaler, km_final, mapa_nombres, nombres_seg, df_centroides
+    scaler, km_final, mapa_nombres, nombres_seg, df_centroides, tukey_info
 ) = cargar_y_procesar_datos(semilla_activa)
 
 df_pii_crudo, df_pii_protegido = generar_demo_privacidad_u1(semilla_activa)
 
 st.sidebar.divider()
 st.sidebar.markdown("### 🎛️ Filtros de Base de Datos")
-st.sidebar.caption("Modifican KPIs, gráficas y los 150 registros en tiempo real.")
+st.sidebar.caption("Modifican KPIs, gráficas y la base completa en vivo.")
 
 filtro_temp = st.sidebar.multiselect("🌦️ Temporada:", options=['Seca', 'Lluvias'], default=['Seca', 'Lluvias'])
 filtro_mant = st.sidebar.multiselect("🛠️ ¿Mantenimiento Reciente?:", options=['Si', 'No'], default=['Si', 'No'])
@@ -998,8 +1081,8 @@ else:
 st.sidebar.markdown(f"""
 <div class="sim-box" style="background:{sim_bg}; border:1.5px solid {sim_border};">
     <div style="font-size:0.73rem; color:#fde68a; font-weight:800; text-transform:uppercase; letter-spacing:0.6px;">⭐ Vivienda Simulada en Vivo</div>
-    <div style="font-family:'Outfit',sans-serif; font-size:1.80rem; font-weight:900; color:#ffffff; margin:4px 0;">{kwh_est:.2f} kWh/día</div>
-    <div style="font-size:1.02rem; color:#34d399; font-weight:800;">💰 ${ahorro_est:,.2f} MXN / mes</div>
+    <div style="font-family:'Outfit',sans-serif; font-size:1.78rem; font-weight:900; color:#ffffff; margin:4px 0;">{kwh_est:.2f} kWh/día</div>
+    <div style="font-size:1.00rem; color:#34d399; font-weight:800;">💰 ${ahorro_est:,.2f} MXN / mes</div>
     <div class="sim-bar-bg"><div class="sim-bar-fill" style="width:{potencial_pct}%;"></div></div>
     <div style="font-size:0.73rem; color:#cbd5e1; margin-bottom:8px;">Potencial solar: <b>{potencial_pct}%</b> del máximo histórico</div>
     <hr style="margin:8px 0;">
@@ -1008,7 +1091,7 @@ st.sidebar.markdown(f"""
 </div>
 """, unsafe_allow_html=True)
 
-st.sidebar.info("🔒 **Privacidad por Diseño (U1):** Revisa la Pestaña 1 para ver el filtrado RE2 y la anonimización en vivo.")
+st.sidebar.info("🔒 **Privacidad por Diseño (U1):** Explora la Pestaña U1 para ver el enmascaramiento RE2 y la minimización PII en tiempo real.")
 
 # ==========================================================
 # 6. ENCABEZADO HERO Y COMPARADOR DE LAS 3 SEMILLAS
@@ -1020,7 +1103,7 @@ st.markdown(f"""
         <span class="pill">⚡ INC-2505 · Análisis y Exploración de Datos</span>
         <span class="pill pill-blue">🏠 150 Viviendas Monitoreadas</span>
         <span class="pill pill-slate">🎲 Semilla {SEMILLAS_OPCIONES[semilla_activa]}</span>
-        <span class="pill-live"><span class="live-dot"></span>Telemetría Solar Activa</span>
+        <span class="pill-live"><span class="live-dot"></span>6 Unidades Integrales Activas</span>
     </div>
     <h1 class="hero-title">☀️ Eficiencia de Paneles Solares y Ahorro Eléctrico</h1>
     <p class="hero-desc">
@@ -1030,6 +1113,7 @@ st.markdown(f"""
     <div class="author-bar">
         <span>👨‍💻 <b>Yair Gustavo Tapia Vazquez</b></span>
         <span class="author-id">No. Control: 23680100</span>
+        <span style="color:#94a3b8;">TecNM · Instituto Tecnológico de Cuautla</span>
     </div>
 </div>
 """, unsafe_allow_html=True)
@@ -1054,7 +1138,7 @@ with st.expander("🔍 Comparativa exacta de los 3 escenarios de semilla (42, 10
     )
 
 # ==========================================================
-# 7. KPIs PRINCIPALES (ALTO CONTRASTE)
+# 7. KPIs GLOBALES
 # ==========================================================
 if df_filtrado.empty:
     st.warning("⚠️ Ninguna vivienda cumple con los filtros seleccionados. Ajusta los controles de la barra lateral.")
@@ -1064,102 +1148,90 @@ ahorro_total_flota = df_filtrado['ahorro_mensual_mxn'].sum()
 
 k1, k2, k3, k4 = st.columns(4)
 with k1:
-    render_kpi(
-        "Viviendas Filtradas",
-        f"{len(df_filtrado)} / 150",
-        f"📌 {len(df_filtrado)/150*100:.1f}% de la muestra total",
-        "🏠",
-        "kpi-sky"
-    )
+    render_kpi("Viviendas Filtradas", f"{len(df_filtrado)} / 150", f"📌 {len(df_filtrado)/150*100:.1f}% de la muestra total", "🏠", "kpi-sky")
 with k2:
-    render_kpi(
-        "Generación Promedio",
-        f"{df_filtrado['kwh_generados_dia'].mean():.2f} kWh",
-        f"⚡ Dispersión: ±{df_filtrado['kwh_generados_dia'].std():.2f} kWh",
-        "☀️",
-        "kpi-amber"
-    )
+    render_kpi("Generación Promedio", f"{df_filtrado['kwh_generados_dia'].mean():.2f} kWh", f"⚡ Dispersión: ±{df_filtrado['kwh_generados_dia'].std():.2f} kWh", "☀️", "kpi-amber")
 with k3:
-    render_kpi(
-        "Mediana Generación",
-        f"{df_filtrado['kwh_generados_dia'].median():.2f} kWh",
-        f"🌤️ Sol promedio: {df_filtrado['horas_sol_dia'].mean():.2f} hrs/día",
-        "📊",
-        "kpi-sky"
-    )
+    render_kpi("Mediana Generación", f"{df_filtrado['kwh_generados_dia'].median():.2f} kWh", f"🌤️ Sol promedio: {df_filtrado['horas_sol_dia'].mean():.2f} hrs/día", "📊", "kpi-sky")
 with k4:
-    render_kpi(
-        "Ahorro Mensual Prom.",
-        f"${df_filtrado['ahorro_mensual_mxn'].mean():,.0f} MXN",
-        f"💵 Flota: ${ahorro_total_flota:,.0f} MXN/mes",
-        "💰",
-        "kpi-emerald"
-    )
+    render_kpi("Ahorro Mensual Prom.", f"${df_filtrado['ahorro_mensual_mxn'].mean():,.0f} MXN", f"💵 Flota: ${ahorro_total_flota:,.0f} MXN/mes", "💰", "kpi-emerald")
 
 st.write("")
 
 # ==========================================================
-# 8. PESTAÑAS DE STORYTELLING (UNIDADES 1 A 6 COMPLETAS)
+# 8. NAVEGACIÓN ESTRUCTURADA EN 6 UNIDADES INDEPENDIENTES
 # ==========================================================
-tab_u1, tab1, tab2, tab3, tab4 = st.tabs([
-    "🔒 1. Seguridad y Privacidad (U1)",
-    "📊 2. Exploración y Limpieza (U2-U3)",
-    "📈 3. Análisis Inferencial (U4)",
-    "🎯 4. Segmentación K-Means (U5)",
-    "📋 5. Conclusiones y 150 Registros (U6)"
+tab_u1, tab_u2, tab_u3, tab_u4, tab_u5, tab_u6 = st.tabs([
+    "🔒 U1 · Fundamentos y Privacidad",
+    "📊 U2 · Descriptiva y Tukey",
+    "🧹 U3 · Limpieza y Z-Score",
+    "📈 U4 · Inferencia y Regresión",
+    "🎯 U5 · Segmentación K-Means",
+    "🚀 U6 · Decisiones y Datos"
 ])
 
-# ----------------------------------------------------------
-# PESTAÑA 1 (U1): PRIVACIDAD POR DISEÑO Y FILTRADO PII (RE2)
-# ----------------------------------------------------------
+# ==========================================================
+# UNIDAD 1: FUNDAMENTOS, DISEÑO DEL DATASET Y PRIVACIDAD
+# ==========================================================
 with tab_u1:
-    st.markdown('<div class="section-header">🔒 Unidad 1: Privacidad por Diseño y Enmascaramiento PII (Motor RE2)</div>', unsafe_allow_html=True)
-    st.markdown("""
-    <div class="tab-banner banner-emerald">
-        <b>🛡️ Escenario B (Anonimización en la Ingesta / Pre-procesamiento):</b> Antes de pasar los datos a las pestañas analíticas (U2–U6),
-        la información sensible de identificación personal (<b>PII</b>: nombres, correos, teléfonos y números de medidor) se filtra mediante
-        <b>expresiones regulares compatibles con RE2 (DuckDB)</b> y se minimiza dejando únicamente claves seudonimizadas (<code>SOL-001</code> a <code>SOL-150</code>).
-    </div>
-    """, unsafe_allow_html=True)
+    render_unit_intro(
+        "UNIDAD 1 · FUNDAMENTOS, DISEÑO DE DATOS Y ÉTICA",
+        "Diseño Reproducible del Dataset y Privacidad por Diseño (Motor RE2)",
+        "Establece el problema de negocio, el diccionario de 6 variables reproducibles (semilla fija) y el protocolo de seguridad que filtra Información de Identificación Personal (PII) antes de alimentar los modelos analíticos.",
+        color_acento="#10b981"
+    )
 
-    s1, s2, s3 = st.columns(3)
-    with s1:
-        st.markdown("""
-        <div class="sec-step-card" style="border:1px solid rgba(244,63,94,0.35); border-top:4px solid #f43f5e;">
-            <div style="font-size:0.74rem; font-weight:800; color:#fda4af; font-family:'JetBrains Mono',monospace;">CAPA 1 · INGESTA CRUDA (CRM PRIVADO)</div>
-            <h4 style="font-family:'Outfit',sans-serif; color:#ffffff; margin:6px 0;">📥 Datos Personales (PII)</h4>
-            <p style="color:#cbd5e1; font-size:0.88rem; margin:0; line-height:1.5;">
-                Recibe titular, correo, teléfono y medidor CFE. <b>Nunca se expone</b> al área analítica ni al dashboard público.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
-    with s2:
-        st.markdown("""
-        <div class="sec-step-card" style="border:1px solid rgba(245,158,11,0.38); border-top:4px solid #f59e0b;">
-            <div style="font-size:0.74rem; font-weight:800; color:#fde68a; font-family:'JetBrains Mono',monospace;">CAPA 2 · VISTA PROTEGIDA (RE2)</div>
-            <h4 style="font-family:'Outfit',sans-serif; color:#ffffff; margin:6px 0;">⚙️ Enmascaramiento RegEx</h4>
-            <p style="color:#cbd5e1; font-size:0.88rem; margin:0; line-height:1.5;">
-                Aplica <code>regexp_replace</code> en <code>v_datos_anonimizados</code> ocultando usuario de correo, prefijo telefónico y medidor.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
-    with s3:
-        st.markdown("""
-        <div class="sec-step-card" style="border:1px solid rgba(16,185,129,0.38); border-top:4px solid #10b981;">
-            <div style="font-size:0.74rem; font-weight:800; color:#6ee7b7; font-family:'JetBrains Mono',monospace;">CAPA 3 · CAPA ANALÍTICA (U2–U6)</div>
-            <h4 style="font-family:'Outfit',sans-serif; color:#ffffff; margin:6px 0;">✅ Minimización de Datos</h4>
-            <p style="color:#cbd5e1; font-size:0.88rem; margin:0; line-height:1.5;">
-                Solo viajan <code>SOL-001</code> a <code>SOL-150</code> y variables energéticas hacia las pruebas estadísticas y K-Means.
-            </p>
-        </div>
-        """, unsafe_allow_html=True)
+    # 1.1 Subtemas clave de la Unidad 1
+    st.markdown('<div class="sub-header">1.1 Arquitectura de Datos y Principios Éticos</div>', unsafe_allow_html=True)
+    u1_a, u1_b, u1_c = st.columns(3)
+    with u1_a:
+        render_topic_card(
+            "CAPA 1 · INGESTA CRM",
+            "Datos Personales (PII)",
+            "El sistema operativo privado almacena titular, correo, teléfono y medidor CFE. Por diseño, estos campos <b>nunca pasan sin protección</b> al entorno analítico ni al dashboard público.",
+            color="#f43f5e"
+        )
+    with u1_b:
+        render_topic_card(
+            "CAPA 2 · ENMASCARAMIENTO RE2",
+            "Vista Protegida (Escenario B)",
+            "Durante la ingesta se aplican expresiones regulares compatibles con <b>DuckDB (RE2)</b> dentro de <code>v_datos_anonimizados</code> para ocultar usuarios de correo, prefijos telefónicos y medidores.",
+            color="#f59e0b",
+            formula="regexp_replace(..., '^(.{2}).*(@.*)$')"
+        )
+    with u1_c:
+        render_topic_card(
+            "CAPA 3 · MINIMIZACIÓN",
+            "Seudonimización Analítica",
+            "Hacia las Unidades 2 a 6 viajan únicamente claves internas (<code>SOL-001</code> a <code>SOL-150</code>) y métricas energéticas, logrando cumplimiento ético sin perder precisión estadística.",
+            color="#10b981",
+            formula="ID Anónimo: SOL-001 → SOL-150"
+        )
 
-    st.write("")
-    st.markdown('<div class="section-header" style="font-size:1.22rem;">🧪 Probador Interactivo: Observa Cómo se Filtran los Datos al Ingresar</div>', unsafe_allow_html=True)
+    # 1.2 Diccionario de las 6 variables del proyecto
+    st.markdown('<div class="sub-header">1.2 Diccionario del Dataset Analítico (6 Variables · 150 Registros)</div>', unsafe_allow_html=True)
+    diccionario_df = pd.DataFrame([
+        {"Variable": "id_vivienda", "Tipo": "Categórica (ID)", "Rol": "Clave seudonimizada", "Descripción": "Identificador anónimo único de cada hogar (SOL-001 a SOL-150)."},
+        {"Variable": "temporada", "Tipo": "Categórica", "Rol": "Factor estacional", "Descripción": "Estación climática: Seca (55%, ~6.5 h sol) vs. Lluvias (45%, ~4.8 h sol)."},
+        {"Variable": "mantenimiento_reciente", "Tipo": "Categórica Binaria", "Rol": "Variable de prueba (U4)", "Descripción": "Indica lavado preventivo reciente (Sí / No) para evaluar ganancia en kWh."},
+        {"Variable": "horas_sol_dia", "Tipo": "Numérica Continua", "Rol": "Predictora X (U4-U5)", "Descripción": "Horas efectivas de radiación solar diaria (acotadas entre 2.0 y 10.0 hrs)."},
+        {"Variable": "kwh_generados_dia", "Tipo": "Numérica Continua", "Rol": "Respuesta Y (U2-U5)", "Descripción": "Energía eléctrica generada por día (incluye anomalías inducidas para U2-U3)."},
+        {"Variable": "ahorro_mensual_mxn", "Tipo": "Numérica Continua", "Rol": "Impacto Financiero", "Descripción": "Ahorro mensual estimado en pesos mexicanos a tarifa de $3.50 MXN/kWh."}
+    ])
+    styled_dic = (
+        diccionario_df.style
+        .set_properties(subset=['Variable'], **{'background-color': '#0e1a30', 'color': '#fde68a', 'font-weight': '800'})
+        .set_properties(subset=['Tipo', 'Rol'], **{'background-color': '#0f243d', 'color': '#7dd3fc', 'font-weight': '700'})
+        .set_properties(subset=['Descripción'], **{'background-color': '#0b1324', 'color': '#e2e8f0'})
+    )
+    render_table_header("📚 Esquema de Variables del Modelo Solar", f"Semilla activa: {semilla_activa}")
+    st.dataframe(styled_dic, use_container_width=True, hide_index=True)
 
+    # 1.3 Probador interactivo de enmascaramiento RE2
+    st.markdown('<div class="sub-header">1.3 Simulador en Vivo de Filtrado y Anonimización (Motor RE2)</div>', unsafe_allow_html=True)
     in_col, out_col = st.columns([1.05, 1.15])
     with in_col:
-        st.caption("✏️ Modifica cualquier campo para simular el registro de un cliente nuevo entrando al sistema:")
+        st.caption("✏️ Escribe datos de prueba para verificar cómo se enmascaran al instante antes de guardarse:")
         inp_nombre = st.text_input("👤 Nombre completo del titular (PII):", value="Yair Gustavo Tapia")
         inp_email = st.text_input("📧 Correo electrónico (PII):", value="yair.tapia@solarhome.mx")
         inp_tel = st.text_input("📱 Teléfono celular (PII):", value="735-248-9104")
@@ -1175,89 +1247,213 @@ with tab_u1:
         st.markdown(f"""
         <div class="sec-output-box">
             <div style="font-size:0.76rem; color:#6ee7b7; font-weight:800; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:10px;">
-                🛡️ Salida Filtrada en Tiempo Real (v_datos_anonimizados → Capa Analítica)
+                🛡️ Salida Protegida en Tiempo Real (v_datos_anonimizados → Capa Analítica)
             </div>
-            <div class="sec-row">
-                <span style="color:#94a3b8;">clave_seudonima</span>
-                <span style="color:#fde68a; font-weight:800;">SOL-151 (ID Interno)</span>
-            </div>
-            <div class="sec-row">
-                <span style="color:#94a3b8;">titular_protegido</span>
-                <span style="color:#6ee7b7; font-weight:800;">{nom_mask}</span>
-            </div>
-            <div class="sec-row">
-                <span style="color:#94a3b8;">email_protegido (RE2)</span>
-                <span style="color:#7dd3fc; font-weight:800;">{email_mask}</span>
-            </div>
-            <div class="sec-row">
-                <span style="color:#94a3b8;">telefono_protegido (RE2)</span>
-                <span style="color:#e2e8f0; font-weight:800;">{tel_mask}</span>
-            </div>
-            <div class="sec-row">
-                <span style="color:#94a3b8;">medidor_protegido (RE2)</span>
-                <span style="color:#fcd34d; font-weight:800;">{med_mask}</span>
-            </div>
-            <div style="font-size:0.80rem; color:#a7f3d0; margin-top:10px;">
-                ✅ <b>Reglas RE2 aplicadas:</b> <code>^(.{{2}}).*(@.*)$</code> y <code>.*(.{{4}})$</code> — Ningún dato personal sin cifrar llega a los modelos de U2–U6.
+            <div class="sec-row"><span style="color:#94a3b8;">clave_seudonima</span><span style="color:#fde68a; font-weight:800;">SOL-151 (ID Interno)</span></div>
+            <div class="sec-row"><span style="color:#94a3b8;">titular_protegido</span><span style="color:#6ee7b7; font-weight:800;">{nom_mask}</span></div>
+            <div class="sec-row"><span style="color:#94a3b8;">email_protegido (RE2)</span><span style="color:#7dd3fc; font-weight:800;">{email_mask}</span></div>
+            <div class="sec-row"><span style="color:#94a3b8;">telefono_protegido (RE2)</span><span style="color:#e2e8f0; font-weight:800;">{tel_mask}</span></div>
+            <div class="sec-row"><span style="color:#94a3b8;">medidor_protegido (RE2)</span><span style="color:#fcd34d; font-weight:800;">{med_mask}</span></div>
+            <div style="font-size:0.80rem; color:#a7f3d0; margin-top:8px;">
+                ✅ <b>Reglas RE2:</b> <code>^(.{{2}}).*(@.*)$</code> y <code>.*(.{{4}})$</code> — Ningún dato personal sin protección pasa a U2–U6.
             </div>
         </div>
         """, unsafe_allow_html=True)
 
-    st.write("")
-    st.markdown('<div class="section-header" style="font-size:1.22rem;">🔄 Comparativa en las 150 Viviendas: Antes (CRM Crudo Ficticio) vs. Después (Vista Anonimizada)</div>', unsafe_allow_html=True)
-
+    # 1.4 Comparativa Antes vs Después y código SQL DuckDB
+    st.markdown('<div class="sub-header">1.4 Comparativa Masiva: Capa Cruda Simulada vs. Vista Anonimizada</div>', unsafe_allow_html=True)
     c_raw_u1, c_sec_u1 = st.columns(2)
     with c_raw_u1:
-        render_table_header("🚨 ANTES: Capa Cruda Simulada (PII Expuesta)", "Solo uso interno CRM")
+        render_table_header("🚨 ANTES: Capa Cruda CRM (PII Expuesta)", "Solo uso interno")
         styled_raw_u1 = (
-            df_pii_crudo.head(15).style
+            df_pii_crudo.head(12).style
             .set_properties(subset=['id_vivienda'], **{'background-color': '#0e1a30', 'color': '#7dd3fc', 'font-weight': '800'})
             .set_properties(subset=['titular_crm', 'email_real', 'telefono_real', 'medidor_cfe'], **{'background-color': '#3f1224', 'color': '#fda4af', 'font-weight': '700'})
             .set_properties(subset=['ciudad'], **{'background-color': '#0b1324', 'color': '#cbd5e1'})
         )
-        st.dataframe(styled_raw_u1, use_container_width=True, hide_index=True, height=340)
+        st.dataframe(styled_raw_u1, use_container_width=True, hide_index=True, height=320)
 
     with c_sec_u1:
         render_table_header("🛡️ DESPUÉS: Vista v_datos_anonimizados (RE2)", "150 registros protegidos")
         styled_sec_u1 = (
-            df_pii_protegido.head(15).style
+            df_pii_protegido.head(12).style
             .set_properties(subset=['id_vivienda'], **{'background-color': '#0e1a30', 'color': '#7dd3fc', 'font-weight': '800'})
             .set_properties(subset=['titular_protegido', 'email_protegido', 'telefono_protegido', 'medidor_protegido'], **{'background-color': '#0b3b30', 'color': '#6ee7b7', 'font-weight': '800'})
             .set_properties(subset=['ciudad'], **{'background-color': '#0b1324', 'color': '#cbd5e1'})
         )
-        st.dataframe(styled_sec_u1, use_container_width=True, hide_index=True, height=340)
+        st.dataframe(styled_sec_u1, use_container_width=True, hide_index=True, height=320)
 
-    with st.expander("💻 Ver código SQL de Anonimización compatible con DuckDB (Motor RE2) aplicado en Unidad 1", expanded=False):
+    with st.expander("💻 Ver código SQL de Anonimización compatible con DuckDB (Motor RE2)", expanded=False):
         st.code("""-- Escenario B: Anonimización en la Ingesta (Privacy by Design - Motor RE2 DuckDB)
 CREATE VIEW v_datos_anonimizados AS
 SELECT
     id_vivienda,
-    -- Enmascaramiento de correo electrónico (conserva 2 caracteres iniciales + dominio)
     regexp_replace(email_real, '^(.{2}).*(@.*)$', '$1*****$2') AS email_protegido,
-    -- Enmascaramiento de número telefónico (conserva solo los últimos 4 dígitos)
     regexp_replace(telefono_real, '.*(.{4})$', '***-***-$1') AS telefono_protegido,
-    -- Enmascaramiento de medidor CFE (conserva solo los últimos 3 dígitos)
     regexp_replace(medidor_cfe, '.*(.{3})$', 'CFE-******-$1') AS medidor_protegido,
     ciudad
 FROM crm_viviendas_raw;
 
--- Persistir tabla limpia y anonimizada para la capa analítica
 CREATE TABLE historico_viviendas_seguro AS
 SELECT * FROM v_datos_anonimizados;""", language="sql")
 
-# ----------------------------------------------------------
-# PESTAÑA 2: DESCRIPTIVA Y LIMPIEZA (U2-U3)
-# ----------------------------------------------------------
-with tab1:
-    st.markdown('<div class="section-header">📊 Diagnóstico de Calidad, Limpieza y Distribución</div>', unsafe_allow_html=True)
-    st.markdown(f"""
-    <div class="tab-banner banner-amber">
-        <b>🔍 Auditoría de datos (Semilla {semilla_activa} · U2-U3):</b> Se detectaron <b>8 datos faltantes</b> y <b>3 anomalías extremas</b> con la
-        <b>Regla de Tukey (IQR)</b> (-12.0, 85.0 y 92.5 kWh). Se aplicó <b>imputación por mediana</b> (inmune a extremos),
-        <b>capping</b> para contener los fallos de sensor sin perder viviendas y <b>estandarización Z-score</b> para preparar el modelado.
-    </div>
-    """, unsafe_allow_html=True)
+# ==========================================================
+# UNIDAD 2: ESTADÍSTICA DESCRIPTIVA Y DETECCIÓN DE ANOMALÍAS
+# ==========================================================
+with tab_u2:
+    render_unit_intro(
+        "UNIDAD 2 · ESTADÍSTICA DESCRIPTIVA Y ANÁLISIS EXPLORATORIO (EDA)",
+        "Caracterización del Comportamiento Base y Auditoría de Sensores (Tukey)",
+        "Evalúa la distribución inicial de la telemetría cruda mediante medidas de tendencia central, dispersión, cuartiles (IQR) y diagramas de caja para detectar lecturas nulas, fallos de sensores y contraste estacional.",
+        color_acento="#f59e0b"
+    )
 
+    # 2.1 Subtemas de la Unidad 2
+    st.markdown('<div class="sub-header">2.1 Fundamentos Descriptivos y Fronteras de Tukey (Datos Crudos)</div>', unsafe_allow_html=True)
+    u2_t1, u2_t2, u2_t3 = st.columns(3)
+    with u2_t1:
+        render_topic_card(
+            "SUBTEMA 2.1 · TENDENCIA CENTRAL",
+            "Media vs. Mediana Cruda",
+            f"En los datos sin limpiar, los picos extremos arrastran la media ({df_crudo['kwh_generados_dia'].mean():.2f} kWh), mientras que la <b>mediana ({df_crudo['kwh_generados_dia'].median():.2f} kWh)</b> permanece estable y refleja el comportamiento real.",
+            color="#fbbf24",
+            formula=f"Media: {df_crudo['kwh_generados_dia'].mean():.2f} | Mediana: {df_crudo['kwh_generados_dia'].median():.2f}"
+        )
+    with u2_t2:
+        render_topic_card(
+            "SUBTEMA 2.2 · DISPERSIÓN ROBUSTA",
+            "Cuartiles y Rango Intercuartílico",
+            f"El <b>IQR ({tukey_info['IQR']} kWh)</b> mide la amplitud del 50% central de las viviendas entre Q1 ({tukey_info['Q1']}) y Q3 ({tukey_info['Q3']}), ignorando el ruido de sensores averiados.",
+            color="#38bdf8",
+            formula=f"IQR = Q3 ({tukey_info['Q3']}) - Q1 ({tukey_info['Q1']}) = {tukey_info['IQR']}"
+        )
+    with u2_t3:
+        render_topic_card(
+            "SUBTEMA 2.3 · DETECCIÓN TUKEY",
+            "Fronteras de Anomalías (Outliers)",
+            f"Cualquier lectura fuera de <b>[{tukey_info['lim_inf']}, {tukey_info['lim_sup']}] kWh</b> se marca automáticamente como alerta temprana de inversor roto o error de transmisión.",
+            color="#f43f5e",
+            formula=f"Límites: [{tukey_info['lim_inf']} , {tukey_info['lim_sup']}] kWh"
+        )
+
+    # KPIs de auditoría de calidad cruda
+    d1, d2, d3, d4 = st.columns(4)
+    with d1:
+        render_kpi("Lecturas Nulas (NaN)", f"{tukey_info['nulos_kwh'] + tukey_info['nulos_sol']}", f"{tukey_info['nulos_kwh']} en kWh · {tukey_info['nulos_sol']} en Horas Sol", "⚠️", "kpi-amber")
+    with d2:
+        render_kpi("Anomalías Críticas", f"{tukey_info['n_outliers']}", "Detectadas por Regla de Tukey", "🚨", "kpi-coral")
+    with d3:
+        render_kpi("Desv. Estándar Cruda", f"±{df_crudo['kwh_generados_dia'].std():.2f} kWh", "Inflada por valores extremos", "📉", "kpi-coral")
+    with d4:
+        render_kpi("Rango Crudo Real", f"{df_crudo['kwh_generados_dia'].min():.1f} a {df_crudo['kwh_generados_dia'].max():.1f}", "kWh/día (Incluye negativo)", "🔎", "kpi-sky")
+
+    # 2.2 Visualización exploratoria (Boxplots)
+    st.markdown('<div class="sub-header">2.2 Exploración Visual: Detección de Outliers y Contraste Estacional</div>', unsafe_allow_html=True)
+    col_u2a, col_u2b = st.columns(2)
+    with col_u2a:
+        fig1, ax1 = plt.subplots(figsize=(6, 4.1))
+        sns.boxplot(
+            y=df_crudo['kwh_generados_dia'],
+            color='#f43f5e',
+            width=0.38,
+            boxprops=dict(edgecolor='#fda4af', linewidth=1.7),
+            medianprops=dict(color='#fef08a', linewidth=2.4),
+            whiskerprops=dict(color='#fda4af', linewidth=1.5),
+            capprops=dict(color='#fda4af', linewidth=1.5),
+            flierprops=dict(marker='D', markerfacecolor='#fbbf24', markeredgecolor='#f43f5e', markersize=8.5),
+            ax=ax1
+        )
+        ax1.axhline(tukey_info['lim_sup'], color='#fbbf24', linestyle='--', linewidth=1.5, label=f"Límite Sup. ({tukey_info['lim_sup']})")
+        ax1.axhline(tukey_info['lim_inf'], color='#38bdf8', linestyle='--', linewidth=1.5, label=f"Límite Inf. ({tukey_info['lim_inf']})")
+        estilizar_grafica(fig1, ax1, "Auditoría Cruda: Outliers en Diamante (Tukey)", "", "kWh por día", "#fda4af")
+        ax1.legend(facecolor='#0f1b31', edgecolor='#334155', labelcolor='#f8fafc', fontsize=8.5)
+        plt.tight_layout()
+        st.pyplot(fig1)
+        plt.close(fig1)
+
+    with col_u2b:
+        fig2, ax2 = plt.subplots(figsize=(6, 4.1))
+        sns.boxplot(
+            data=df_filtrado,
+            x='temporada',
+            y='kwh_generados_dia',
+            hue='temporada',
+            palette={'Seca': '#f59e0b', 'Lluvias': '#38bdf8'},
+            legend=False,
+            width=0.44,
+            medianprops=dict(color='#ffffff', linewidth=2.4),
+            whiskerprops=dict(color='#cbd5e1', linewidth=1.5),
+            capprops=dict(color='#cbd5e1', linewidth=1.5),
+            ax=ax2
+        )
+        estilizar_grafica(fig2, ax2, "Contraste Estacional: Temporada Seca vs. Lluvias", "Temporada", "kWh por día", "#7dd3fc")
+        plt.tight_layout()
+        st.pyplot(fig2)
+        plt.close(fig2)
+
+    # 2.3 Tabla de auditoría puntual de los registros defectuosos
+    st.markdown('<div class="sub-header">2.3 Registro Puntual de Anomalías y Nulos Detectados</div>', unsafe_allow_html=True)
+    mask_anom = (
+        df_crudo['kwh_generados_dia'].isna() |
+        df_crudo['horas_sol_dia'].isna() |
+        (df_crudo['kwh_generados_dia'] < tukey_info['lim_inf']) |
+        (df_crudo['kwh_generados_dia'] > tukey_info['lim_sup'])
+    )
+    df_anomalias = df_crudo.loc[mask_anom, ['id_vivienda', 'temporada', 'horas_sol_dia', 'kwh_generados_dia']].copy()
+
+    def clasificar_anomalia(r):
+        if pd.isna(r['kwh_generados_dia']) or pd.isna(r['horas_sol_dia']):
+            return "Faltante (NaN) → Imputar Mediana"
+        elif r['kwh_generados_dia'] > tukey_info['lim_sup']:
+            return "Outlier Tukey (Spike Alto) → Capping"
+        else:
+            return "Outlier Tukey (Negativo) → Capping"
+
+    df_anomalias['Diagnostico'] = df_anomalias.apply(clasificar_anomalia, axis=1)
+    render_table_header("🚨 Bitácora de Auditoría de Sensores (Registros con Falla)", f"{len(df_anomalias)} registros detectados")
+    st.dataframe(estilizar_tabla_anomalias(df_anomalias), use_container_width=True, hide_index=True)
+
+# ==========================================================
+# UNIDAD 3: PREPROCESAMIENTO, LIMPIEZA Y ESTANDARIZACIÓN
+# ==========================================================
+with tab_u3:
+    render_unit_intro(
+        "UNIDAD 3 · PREPARACIÓN, LIMPIEZA Y NORMALIZACIÓN DE DATOS",
+        "Pipeline de Data Wrangling sin Pérdida de Registros (150/150 Viviendas)",
+        "Corrige los defectos hallados en la Unidad 2 aplicando imputación robusta, truncamiento (Capping) y estandarización matemática (Z-Score) para preparar el dataset rumbo al modelado estadístico y Machine Learning.",
+        color_acento="#38bdf8"
+    )
+
+    # 3.1 Tres técnicas de limpieza explicadas
+    st.markdown('<div class="sub-header">3.1 Estrategia Técnica Aplicada (Sin Eliminar Viviendas)</div>', unsafe_allow_html=True)
+    u3_c1, u3_c2, u3_c3 = st.columns(3)
+    with u3_c1:
+        render_topic_card(
+            "3.1 · IMPUTACIÓN ROBUSTA",
+            "Relleno por Mediana",
+            f"Los {tukey_info['nulos_kwh'] + tukey_info['nulos_sol']} campos vacíos se rellenan con la mediana ({tukey_info['mediana_kwh']} kWh y {tukey_info['mediana_sol']} hrs), evitando el sesgo que provocaría la media aritmética.",
+            color="#10b981",
+            formula=f"NaN → {tukey_info['mediana_kwh']} kWh | {tukey_info['mediana_sol']} hrs"
+        )
+    with u3_c2:
+        render_topic_card(
+            "3.2 · CONTROL DE OUTLIERS",
+            "Capping (Winsorización Tukey)",
+            f"En vez de borrar las 3 viviendas con fallos de sensor, sus lecturas extremas se recortan al rango tolerable <b>[{tukey_info['lim_inf']}, {tukey_info['lim_sup']}] kWh</b>, preservando los 150 hogares.",
+            color="#f59e0b",
+            formula="clip(Q1 - 1.5·IQR , Q3 + 1.5·IQR)"
+        )
+    with u3_c3:
+        render_topic_card(
+            "3.3 · NORMALIZACIÓN",
+            "Estandarización Z-Score",
+            "Re-escala horas de sol, kWh y ahorro a <b>media 0 y desviación 1</b> (<code>StandardScaler</code>) para que ninguna magnitud domine las distancias Euclidianas en K-Means.",
+            color="#38bdf8",
+            formula="Z = (X - μ) / σ  →  μ=0, σ=1"
+        )
+
+    # 3.2 Comparativa Antes vs Después + Histograma limpio
+    st.markdown('<div class="sub-header">3.2 Validación Antes vs. Después y Distribución Final Limpia</div>', unsafe_allow_html=True)
     comp_df = pd.DataFrame({
         'Métrica': [
             'Datos Faltantes (NaN)',
@@ -1295,13 +1491,12 @@ with tab1:
 
     c_tab, c_hist = st.columns([1.05, 1.4])
     with c_tab:
-        render_table_header("📋 Comparativa Numérica", "Crudo vs. Limpio")
-        st.dataframe(styled_comp, use_container_width=True, hide_index=True, height=265)
+        render_table_header("📋 Impacto Cuantitativo de la Limpieza", "Crudo vs. Limpio")
+        st.dataframe(styled_comp, use_container_width=True, hide_index=True, height=270)
 
     with c_hist:
         fig_h, ax_h = plt.subplots(figsize=(7, 3.8))
         sns.histplot(df_filtrado['kwh_generados_dia'], bins=16, kde=True, color='#f59e0b', edgecolor='#08101f', alpha=0.86, ax=ax_h)
-        # Degradado solar coherente (azul cielo -> ámbar dorado)
         cmap_solar = plt.cm.YlOrBr
         barras = [p for p in ax_h.patches]
         for idx, barra in enumerate(barras):
@@ -1314,64 +1509,59 @@ with tab1:
         med_f = df_filtrado['kwh_generados_dia'].median()
         ax_h.axvline(m_f, color='#f43f5e', linestyle='--', linewidth=2.3, label=f'Media ({m_f:.1f})')
         ax_h.axvline(med_f, color='#10b981', linestyle='-', linewidth=2.3, label=f'Mediana ({med_f:.1f})')
-        estilizar_grafica(fig_h, ax_h, "Histograma de Generación Limpia (Filtrado)", "kWh por día", "Frecuencia", "#fde68a")
+        estilizar_grafica(fig_h, ax_h, "Distribución Limpia: Media y Mediana Estabilizadas", "kWh por día", "Frecuencia", "#fde68a")
         ax_h.legend(facecolor='#0f1b31', edgecolor='#334155', labelcolor='#f8fafc')
         plt.tight_layout()
         st.pyplot(fig_h)
         plt.close(fig_h)
 
-    st.write("")
-    col_a, col_b = st.columns(2)
-    with col_a:
-        fig1, ax1 = plt.subplots(figsize=(6, 4))
-        sns.boxplot(
-            y=df_crudo['kwh_generados_dia'],
-            color='#f43f5e',
-            width=0.38,
-            boxprops=dict(edgecolor='#fda4af', linewidth=1.7),
-            medianprops=dict(color='#fef08a', linewidth=2.4),
-            whiskerprops=dict(color='#fda4af', linewidth=1.5),
-            capprops=dict(color='#fda4af', linewidth=1.5),
-            flierprops=dict(marker='D', markerfacecolor='#fbbf24', markeredgecolor='#f43f5e', markersize=8.5),
-            ax=ax1
-        )
-        estilizar_grafica(fig1, ax1, "ANTES: Datos Crudos (Outliers en Diamante)", "", "kWh por día", "#fda4af")
-        plt.tight_layout()
-        st.pyplot(fig1)
-        plt.close(fig1)
+    # 3.3 Comprobación del escalado Z-Score
+    st.markdown('<div class="sub-header">3.3 Comprobación Matemática de Estandarización Z-Score (Puente hacia U5)</div>', unsafe_allow_html=True)
+    z_full_df = pd.DataFrame({
+        'Variable': ['Horas de Sol / día', 'Generación (kWh/día)', 'Ahorro Mensual (MXN)'],
+        'Media Original': [
+            round(df_limpio['horas_sol_dia'].mean(), 2),
+            round(df_limpio['kwh_generados_dia'].mean(), 2),
+            round(df_limpio['ahorro_mensual_mxn'].mean(), 2)
+        ],
+        'Desv. Original': [
+            round(df_limpio['horas_sol_dia'].std(ddof=0), 2),
+            round(df_limpio['kwh_generados_dia'].std(ddof=0), 2),
+            round(df_limpio['ahorro_mensual_mxn'].std(ddof=0), 2)
+        ],
+        'Media Z-Score': [
+            cero_limpio(df_limpio['horas_sol_z'].mean()),
+            cero_limpio(df_limpio['kwh_z'].mean()),
+            cero_limpio(df_limpio['ahorro_z'].mean())
+        ],
+        'Desv. Z-Score': [
+            round(df_limpio['horas_sol_z'].std(ddof=0), 2),
+            round(df_limpio['kwh_z'].std(ddof=0), 2),
+            round(df_limpio['ahorro_z'].std(ddof=0), 2)
+        ]
+    })
+    styled_z_u3 = (
+        z_full_df.style
+        .format({'Media Original': '{:,.2f}', 'Desv. Original': '{:,.2f}', 'Media Z-Score': '{:.2f}', 'Desv. Z-Score': '{:.2f}'})
+        .set_properties(subset=['Variable'], **{'background-color': '#0e1a30', 'color': '#fde68a', 'font-weight': '800'})
+        .set_properties(subset=['Media Original', 'Desv. Original'], **{'background-color': '#0f243d', 'color': '#bae6fd', 'font-weight': '700'})
+        .set_properties(subset=['Media Z-Score', 'Desv. Z-Score'], **{'background-color': '#0b3b30', 'color': '#6ee7b7', 'font-weight': '800'})
+    )
+    render_table_header("⚖️ Escalas Originales vs. Variables Estandarizadas (StandardScaler)", "Homologación Métrica")
+    st.dataframe(styled_z_u3, use_container_width=True, hide_index=True)
 
-    with col_b:
-        fig2, ax2 = plt.subplots(figsize=(6, 4))
-        sns.boxplot(
-            data=df_filtrado,
-            x='temporada',
-            y='kwh_generados_dia',
-            hue='temporada',
-            palette={'Seca': '#f59e0b', 'Lluvias': '#38bdf8'},
-            legend=False,
-            width=0.44,
-            medianprops=dict(color='#ffffff', linewidth=2.4),
-            whiskerprops=dict(color='#cbd5e1', linewidth=1.5),
-            capprops=dict(color='#cbd5e1', linewidth=1.5),
-            ax=ax2
-        )
-        estilizar_grafica(fig2, ax2, "DESPUÉS: Comparación por Temporada", "Temporada", "kWh por día", "#7dd3fc")
-        plt.tight_layout()
-        st.pyplot(fig2)
-        plt.close(fig2)
+# ==========================================================
+# UNIDAD 4: ESTADÍSTICA INFERENCIAL (PRUEBA T Y REGRESIÓN OLS)
+# ==========================================================
+with tab_u4:
+    render_unit_intro(
+        "UNIDAD 4 · ESTADÍSTICA INFERENCIAL Y MODELADO PREDICTIVO",
+        "Comprobación de Hipótesis (Prueba t) y Regresión Lineal Simple (OLS)",
+        "Tras validar los datos en U3, comprobamos científicamente si limpiar paneles incrementa la generación (Prueba t + IC 95%) y construimos una ecuación de Regresión Lineal para cotizar el ahorro en vivo.",
+        color_acento="#38bdf8"
+    )
 
-# ----------------------------------------------------------
-# PESTAÑA 3: ANÁLISIS INFERENCIAL (U4)
-# ----------------------------------------------------------
-with tab2:
-    st.markdown('<div class="section-header">⚡ Prueba t de Student y Regresión Lineal Simple</div>', unsafe_allow_html=True)
-    st.markdown("""
-    <div class="tab-banner banner-sky">
-        <b>📐 Validación estadística (U4):</b> Se comprobó con la <b>Prueba t de Student</b> que el mantenimiento preventivo genera una ganancia real
-        (con supuestos de normalidad y homogeneidad validados), mientras que la <b>Regresión Lineal Simple</b> cuantifica el aporte de cada hora solar.
-    </div>
-    """, unsafe_allow_html=True)
-
+    # Cálculos inferenciales U4
     g_si = df_limpio[df_limpio['mantenimiento_reciente'] == 'Si']['kwh_generados_dia']
     g_no = df_limpio[df_limpio['mantenimiento_reciente'] == 'No']['kwh_generados_dia']
     _, p_norm_si = stats.shapiro(g_si)
@@ -1383,6 +1573,11 @@ with tab2:
     se = np.sqrt(g_si.var(ddof=1)/len(g_si) + g_no.var(ddof=1)/len(g_no))
     ic_inf, ic_sup = stats.t.interval(0.95, df=len(g_si)+len(g_no)-2, loc=dif, scale=se)
 
+    y_pred_ols = reg_global.intercept + reg_global.slope * df_limpio['horas_sol_dia']
+    residuos_ols = df_limpio['kwh_generados_dia'] - y_pred_ols
+    _, p_res_shapiro = stats.shapiro(residuos_ols)
+
+    # KPIs Inferenciales
     i1, i2, i3, i4 = st.columns(4)
     with i1:
         render_kpi("Ganancia Mantenimiento", f"+{dif:.2f} kWh", f"IC 95%: [{ic_inf:.2f}, {ic_sup:.2f}]", "🛠️", "kpi-emerald")
@@ -1394,16 +1589,30 @@ with tab2:
     with i4:
         render_kpi("Explicación (R²)", f"{reg_global.rvalue**2 * 100:.1f}%", f"+{reg_global.slope:.2f} kWh por hora solar", "🎯", "kpi-sky")
 
-    st.write("")
-    c1, c2 = st.columns(2)
-    with c1:
+    # --- BLOQUE 4.1: PRUEBA T DE STUDENT ---
+    st.markdown('<div class="sub-header">4.1 Prueba de Hipótesis: Impacto del Mantenimiento Preventivo (Prueba t)</div>', unsafe_allow_html=True)
+    b41_left, b41_right = st.columns([1, 1.25])
+    with b41_left:
+        render_topic_card(
+            "PLANTEAMIENTO DE HIPÓTESIS",
+            "¿Limpiar paneles genera más energía?",
+            "<b>H₀ (Nula):</b> No existe diferencia real (μ_Sí = μ_No).<br>"
+            "<b>H₁ (Alternativa):</b> El mantenimiento aumenta la generación (μ_Sí ≠ μ_No).<br><br>"
+            f"Con <b>t = {t_stat:.2f}</b> y <b>p = {formatear_p(p_val)}</b> (< 0.05), rechazamos el azar y confirmamos un beneficio real de <b>+{dif:.2f} kWh/día</b>.",
+            color="#10b981",
+            formula=f"IC 95%: [{ic_inf:.2f} , {ic_sup:.2f}] kWh/día extra"
+        )
         st.markdown(f"""
         <div class="diag-card diag-green">
-            ✅ <b>Prueba t confirmada (t = {t_stat:.2f}, p = {formatear_p(p_val)}):</b> Los paneles limpios generan entre <b>{ic_inf:.2f} y {ic_sup:.2f} kWh/día</b> extra (IC 95%).<br>
-            <span style="color:#a7f3d0; font-size:0.84rem;">Supuestos: Shapiro-Wilk p={p_norm_si:.3f} / {p_norm_no:.3f} · Levene p={p_levene:.3f}</span>
+            <b>✅ Validación de Supuestos Paramétricos (Buscamos p &gt; 0.05):</b><br>
+            • Normalidad Shapiro-Wilk (Sí): <b>p = {p_norm_si:.3f}</b><br>
+            • Normalidad Shapiro-Wilk (No): <b>p = {p_norm_no:.3f}</b><br>
+            • Homogeneidad de Varianzas (Levene): <b>p = {p_levene:.3f}</b>
         </div>
         """, unsafe_allow_html=True)
-        fig3, ax3 = plt.subplots(figsize=(6, 4.2))
+
+    with b41_right:
+        fig3, ax3 = plt.subplots(figsize=(6.4, 4.3))
         sns.boxplot(
             data=df_limpio,
             x='mantenimiento_reciente',
@@ -1417,19 +1626,37 @@ with tab2:
             capprops=dict(color='#cbd5e1', linewidth=1.5),
             ax=ax3
         )
-        estilizar_grafica(fig3, ax3, "Impacto del Mantenimiento Preventivo", "¿Mantenimiento reciente?", "kWh por día", "#6ee7b7")
+        estilizar_grafica(fig3, ax3, "Prueba t: Paneles Sin Mantenimiento vs. Con Mantenimiento", "¿Mantenimiento reciente?", "kWh por día", "#6ee7b7")
         plt.tight_layout()
         st.pyplot(fig3)
         plt.close(fig3)
 
-    with c2:
+    # --- BLOQUE 4.2: CORRELACIÓN Y REGRESIÓN LINEAL SIMPLE ---
+    st.markdown('<div class="sub-header">4.2 Correlación de Pearson y Regresión Lineal Simple (Motor del Simulador)</div>', unsafe_allow_html=True)
+    b42_left, b42_right = st.columns([1, 1.25])
+    with b42_left:
+        render_topic_card(
+            "MODELO PREDICTIVO (OLS)",
+            "Cotización de Energía por Horas de Sol",
+            f"La pendiente indica que cada hora solar adicional suma <b>+{reg_global.slope:.2f} kWh/día</b>. "
+            f"El modelo explica el <b>{reg_global.rvalue**2 * 100:.1f}%</b> de la variabilidad total (r = {reg_global.rvalue:.3f}) y alimenta el simulador lateral.",
+            color="#38bdf8",
+            formula=f"kWh = {reg_global.intercept:.2f} + {reg_global.slope:.2f} × Horas_Sol"
+        )
         st.markdown(f"""
         <div class="diag-card diag-blue">
-            📐 <b>Ecuación OLS:</b> <code style="color:#fde68a;">kWh = {reg_global.intercept:.2f} + {reg_global.slope:.2f} × Horas_Sol</code><br>
-            <span style="color:#bae6fd; font-size:0.84rem;">⭐ Tu Simulación ({horas_sim:.2f} hrs → {kwh_est:.2f} kWh) marcada con la estrella dorada.</span>
+            <b>⭐ Proyección Activa:</b> Con <b>{horas_sim:.2f} hrs</b> de sol se estiman <b>{kwh_est:.2f} kWh/día</b> (<b>${ahorro_est:,.2f} MXN/mes</b>).<br>
+            <b>🔬 Diagnóstico de Residuos (Shapiro-Wilk):</b> p = <b>{p_res_shapiro:.3f}</b>.
         </div>
         """, unsafe_allow_html=True)
-        fig4, ax4 = plt.subplots(figsize=(6, 4.2))
+        st.markdown("""
+        <div class="diag-card diag-amber">
+            ⚠️ <b>Rigor Estadístico:</b> Correlación fuerte <b>no implica causalidad absoluta</b>. Variables externas (sombras, inclinación del techo o antigüedad del panel) también inciden en la generación real.
+        </div>
+        """, unsafe_allow_html=True)
+
+    with b42_right:
+        fig4, ax4 = plt.subplots(figsize=(6.4, 4.5))
         ax4.scatter(
             df_filtrado['horas_sol_dia'],
             df_filtrado['kwh_generados_dia'],
@@ -1447,125 +1674,73 @@ with tab2:
         ax4.scatter([horas_sim], [kwh_est], color='#fbbf24', alpha=0.35, s=620, zorder=5)
         ax4.scatter([horas_sim], [kwh_est], color='#ffffff', edgecolor='#f59e0b', linewidth=1.8, s=280, marker='*', zorder=6,
                     label=f'⭐ Simulación ({horas_sim:.2f}h → {kwh_est:.1f} kWh)')
-        estilizar_grafica(fig4, ax4, "Regresión Lineal + Proyección en Vivo", "Horas de sol al día", "kWh por día", "#7dd3fc")
+        estilizar_grafica(fig4, ax4, "Regresión Lineal Simple + Proyección en Vivo", "Horas de sol al día", "kWh por día", "#7dd3fc")
         ax4.legend(facecolor='#0f1b31', edgecolor='#334155', labelcolor='#f8fafc', loc='upper left')
         plt.tight_layout()
         st.pyplot(fig4)
         plt.close(fig4)
 
-    st.markdown("""
-    <div class="tab-banner banner-amber" style="margin-top: 12px;">
-        ⚠️ <b>Limitación estadística:</b> Aunque existe una correlación positiva fuerte, <b>correlación no implica causalidad absoluta</b>.
-        Factores externos no incluidos en este dataset (inclinación del techo, sombras de árboles, temperatura ambiente o antigüedad del panel) también influyen.
-    </div>
-    """, unsafe_allow_html=True)
+# ==========================================================
+# UNIDAD 5: SEGMENTACIÓN K-MEANS (RUTA COMPLETA PASOS 1 A 6)
+# ==========================================================
+with tab_u5:
+    render_unit_intro(
+        f"UNIDAD 5 · APRENDIZAJE NO SUPERVISADO (K-MEANS · k = {mejor_k})",
+        "Segmentación Inteligente de Viviendas en 6 Pasos Metodológicos",
+        f"Descubre perfiles reales de rendimiento sin etiquetas previas. Evaluando k = 2 hasta 6 sobre variables estandarizadas (Z-Score), el Coeficiente de Silueta máximo ({max(siluetas):.3f}) determinó k = {mejor_k} grupos óptimos.",
+        color_acento="#fbbf24"
+    )
 
-# ----------------------------------------------------------
-# PESTAÑA 4: SEGMENTACIÓN K-MEANS COMPLETA (PASOS 1 A 6 · U5)
-# ----------------------------------------------------------
-with tab3:
-    st.markdown(f'<div class="section-header">🎯 Segmentación Inteligente con K-Means (k = {mejor_k})</div>', unsafe_allow_html=True)
-    st.markdown(f"""
-    <div class="tab-banner banner-sky">
-        <b>🧠 Ruta completa de la Unidad 5 (Pasos 1 a 6):</b> Exploración inicial sin etiquetas → Estandarización <b>Z-score</b> (media 0, desv. est. 1)
-        → Búsqueda óptima de <b>k = 2 a 6</b> mediante <b>Coeficiente de Silueta (máx. {max(siluetas):.3f} en k = {mejor_k})</b> → Entrenamiento K-Means con
-        <b>centroides marcados (✖)</b> y perfilamiento de negocio en unidades reales.
-    </div>
-    """, unsafe_allow_html=True)
+    # --- FASE A: PASOS 1 Y 2 ---
+    st.markdown('<div class="sub-header">Fase A (Pasos 1 y 2) · Nube Inicial Sin Etiquetas y Estandarización Z-Score</div>', unsafe_allow_html=True)
+    fa_col1, fa_col2 = st.columns([1.15, 1.05])
+    with fa_col1:
+        fig_pre, ax_pre = plt.subplots(figsize=(6.4, 3.9))
+        ax_pre.scatter(
+            df_filtrado['horas_sol_dia'],
+            df_filtrado['kwh_generados_dia'],
+            color='#94a3b8',
+            edgecolor='#38bdf8',
+            linewidth=0.75,
+            s=66,
+            alpha=0.86,
+            label='Viviendas sin clasificar'
+        )
+        estilizar_grafica(fig_pre, ax_pre, "Paso 1: Exploración Inicial (Sin Etiquetas ni Clústeres)", "Horas de sol al día", "kWh por día", "#e2e8f0")
+        ax_pre.legend(facecolor='#0f1b31', edgecolor='#334155', labelcolor='#f8fafc', loc='upper left')
+        plt.tight_layout()
+        st.pyplot(fig_pre)
+        plt.close(fig_pre)
 
-    with st.expander("🔎 Pasos 1, 2 y 4: Nube Inicial (Sin Etiquetas), Comprobación Z-Score y Centroides", expanded=True):
-        p1_col, p2_col = st.columns([1.15, 1.05])
+    with fa_col2:
+        render_topic_card(
+            "PASO 2 · PUENTE CON UNIDAD 3",
+            "Igualdad Geométrica para Distancias Euclidianas",
+            "K-Means agrupa midiendo distancias. Sin escalar, los kWh (hasta 30) dominarían sobre las horas de sol (hasta 10). Con <code>StandardScaler</code> ambas variables entran con media <b>0.00</b> y desviación <b>1.00</b>.",
+            color="#38bdf8"
+        )
+        z_u5_df = pd.DataFrame({
+            'Variable': ['Horas de Sol / día', 'Generación (kWh/día)'],
+            'Media Orig.': [round(df_limpio['horas_sol_dia'].mean(), 2), round(df_limpio['kwh_generados_dia'].mean(), 2)],
+            'Desv. Orig.': [round(df_limpio['horas_sol_dia'].std(ddof=0), 2), round(df_limpio['kwh_generados_dia'].std(ddof=0), 2)],
+            'Media Z': [cero_limpio(df_limpio['horas_sol_z'].mean()), cero_limpio(df_limpio['kwh_z'].mean())],
+            'Desv. Z': [round(df_limpio['horas_sol_z'].std(ddof=0), 2), round(df_limpio['kwh_z'].std(ddof=0), 2)]
+        })
+        styled_z_u5 = (
+            z_u5_df.style
+            .format({'Media Orig.': '{:.2f}', 'Desv. Orig.': '{:.2f}', 'Media Z': '{:.2f}', 'Desv. Z': '{:.2f}'})
+            .set_properties(subset=['Variable'], **{'background-color': '#0e1a30', 'color': '#fde68a', 'font-weight': '800'})
+            .set_properties(subset=['Media Orig.', 'Desv. Orig.'], **{'background-color': '#0f243d', 'color': '#bae6fd', 'font-weight': '700'})
+            .set_properties(subset=['Media Z', 'Desv. Z'], **{'background-color': '#0b3b30', 'color': '#6ee7b7', 'font-weight': '800'})
+        )
+        render_table_header("⚖️ Verificación de Escalamiento (X_cluster)", "Media 0 · Desv 1")
+        st.dataframe(styled_z_u5, use_container_width=True, hide_index=True)
 
-        with p1_col:
-            fig_pre, ax_pre = plt.subplots(figsize=(6.4, 4.1))
-            ax_pre.scatter(
-                df_filtrado['horas_sol_dia'],
-                df_filtrado['kwh_generados_dia'],
-                color='#94a3b8',
-                edgecolor='#38bdf8',
-                linewidth=0.75,
-                s=66,
-                alpha=0.86,
-                label='Viviendas sin clasificar'
-            )
-            estilizar_grafica(
-                fig_pre, ax_pre,
-                "Paso 1: Exploración Inicial (Sin Etiquetas ni Clústeres)",
-                "Horas de sol al día",
-                "kWh por día",
-                "#e2e8f0"
-            )
-            ax_pre.legend(facecolor='#0f1b31', edgecolor='#334155', labelcolor='#f8fafc', loc='upper left')
-            plt.tight_layout()
-            st.pyplot(fig_pre)
-            plt.close(fig_pre)
-
-        with p2_col:
-            render_table_header("⚖️ Paso 2: Verificación StandardScaler", "Media = 0 · Desv = 1")
-            z_check_df = pd.DataFrame({
-                'Variable': ['Horas de Sol / día', 'Generación (kWh/día)'],
-                'Media Orig.': [
-                    round(df_limpio['horas_sol_dia'].mean(), 2),
-                    round(df_limpio['kwh_generados_dia'].mean(), 2)
-                ],
-                'Desv. Orig.': [
-                    round(df_limpio['horas_sol_dia'].std(ddof=0), 2),
-                    round(df_limpio['kwh_generados_dia'].std(ddof=0), 2)
-                ],
-                'Media Z': [
-                    cero_limpio(df_limpio['horas_sol_z'].mean()),
-                    cero_limpio(df_limpio['kwh_z'].mean())
-                ],
-                'Desv. Z': [
-                    round(df_limpio['horas_sol_z'].std(ddof=0), 2),
-                    round(df_limpio['kwh_z'].std(ddof=0), 2)
-                ]
-            })
-            styled_z = (
-                z_check_df.style
-                .format({'Media Orig.': '{:.2f}', 'Desv. Orig.': '{:.2f}', 'Media Z': '{:.2f}', 'Desv. Z': '{:.2f}'})
-                .set_properties(subset=['Variable'], **{'background-color': '#0e1a30', 'color': '#fde68a', 'font-weight': '800'})
-                .set_properties(subset=['Media Orig.', 'Desv. Orig.'], **{'background-color': '#0f243d', 'color': '#bae6fd', 'font-weight': '700'})
-                .set_properties(subset=['Media Z', 'Desv. Z'], **{'background-color': '#0b3b30', 'color': '#6ee7b7', 'font-weight': '800'})
-            )
-            st.dataframe(styled_z, use_container_width=True, hide_index=True)
-
-            render_table_header("📍 Paso 4: Coordenadas de Centroides", f"k = {mejor_k}")
-            df_cent_vista = df_centroides[['Cluster_ID', 'Segmento', 'Centroide_Horas_Z', 'Centroide_kWh_Z', 'Centroide_Horas_Sol', 'Centroide_kWh_Dia']]
-            st.dataframe(
-                estilizar_tabla_segmento(df_cent_vista, col_seg='Segmento'),
-                use_container_width=True,
-                hide_index=True,
-                column_config={
-                    "Cluster_ID": st.column_config.NumberColumn("ID", format="C%d"),
-                    "Segmento": st.column_config.TextColumn("Perfil"),
-                    "Centroide_Horas_Z": st.column_config.NumberColumn("Sol (Z)", format="%.2f"),
-                    "Centroide_kWh_Z": st.column_config.NumberColumn("kWh (Z)", format="%.2f"),
-                    "Centroide_Horas_Sol": st.column_config.NumberColumn("Sol Real", format="%.2f hrs"),
-                    "Centroide_kWh_Dia": st.column_config.NumberColumn("kWh Real", format="%.2f kWh")
-                }
-            )
-
-    st.write("")
-
-    # Colores semánticos claros: Coral (Bajo), Esmeralda (Alto), Ámbar (Moderado)
-    paleta_dict = {}
-    colores_extra = ['#38bdf8', '#fbbf24', '#a78bfa']
-    idx_extra = 0
-    for nombre in nombres_seg:
-        if "Alto" in nombre:
-            paleta_dict[nombre] = '#10b981'
-        elif "Bajo" in nombre:
-            paleta_dict[nombre] = '#f43f5e'
-        elif "Moderado" in nombre:
-            paleta_dict[nombre] = '#f59e0b'
-        else:
-            paleta_dict[nombre] = colores_extra[idx_extra % len(colores_extra)]
-            idx_extra += 1
-
-    k_col1, k_col2 = st.columns(2)
-    with k_col1:
-        fig5, ax5 = plt.subplots(figsize=(6, 4.3))
+    # --- FASE B: PASOS 3 Y 4 ---
+    st.markdown('<div class="sub-header">Fase B (Pasos 3 y 4) · Selección Óptima por Silueta y Cálculo de Centroides</div>', unsafe_allow_html=True)
+    fb_col1, fb_col2 = st.columns([1.15, 1.05])
+    with fb_col1:
+        fig5, ax5 = plt.subplots(figsize=(6.4, 4.0))
         ax5.fill_between(rango_k, siluetas, color='#38bdf8', alpha=0.14)
         ax5.plot(rango_k, siluetas, marker='o', color='#38bdf8', linewidth=2.6, markersize=9, markerfacecolor='#08101f', markeredgewidth=2.4)
         ax5.axvline(mejor_k, color='#fbbf24', linestyle='--', linewidth=2.2, label=f'Óptimo: k = {mejor_k} ({max(siluetas):.3f})')
@@ -1580,8 +1755,56 @@ with tab3:
         st.pyplot(fig5)
         plt.close(fig5)
 
-    with k_col2:
-        fig6, ax6 = plt.subplots(figsize=(6, 4.3))
+    with fb_col2:
+        render_topic_card(
+            "PASO 4 · ENTRENAMIENTO DEFINITIVO",
+            f"Centroides del Modelo Final (k = {mejor_k})",
+            "El Coeficiente de Silueta (de -1 a +1) mide cohesión interna y separación entre grupos. Con el <b>k ganador</b>, K-Means calcula el centroide (hogar promedio representativo) y etiqueta a cada vivienda.",
+            color="#fbbf24"
+        )
+        render_table_header("📍 Coordenadas de Centroides (Z-Score → Unidades Reales)", f"k = {mejor_k}")
+        df_cent_vista = df_centroides[['Cluster_ID', 'Segmento', 'Centroide_Horas_Z', 'Centroide_kWh_Z', 'Centroide_Horas_Sol', 'Centroide_kWh_Dia']]
+        st.dataframe(
+            estilizar_tabla_segmento(df_cent_vista, col_seg='Segmento'),
+            use_container_width=True,
+            hide_index=True,
+            column_config={
+                "Cluster_ID": st.column_config.NumberColumn("ID", format="C%d"),
+                "Segmento": st.column_config.TextColumn("Perfil"),
+                "Centroide_Horas_Z": st.column_config.NumberColumn("Sol (Z)", format="%.2f"),
+                "Centroide_kWh_Z": st.column_config.NumberColumn("kWh (Z)", format="%.2f"),
+                "Centroide_Horas_Sol": st.column_config.NumberColumn("Sol Real", format="%.2f hrs"),
+                "Centroide_kWh_Dia": st.column_config.NumberColumn("kWh Real", format="%.2f kWh")
+            }
+        )
+
+    # --- FASE C: PASOS 5 Y 6 ---
+    st.markdown('<div class="sub-header">Fase C (Pasos 5 y 6) · Mapa Final con Centroides y Perfilamiento de Negocio</div>', unsafe_allow_html=True)
+
+    paleta_dict = {}
+    colores_extra = ['#38bdf8', '#fbbf24', '#a78bfa']
+    idx_extra = 0
+    for nombre in nombres_seg:
+        if "Alto" in nombre:
+            paleta_dict[nombre] = '#10b981'
+        elif "Bajo" in nombre:
+            paleta_dict[nombre] = '#f43f5e'
+        elif "Moderado" in nombre:
+            paleta_dict[nombre] = '#f59e0b'
+        else:
+            paleta_dict[nombre] = colores_extra[idx_extra % len(colores_extra)]
+            idx_extra += 1
+
+    resumen = df_limpio.groupby(['cluster', 'segmento']).agg(
+        Viviendas=('id_vivienda', 'count'),
+        Horas_Sol_Prom=('horas_sol_dia', 'mean'),
+        kWh_Prom=('kwh_generados_dia', 'mean'),
+        Ahorro_Mensual_MXN=('ahorro_mensual_mxn', 'mean')
+    ).round(2).sort_values('kWh_Prom').reset_index()
+
+    fc_col1, fc_col2 = st.columns([1.25, 1])
+    with fc_col1:
+        fig6, ax6 = plt.subplots(figsize=(6.6, 4.4))
         sns.scatterplot(
             data=df_filtrado,
             x='horas_sol_dia',
@@ -1594,41 +1817,18 @@ with tab3:
             linewidth=0.8,
             ax=ax6
         )
-        ax6.scatter(
-            df_centroides['Centroide_Horas_Sol'],
-            df_centroides['Centroide_kWh_Dia'],
-            color='#38bdf8',
-            alpha=0.25,
-            s=620,
-            zorder=5
-        )
-        ax6.scatter(
-            df_centroides['Centroide_Horas_Sol'],
-            df_centroides['Centroide_kWh_Dia'],
-            color='#ffffff',
-            edgecolor='#08101f',
-            linewidth=2.0,
-            s=220,
-            marker='X',
-            zorder=6,
-            label='✖ Centroides K-Means'
-        )
+        ax6.scatter(df_centroides['Centroide_Horas_Sol'], df_centroides['Centroide_kWh_Dia'], color='#38bdf8', alpha=0.25, s=620, zorder=5)
+        ax6.scatter(df_centroides['Centroide_Horas_Sol'], df_centroides['Centroide_kWh_Dia'], color='#ffffff', edgecolor='#08101f',
+                    linewidth=2.0, s=220, marker='X', zorder=6, label='✖ Centroides K-Means')
         for _, c_row in df_centroides.iterrows():
             ax6.annotate(
                 f"C{int(c_row['Cluster_ID'])}",
                 (c_row['Centroide_Horas_Sol'], c_row['Centroide_kWh_Dia']),
-                textcoords="offset points",
-                xytext=(9, 8),
-                color='#ffffff',
-                fontsize=9,
-                fontweight='bold',
-                bbox=dict(boxstyle='round,pad=0.22', facecolor='#0f1b31', edgecolor='#38bdf8', alpha=0.95),
-                zorder=8
+                textcoords="offset points", xytext=(9, 8), color='#ffffff', fontsize=9, fontweight='bold',
+                bbox=dict(boxstyle='round,pad=0.22', facecolor='#0f1b31', edgecolor='#38bdf8', alpha=0.95), zorder=8
             )
-
         ax6.scatter([horas_sim], [kwh_est], color='#fbbf24', alpha=0.35, s=620, zorder=6)
-        ax6.scatter([horas_sim], [kwh_est], color='#ffffff', edgecolor='#f59e0b', linewidth=1.8, s=290, marker='*', zorder=7,
-                    label='⭐ Tu Simulación')
+        ax6.scatter([horas_sim], [kwh_est], color='#ffffff', edgecolor='#f59e0b', linewidth=1.8, s=290, marker='*', zorder=7, label='⭐ Tu Simulación')
 
         estilizar_grafica(fig6, ax6, f"Paso 6: Mapa de Segmentos y Centroides (k={mejor_k})", "Horas de sol al día", "kWh por día", "#fde68a")
         ax6.legend(title="Perfil y Referencias", facecolor='#0f1b31', edgecolor='#334155', labelcolor='#f8fafc', title_fontsize=8.5, fontsize=7.8, loc='upper left')
@@ -1636,40 +1836,30 @@ with tab3:
         st.pyplot(fig6)
         plt.close(fig6)
 
-    st.write("")
-    st.markdown('<div class="section-header" style="font-size:1.22rem;">📊 Paso 5: Perfilamiento de Negocio (Promedios Reales)</div>', unsafe_allow_html=True)
-    resumen = df_limpio.groupby(['cluster', 'segmento']).agg(
-        Viviendas=('id_vivienda', 'count'),
-        Horas_Sol_Prom=('horas_sol_dia', 'mean'),
-        kWh_Prom=('kwh_generados_dia', 'mean'),
-        Ahorro_Mensual_MXN=('ahorro_mensual_mxn', 'mean')
-    ).round(2).sort_values('kWh_Prom').reset_index()
-
-    seg_cols = st.columns(len(resumen))
-    for idx, row in resumen.iterrows():
-        if "Alto" in row['segmento']:
-            bord, col_txt, accion = "#10b981", "#6ee7b7", "🌟 Acción: Plan referidos / baterías"
-        elif "Moderado" in row['segmento']:
-            bord, col_txt, accion = "#f59e0b", "#fde68a", "🛠️ Acción: Limpieza semestral"
-        else:
-            bord, col_txt, accion = "#f43f5e", "#fda4af", "🚨 Acción: Mantenimiento prioritario"
-        with seg_cols[idx]:
+    with fc_col2:
+        for _, row in resumen.iterrows():
+            if "Alto" in row['segmento']:
+                bord, col_txt, accion = "#10b981", "#6ee7b7", "🌟 Decisión: Retención, referidos y venta de baterías"
+            elif "Moderado" in row['segmento']:
+                bord, col_txt, accion = "#f59e0b", "#fde68a", "🛠️ Decisión: Póliza de limpieza semestral preventiva"
+            else:
+                bord, col_txt, accion = "#f43f5e", "#fda4af", "🚨 Decisión: Prioridad urgente de cuadrilla técnica"
             st.markdown(f"""
             <div class="seg-card" style="border:1px solid rgba(148,163,184,0.22); border-left:6px solid {bord};">
-                <div style="font-size:0.78rem; font-weight:800; color:{col_txt}; text-transform:uppercase;">
+                <div style="font-size:0.77rem; font-weight:800; color:{col_txt}; text-transform:uppercase;">
                     Clúster C{int(row['cluster'])} · {row['segmento']}
                 </div>
-                <div style="font-family:'Outfit',sans-serif; font-size:1.70rem; font-weight:900; color:#ffffff; margin:6px 0;">
+                <div style="font-family:'Outfit',sans-serif; font-size:1.58rem; font-weight:900; color:#ffffff; margin:4px 0;">
                     {int(row['Viviendas'])} viviendas · {row['kWh_Prom']:.2f} kWh/día
                 </div>
-                <div style="font-size:0.86rem; color:#cbd5e1;">
+                <div style="font-size:0.84rem; color:#cbd5e1;">
                     ✖ Centroide: <b>{row['Horas_Sol_Prom']:.2f} hrs</b> / <b>{row['kWh_Prom']:.2f} kWh</b> &nbsp;|&nbsp; 💰 <b>${row['Ahorro_Mensual_MXN']:,.2f} MXN/mes</b>
                 </div>
-                <div style="font-size:0.82rem; color:{col_txt}; font-weight:700; margin-top:8px;">{accion}</div>
+                <div style="font-size:0.82rem; color:{col_txt}; font-weight:700; margin-top:6px;">{accion}</div>
             </div>
             """, unsafe_allow_html=True)
 
-    render_table_header("📋 Tabla Consolidada por Segmento K-Means", f"{len(resumen)} Perfiles Detectados")
+    render_table_header("📋 Paso 5: Tabla Consolidada de Perfilamiento (Promedios Reales sin Escalar)", f"{len(resumen)} Perfiles")
     st.dataframe(
         estilizar_tabla_segmento(resumen, col_seg='segmento'),
         use_container_width=True,
@@ -1684,40 +1874,72 @@ with tab3:
         }
     )
 
-# ----------------------------------------------------------
-# PESTAÑA 5: CONCLUSIONES Y 150 REGISTROS + SIMULACIÓN EN VIVO
-# ----------------------------------------------------------
-with tab4:
-    st.markdown('<div class="section-header">🚀 Plan de Acción Estratégico para la Empresa</div>', unsafe_allow_html=True)
+# ==========================================================
+# UNIDAD 6: COMUNICACIÓN DE RESULTADOS, PLAN DE ACCIÓN Y DATOS
+# ==========================================================
+with tab_u6:
+    render_unit_intro(
+        "UNIDAD 6 · COMUNICACIÓN DE RESULTADOS Y DESPLIEGUE EN PRODUCCIÓN",
+        "Storytelling Ejecutivo, Decisiones Operativas y Telemetría Descargable",
+        "Traduce todos los hallazgos estadísticos (U1–U5) en un plan de acción ejecutable, respaldado por una arquitectura web gratuita (Colab → GitHub → Streamlit Cloud) con base filtrable y exportación CSV.",
+        color_acento="#10b981"
+    )
 
+    # 6.1 Arquitectura de despliegue
+    st.markdown('<div class="sub-header">6.1 Arquitectura del Producto en Producción (Sin Costo de Licencia)</div>', unsafe_allow_html=True)
+    ar1, ar2, ar3 = st.columns(3)
+    with ar1:
+        render_topic_card(
+            "01 · GOOGLE COLAB",
+            "Laboratorio Reproducible",
+            "Diseño del dataset sintético, validación de pruebas estadísticas (SciPy) y entrenamiento K-Means (Scikit-Learn) con semilla fija.",
+            color="#f59e0b"
+        )
+    with ar2:
+        render_topic_card(
+            "02 · GITHUB",
+            "Control de Versiones",
+            "Código fuente <code>app.py</code> y dependencias (<code>requirements.txt</code>) versionados en repositorio público con despliegue continuo.",
+            color="#38bdf8"
+        )
+    with ar3:
+        render_topic_card(
+            "03 · STREAMLIT CLOUD",
+            "Dashboard Web 24/7",
+            "Plataforma interactiva optimizada con <code>@st.cache_data</code>, filtros dinámicos, 3 escenarios de semilla y descarga en CSV.",
+            color="#10b981"
+        )
+
+    # 6.2 Plan de acción estratégico
+    st.markdown('<div class="sub-header">6.2 Plan de Acción Estratégico (3 Decisiones para Ejecutar Mañana)</div>', unsafe_allow_html=True)
     r1, r2, r3 = st.columns(3)
     with r1:
         st.markdown("""
         <div class="rec-card" style="border-top: 5px solid #f43f5e;">
-            <span class="rec-badge" style="background:rgba(244,63,94,0.16); color:#fda4af; border:1px solid rgba(244,63,94,0.45);">01 · IMPACTO INMEDIATO</span>
+            <span class="rec-badge" style="background:rgba(244,63,94,0.16); color:#fda4af; border:1px solid rgba(244,63,94,0.45);">01 · IMPACTO INMEDIATO (U5)</span>
             <h4 style="color: #fda4af;">🚨 Prioridad Alta (Bajo Rendimiento)</h4>
-            <p>Enviar cuadrilla técnica de <b>mantenimiento preventivo urgente</b> para lavado de paneles, poda de sombras y revisión de inversores en este segmento.</p>
+            <p>Enviar cuadrilla técnica de <b>mantenimiento preventivo urgente</b> para lavado de paneles, poda de sombras y revisión de inversores exclusivamente al segmento de bajo rendimiento.</p>
         </div>
         """, unsafe_allow_html=True)
     with r2:
         st.markdown("""
         <div class="rec-card" style="border-top: 5px solid #f59e0b;">
-            <span class="rec-badge" style="background:rgba(245,158,11,0.16); color:#fde68a; border:1px solid rgba(245,158,11,0.45);">02 · MÁXIMO RETORNO</span>
+            <span class="rec-badge" style="background:rgba(245,158,11,0.16); color:#fde68a; border:1px solid rgba(245,158,11,0.45);">02 · MÁXIMO RETORNO (U4)</span>
             <h4 style="color: #fde68a;">🛠️ Campaña Pre-Temporada Seca</h4>
-            <p>La prueba <i>t</i> confirmó un incremento significativo por limpieza. Agendar mantenimientos masivos justo antes de la <b>temporada Seca</b> maximiza el ahorro.</p>
+            <p>La Prueba <i>t</i> confirmó un aumento estadísticamente significativo por limpieza. Agendar pólizas masivas antes de la <b>temporada Seca</b> protege más de $3.5M MXN anuales.</p>
         </div>
         """, unsafe_allow_html=True)
     with r3:
         st.markdown("""
         <div class="rec-card" style="border-top: 5px solid #10b981;">
-            <span class="rec-badge" style="background:rgba(16,185,129,0.16); color:#6ee7b7; border:1px solid rgba(16,185,129,0.45);">03 · FIDELIZACIÓN</span>
-            <h4 style="color: #6ee7b7;">🔋 Retención (Alto Rendimiento)</h4>
-            <p>No requieren visita inmediata. Ofrecer <b>programas de referidos o expansión de baterías</b> para almacenar excedentes y alertas automáticas vía Tukey.</p>
+            <span class="rec-badge" style="background:rgba(16,185,129,0.16); color:#6ee7b7; border:1px solid rgba(16,185,129,0.45);">03 · AUTOMATIZACIÓN (U2-U5)</span>
+            <h4 style="color: #6ee7b7;">🔋 Retención y Alertas Tukey</h4>
+            <p>Ofrecer <b>programas de referidos y expansión de baterías</b> al clúster de Alto Rendimiento, manteniendo monitoreo continuo con límites IQR para detectar inversores rotos al instante.</p>
         </div>
         """, unsafe_allow_html=True)
 
-    st.write("")
-    st.markdown(f'<div class="section-header">📂 Base de Datos Completa ({len(df_filtrado)} viviendas · Semilla {semilla_activa} + ⭐ 1 Simulación)</div>', unsafe_allow_html=True)
+    # 6.3 Base de datos completa y descarga
+    st.markdown(f'<div class="sub-header">6.3 Base de Datos Completa ({len(df_filtrado)} viviendas · Semilla {semilla_activa} + ⭐ 1 Simulación)</div>', unsafe_allow_html=True)
 
     st.markdown("""
     <div class="legend-strip">
@@ -1754,7 +1976,7 @@ with tab4:
     st.dataframe(
         estilizar_base_completa(df_vista),
         use_container_width=True,
-        height=560,
+        height=540,
         hide_index=True,
         column_config={
             "id_vivienda": st.column_config.TextColumn("ID Vivienda"),
