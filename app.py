@@ -1,3 +1,4 @@
+import re
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -120,10 +121,12 @@ st.markdown("""
     }
 
     /* Contenedores de inputs y selects */
-    div[data-baseweb="select"] > div {
+    div[data-baseweb="select"] > div,
+    div[data-testid="stTextInput"] input {
         background-color: rgba(15, 23, 42, 0.88) !important;
-        border: 1px solid rgba(56, 189, 248, 0.35) !important;
+        border: 1px solid rgba(56, 189, 248, 0.38) !important;
         border-radius: 12px !important;
+        color: #f8fafc !important;
     }
 
     /* Expanders con estilo glassmorphism neón */
@@ -193,7 +196,36 @@ st.markdown("""
         border-radius: 999px;
     }
 
-    /* Leyenda de colores de la tabla principal */
+    /* Tarjetas de flujo de seguridad (U1) */
+    .sec-step-card {
+        border-radius: 18px;
+        padding: 18px 20px;
+        height: 100%;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+    }
+    .sec-output-box {
+        background: linear-gradient(145deg, rgba(6, 78, 59, 0.48), rgba(10, 16, 36, 0.96));
+        border: 1.5px solid rgba(52, 211, 153, 0.65);
+        border-radius: 18px;
+        padding: 18px 22px;
+        box-shadow: 0 0 26px rgba(16, 185, 129, 0.22);
+    }
+    .sec-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 9px 12px;
+        border-radius: 10px;
+        background: rgba(6, 7, 20, 0.65);
+        border: 1px solid rgba(52, 211, 153, 0.25);
+        margin-bottom: 8px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.85rem;
+    }
+
+    /* Leyenda de colores */
     .legend-strip {
         display: flex;
         flex-wrap: wrap;
@@ -208,7 +240,7 @@ st.markdown("""
         border: 1px solid;
     }
 
-    /* Alertas nativas de Streamlit (st.info, st.success, st.warning) */
+    /* Alertas nativas de Streamlit */
     div[data-testid="stAlert"] {
         border-radius: 14px !important;
         border: 1px solid rgba(56, 189, 248, 0.35) !important;
@@ -433,7 +465,7 @@ st.markdown("""
     }
 
     .stTabs [data-baseweb="tab-list"] {
-        gap: 10px;
+        gap: 8px;
         background: linear-gradient(90deg, rgba(19, 15, 46, 0.92), rgba(11, 23, 48, 0.92));
         padding: 10px;
         border-radius: 18px;
@@ -445,8 +477,9 @@ st.markdown("""
         background-color: rgba(30, 41, 59, 0.55);
         color: #e2e8f0;
         border-radius: 12px;
-        padding: 12px 20px;
+        padding: 11px 16px;
         font-weight: 700;
+        font-size: 0.90rem;
         border: 1px solid rgba(148, 163, 184, 0.18);
         transition: all 0.25s ease;
     }
@@ -471,6 +504,11 @@ st.markdown("""
         font-size: 0.95rem;
         line-height: 1.6;
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .banner-emerald {
+        background: linear-gradient(135deg, rgba(6, 78, 59, 0.55), rgba(15, 23, 42, 0.92));
+        border: 1px solid rgba(52, 211, 153, 0.50);
+        border-left: 6px solid #10b981;
     }
     .banner-orange {
         background: linear-gradient(135deg, rgba(124, 45, 18, 0.45), rgba(15, 23, 42, 0.90));
@@ -658,7 +696,62 @@ def cero_limpio(val):
     return 0.0 if abs(val) < 1e-10 else round(float(val), 2)
 
 # ==========================================================
-# 2. FUNCIONES DE ESTILO PARA TABLAS (PANDAS STYLER NEÓN)
+# 2. MOTOR DE ENMASCARAMIENTO PII COMPATIBLE CON RE2 (UNIDAD 1)
+# ==========================================================
+def enmascarar_email_re2(email: str) -> str:
+    """Equivalente exacto a DuckDB: regexp_replace(email, '^(.{2}).*(@.*)$', '$1*****$2')"""
+    return re.sub(r'^(.{2}).*(@.*)$', r'\1*****\2', str(email).strip())
+
+def enmascarar_telefono_re2(telefono: str) -> str:
+    """Equivalente exacto a DuckDB: regexp_replace(phone, '.*(.{4})$', '***-***-$1')"""
+    return re.sub(r'.*(.{4})$', r'***-***-\1', str(telefono).strip())
+
+def enmascarar_medidor_re2(medidor: str) -> str:
+    """Oculta el número de servicio CFE dejando solo los últimos 3 dígitos"""
+    return re.sub(r'.*(.{3})$', r'CFE-******-\1', str(medidor).strip())
+
+@st.cache_data
+def generar_demo_privacidad_u1(semilla: int):
+    """Genera registros ficticios de CRM (sin alterar la semilla estadística principal) para demostrar Escenario B."""
+    rng = np.random.default_rng(int(semilla) + 999)
+    nombres = ['Carlos', 'Mariana', 'Jorge', 'Sofía', 'Luis', 'Valeria', 'Andrés', 'Fernanda', 'Diego', 'Camila', 'Héctor', 'Paola']
+    apellidos = ['Hernández', 'Martínez', 'López', 'González', 'Pérez', 'Sánchez', 'Ramírez', 'Torres', 'Flores', 'Vargas']
+    dominios = ['gmail.com', 'outlook.com', 'solarhome.mx', 'empresa.mx', 'icloud.com']
+    ciudades = ['Cuautla', 'Cuernavaca', 'Yautepec', 'Jiutepec', 'Temixco', 'Ayala']
+
+    n = 150
+    ids = [f"SOL-{i:03d}" for i in range(1, n + 1)]
+    titulares = [f"{rng.choice(nombres)} {rng.choice(apellidos)}" for _ in range(n)]
+    emails = [
+        f"{t.split()[0].lower()}.{t.split()[1].lower()}{rng.integers(10, 99)}@{rng.choice(dominios)}"
+        for t in titulares
+    ]
+    telefonos = [f"735-{rng.integers(100, 999)}-{rng.integers(1000, 9999)}" for _ in range(n)]
+    medidores = [f"CFE-{rng.integers(100000, 999999)}-{rng.integers(100, 999)}" for _ in range(n)]
+    zonas = [rng.choice(ciudades) for _ in range(n)]
+
+    df_pii_crudo = pd.DataFrame({
+        'id_vivienda': ids,
+        'titular_crm': titulares,
+        'email_real': emails,
+        'telefono_real': telefonos,
+        'medidor_cfe': medidores,
+        'ciudad': zonas
+    })
+
+    df_pii_protegido = pd.DataFrame({
+        'id_vivienda': ids,
+        'titular_protegido': [f"{t.split()[0][0]}*** {t.split()[1][0]}***" for t in titulares],
+        'email_protegido': [enmascarar_email_re2(e) for e in emails],
+        'telefono_protegido': [enmascarar_telefono_re2(p) for p in telefonos],
+        'medidor_protegido': [enmascarar_medidor_re2(m) for m in medidores],
+        'ciudad': zonas
+    })
+
+    return df_pii_crudo, df_pii_protegido
+
+# ==========================================================
+# 3. FUNCIONES DE ESTILO PARA TABLAS (PANDAS STYLER NEÓN)
 # ==========================================================
 def estilizar_tabla_semillas(df, semilla_actual):
     nombre_activo = SEMILLAS_OPCIONES[semilla_actual]
@@ -745,7 +838,7 @@ def estilizar_base_completa(df):
     return df.style.apply(estilos_fila, axis=1)
 
 # ==========================================================
-# 3. CARGA Y PROCESAMIENTO DE DATOS POR SEMILLA (U1, U3, U5)
+# 4. CARGA Y PROCESAMIENTO DE DATOS POR SEMILLA (U1, U3, U5)
 # ==========================================================
 SEMILLAS_OPCIONES = {
     42: "42 · Original (Exposición)",
@@ -861,7 +954,7 @@ def resumir_las_tres_semillas():
     return pd.DataFrame(filas)
 
 # ==========================================================
-# 4. BARRA LATERAL: SELECTOR DE 3 SEMILLAS, FILTROS Y SIMULADOR
+# 5. BARRA LATERAL: SELECTOR DE 3 SEMILLAS, FILTROS Y SIMULADOR
 # ==========================================================
 st.sidebar.markdown("""
 <div class="sidebar-brand">
@@ -884,6 +977,8 @@ semilla_activa = st.sidebar.radio(
     df_crudo, df_limpio, rango_k, siluetas, mejor_k,
     scaler, km_final, mapa_nombres, nombres_seg, df_centroides
 ) = cargar_y_procesar_datos(semilla_activa)
+
+df_pii_crudo, df_pii_protegido = generar_demo_privacidad_u1(semilla_activa)
 
 st.sidebar.divider()
 st.sidebar.markdown("### 🎛️ Filtros de Base de Datos")
@@ -957,10 +1052,10 @@ st.sidebar.markdown(f"""
 </div>
 """, unsafe_allow_html=True)
 
-st.sidebar.info("🔒 **Ética y Privacidad (U1):** Datos 100% anonimizados (`SOL-001` a `SOL-150`) sin direcciones ni medidores reales.")
+st.sidebar.info("🔒 **Privacidad por Diseño (U1):** Revisa la Pestaña 1 para ver el filtrado RE2 y la anonimización en vivo.")
 
 # ==========================================================
-# 5. ENCABEZADO HERO Y COMPARADOR DE LAS 3 SEMILLAS
+# 6. ENCABEZADO HERO Y COMPARADOR DE LAS 3 SEMILLAS
 # ==========================================================
 st.markdown(f"""
 <div class="hero-container">
@@ -1002,7 +1097,7 @@ with st.expander("🔍 Comparativa exacta de los 3 escenarios de semilla (42, 10
     )
 
 # ==========================================================
-# 6. KPIs PRINCIPALES MULTICOLOR
+# 7. KPIs PRINCIPALES MULTICOLOR
 # ==========================================================
 if df_filtrado.empty:
     st.warning("⚠️ Ninguna vivienda cumple con los filtros seleccionados. Ajusta los controles de la barra lateral.")
@@ -1047,17 +1142,155 @@ with k4:
 st.write("")
 
 # ==========================================================
-# 7. PESTAÑAS DE STORYTELLING
+# 8. PESTAÑAS DE STORYTELLING (UNIDADES 1 A 6 COMPLETAS)
 # ==========================================================
-tab1, tab2, tab3, tab4 = st.tabs([
-    "📊 1. Exploración y Limpieza (U2-U3)",
-    "📈 2. Análisis Inferencial (U4)",
-    "🎯 3. Segmentación K-Means (U5)",
-    "📋 4. Conclusiones y 150 Registros (U6)"
+tab_u1, tab1, tab2, tab3, tab4 = st.tabs([
+    "🔒 1. Seguridad y Privacidad (U1)",
+    "📊 2. Exploración y Limpieza (U2-U3)",
+    "📈 3. Análisis Inferencial (U4)",
+    "🎯 4. Segmentación K-Means (U5)",
+    "📋 5. Conclusiones y 150 Registros (U6)"
 ])
 
 # ----------------------------------------------------------
-# PESTAÑA 1: DESCRIPTIVA Y LIMPIEZA (U2-U3)
+# PESTAÑA 1 (U1): PRIVACIDAD POR DISEÑO Y FILTRADO PII (RE2)
+# ----------------------------------------------------------
+with tab_u1:
+    st.markdown('<div class="section-header">🔒 Unidad 1: Privacidad por Diseño y Enmascaramiento PII (Motor RE2)</div>', unsafe_allow_html=True)
+    st.markdown("""
+    <div class="tab-banner banner-emerald">
+        <b>🛡️ Escenario B (Anonimización en la Ingesta / Pre-procesamiento):</b> Antes de pasar los datos a las pestañas analíticas (U2–U6),
+        la información sensible de identificación personal (<b>PII</b>: nombres, correos, teléfonos y números de medidor) se filtra mediante
+        <b>expresiones regulares compatibles con RE2 (DuckDB)</b> y se minimiza dejando únicamente claves seudonimizadas (<code>SOL-001</code> a <code>SOL-150</code>).
+    </div>
+    """, unsafe_allow_html=True)
+
+    # Tarjetas del flujo de seguridad en 3 capas
+    s1, s2, s3 = st.columns(3)
+    with s1:
+        st.markdown("""
+        <div class="sec-step-card" style="background:linear-gradient(155deg, rgba(136,19,55,0.52), rgba(12,16,38,0.96)); border:1px solid rgba(251,113,133,0.5); border-top:4px solid #f43f5e;">
+            <div style="font-size:0.75rem; font-weight:800; color:#fda4af; font-family:'JetBrains Mono',monospace;">CAPA 1 · INGESTA CRUDA (CRM PRIVADO)</div>
+            <h4 style="font-family:'Outfit',sans-serif; color:#ffffff; margin:6px 0;">📥 Datos Personales (PII)</h4>
+            <p style="color:#e2e8f0; font-size:0.88rem; margin:0; line-height:1.5;">
+                Recibe titular, correo, teléfono y medidor CFE. <b>Nunca se expone</b> al área analítica ni al dashboard público.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+    with s2:
+        st.markdown("""
+        <div class="sec-step-card" style="background:linear-gradient(155deg, rgba(120,53,15,0.52), rgba(12,16,38,0.96)); border:1px solid rgba(251,191,36,0.55); border-top:4px solid #fbbf24;">
+            <div style="font-size:0.75rem; font-weight:800; color:#fef08a; font-family:'JetBrains Mono',monospace;">CAPA 2 · VISTA PROTEGIDA (RE2)</div>
+            <h4 style="font-family:'Outfit',sans-serif; color:#ffffff; margin:6px 0;">⚙️ Enmascaramiento RegEx</h4>
+            <p style="color:#e2e8f0; font-size:0.88rem; margin:0; line-height:1.5;">
+                Aplica <code>regexp_replace</code> en <code>v_datos_anonimizados</code> ocultando usuario de correo, prefijo telefónico y medidor.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+    with s3:
+        st.markdown("""
+        <div class="sec-step-card" style="background:linear-gradient(155deg, rgba(6,78,59,0.55), rgba(12,16,38,0.96)); border:1px solid rgba(52,211,153,0.55); border-top:4px solid #10b981;">
+            <div style="font-size:0.75rem; font-weight:800; color:#6ee7b7; font-family:'JetBrains Mono',monospace;">CAPA 3 · CAPA ANALÍTICA (U2–U6)</div>
+            <h4 style="font-family:'Outfit',sans-serif; color:#ffffff; margin:6px 0;">✅ Minimización de Datos</h4>
+            <p style="color:#e2e8f0; font-size:0.88rem; margin:0; line-height:1.5;">
+                Solo viajan <code>SOL-001</code> a <code>SOL-150</code> y variables energéticas hacia las pruebas estadísticas y K-Means.
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
+
+    st.write("")
+    st.markdown('<div class="section-header" style="font-size:1.25rem;">🧪 Probador Interactivo: Observa Cómo se Filtran los Datos al Ingresar</div>', unsafe_allow_html=True)
+
+    in_col, out_col = st.columns([1.05, 1.15])
+    with in_col:
+        st.caption("✏️ Modifica cualquier campo para simular el registro de un cliente nuevo entrando al sistema:")
+        inp_nombre = st.text_input("👤 Nombre completo del titular (PII):", value="Yair Gustavo Tapia")
+        inp_email = st.text_input("📧 Correo electrónico (PII):", value="yair.tapia@solarhome.mx")
+        inp_tel = st.text_input("📱 Teléfono celular (PII):", value="735-248-9104")
+        inp_med = st.text_input("⚡ Número de medidor CFE (PII):", value="CFE-849201-573")
+
+    partes_nom = [p for p in inp_nombre.strip().split() if p]
+    nom_mask = " ".join([f"{p[0]}***" for p in partes_nom]) if partes_nom else "***"
+    email_mask = enmascarar_email_re2(inp_email)
+    tel_mask = enmascarar_telefono_re2(inp_tel)
+    med_mask = enmascarar_medidor_re2(inp_med)
+
+    with out_col:
+        st.markdown(f"""
+        <div class="sec-output-box">
+            <div style="font-size:0.78rem; color:#6ee7b7; font-weight:800; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:10px;">
+                🛡️ Salida Filtrada en Tiempo Real (Capa v_datos_anonimizados → Capa Analítica)
+            </div>
+            <div class="sec-row">
+                <span style="color:#94a3b8;">clave_seudonima</span>
+                <span style="color:#fef08a; font-weight:800;">SOL-151 (ID Interno)</span>
+            </div>
+            <div class="sec-row">
+                <span style="color:#94a3b8;">titular_protegido</span>
+                <span style="color:#6ee7b7; font-weight:800;">{nom_mask}</span>
+            </div>
+            <div class="sec-row">
+                <span style="color:#94a3b8;">email_protegido (RE2)</span>
+                <span style="color:#67e8f9; font-weight:800;">{email_mask}</span>
+            </div>
+            <div class="sec-row">
+                <span style="color:#94a3b8;">telefono_protegido (RE2)</span>
+                <span style="color:#c4b5fd; font-weight:800;">{tel_mask}</span>
+            </div>
+            <div class="sec-row">
+                <span style="color:#94a3b8;">medidor_protegido (RE2)</span>
+                <span style="color:#fdba74; font-weight:800;">{med_mask}</span>
+            </div>
+            <div style="font-size:0.80rem; color:#a7f3d0; margin-top:10px;">
+                ✅ <b>Reglas RE2 aplicadas:</b> <code>^(.{{2}}).*(@.*)$</code> y <code>.*(.{{4}})$</code> — Ningún dato personal sin cifrar llega a los modelos de U2–U6.
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
+
+    st.write("")
+    st.markdown('<div class="section-header" style="font-size:1.25rem;">🔄 Comparativa Masiva en las 150 Viviendas: Antes (CRM Crudo Ficticio) vs. Después (Vista Anonimizada)</div>', unsafe_allow_html=True)
+
+    c_raw_u1, c_sec_u1 = st.columns(2)
+    with c_raw_u1:
+        render_table_header("🚨 ANTES: Capa Cruda Simulada (PII Expuesta)", "Solo uso interno CRM")
+        styled_raw_u1 = (
+            df_pii_crudo.head(15).style
+            .set_properties(subset=['id_vivienda'], **{'background-color': '#0f172a', 'color': '#7dd3fc', 'font-weight': '800'})
+            .set_properties(subset=['titular_crm', 'email_real', 'telefono_real', 'medidor_cfe'], **{'background-color': '#450a26', 'color': '#fda4af', 'font-weight': '700'})
+            .set_properties(subset=['ciudad'], **{'background-color': '#0b1226', 'color': '#e2e8f0'})
+        )
+        st.dataframe(styled_raw_u1, use_container_width=True, hide_index=True, height=340)
+
+    with c_sec_u1:
+        render_table_header("🛡️ DESPUÉS: Vista v_datos_anonimizados (RE2)", "150 registros protegidos")
+        styled_sec_u1 = (
+            df_pii_protegido.head(15).style
+            .set_properties(subset=['id_vivienda'], **{'background-color': '#0f172a', 'color': '#7dd3fc', 'font-weight': '800'})
+            .set_properties(subset=['titular_protegido', 'email_protegido', 'telefono_protegido', 'medidor_protegido'], **{'background-color': '#063d34', 'color': '#6ee7b7', 'font-weight': '800'})
+            .set_properties(subset=['ciudad'], **{'background-color': '#0b1226', 'color': '#e2e8f0'})
+        )
+        st.dataframe(styled_sec_u1, use_container_width=True, hide_index=True, height=340)
+
+    with st.expander("💻 Ver código SQL de Anonimización compatible con DuckDB (Motor RE2) aplicado en Unidad 1", expanded=False):
+        st.code("""-- Escenario B: Anonimización en la Ingesta (Privacy by Design - Motor RE2 DuckDB)
+CREATE VIEW v_datos_anonimizados AS
+SELECT
+    id_vivienda,
+    -- Enmascaramiento de correo electrónico (conserva 2 caracteres iniciales + dominio)
+    regexp_replace(email_real, '^(.{2}).*(@.*)$', '$1*****$2') AS email_protegido,
+    -- Enmascaramiento de número telefónico (conserva solo los últimos 4 dígitos)
+    regexp_replace(telefono_real, '.*(.{4})$', '***-***-$1') AS telefono_protegido,
+    -- Enmascaramiento de medidor CFE (conserva solo los últimos 3 dígitos)
+    regexp_replace(medidor_cfe, '.*(.{3})$', 'CFE-******-$1') AS medidor_protegido,
+    ciudad
+FROM crm_viviendas_raw;
+
+-- Persistir tabla limpia y anonimizada para la capa analítica
+CREATE TABLE historico_viviendas_seguro AS
+SELECT * FROM v_datos_anonimizados;""", language="sql")
+
+# ----------------------------------------------------------
+# PESTAÑA 2: DESCRIPTIVA Y LIMPIEZA (U2-U3)
 # ----------------------------------------------------------
 with tab1:
     st.markdown('<div class="section-header">🔥 Diagnóstico de Calidad, Limpieza y Distribución</div>', unsafe_allow_html=True)
@@ -1171,7 +1404,7 @@ with tab1:
         plt.close(fig2)
 
 # ----------------------------------------------------------
-# PESTAÑA 2: ANÁLISIS INFERENCIAL (U4)
+# PESTAÑA 3: ANÁLISIS INFERENCIAL (U4)
 # ----------------------------------------------------------
 with tab2:
     st.markdown('<div class="section-header">⚡ Prueba t de Student y Regresión Lineal Simple</div>', unsafe_allow_html=True)
@@ -1272,7 +1505,7 @@ with tab2:
     """, unsafe_allow_html=True)
 
 # ----------------------------------------------------------
-# PESTAÑA 3: SEGMENTACIÓN K-MEANS COMPLETA (PASOS 1 A 6 · U5)
+# PESTAÑA 4: SEGMENTACIÓN K-MEANS COMPLETA (PASOS 1 A 6 · U5)
 # ----------------------------------------------------------
 with tab3:
     st.markdown(f'<div class="section-header">🎯 Segmentación Inteligente con K-Means (k = {mejor_k})</div>', unsafe_allow_html=True)
@@ -1491,7 +1724,7 @@ with tab3:
     )
 
 # ----------------------------------------------------------
-# PESTAÑA 4: CONCLUSIONES Y 150 REGISTROS + SIMULACIÓN EN VIVO
+# PESTAÑA 5: CONCLUSIONES Y 150 REGISTROS + SIMULACIÓN EN VIVO
 # ----------------------------------------------------------
 with tab4:
     st.markdown('<div class="section-header">🚀 Plan de Acción Estratégico para la Empresa</div>', unsafe_allow_html=True)
@@ -1587,7 +1820,7 @@ with tab4:
     )
 
 # ==========================================================
-# 8. PIE DE PÁGINA
+# 9. PIE DE PÁGINA
 # ==========================================================
 st.markdown(f"""
 <div class="footer-bar">
