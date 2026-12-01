@@ -10,7 +10,7 @@ from sklearn.cluster import KMeans
 from sklearn.metrics import silhouette_score
 
 # ==========================================================
-# 1. CONFIGURACIÓN Y HELPER HTML SEGURO (SIN BLOQUES DE CÓDIGO)
+# 1. CONFIGURACIÓN Y HELPER HTML SEGURO
 # ==========================================================
 st.set_page_config(
     page_title="Solar Analytics · Eficiencia y Ahorro",
@@ -20,412 +20,308 @@ st.set_page_config(
 )
 
 def render_html(html: str, contenedor=None):
-    """Elimina sangrías y líneas vacías para que Markdown nunca convierta HTML en bloque de código."""
+    """Elimina sangrías y líneas vacías para que Markdown nunca muestre código HTML crudo."""
     html_limpio = "\n".join(line.strip() for line in html.splitlines() if line.strip())
     if contenedor is not None:
         contenedor.markdown(html_limpio, unsafe_allow_html=True)
     else:
         st.markdown(html_limpio, unsafe_allow_html=True)
 
+# ==========================================================
+# 2. SISTEMA DE DISEÑO CSS · SOLAR HORIZON GLASS
+# ==========================================================
 render_html("""
 <style>
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Outfit:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg-deep: #040814;
+    --surface-1: rgba(15, 25, 48, 0.78);
+    --surface-2: rgba(11, 19, 38, 0.92);
+    --border-soft: rgba(148, 163, 184, 0.18);
+    --border-sky: rgba(56, 189, 248, 0.34);
+    --amber: #fbbf24;
+    --sky: #38bdf8;
+    --emerald: #10b981;
+    --coral: #f43f5e;
+}
 
 html, body, [class*="css"] {
     font-family: 'Plus Jakarta Sans', sans-serif;
 }
 
 @keyframes pulseDot {
-    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.80); }
-    70% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.85); }
+    70% { transform: scale(1.12); box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
     100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
 }
 
+@keyframes shimmerRibbon {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Ajuste del contenedor principal para mejor aprovechamiento de pantalla */
+.block-container {
+    padding-top: 2.2rem !important;
+    padding-bottom: 2.5rem !important;
+    max-width: 1420px;
+}
+
+/* Barra superior translúcida */
 header[data-testid="stHeader"] {
-    background: rgba(7, 13, 25, 0.72) !important;
-    backdrop-filter: blur(12px);
+    background: rgba(4, 8, 20, 0.70) !important;
+    backdrop-filter: blur(14px);
     border-bottom: 1px solid rgba(56, 189, 248, 0.16);
 }
 
-::-webkit-scrollbar { width: 9px; height: 9px; }
-::-webkit-scrollbar-track { background: #070d19; }
+/* Scrollbar elegante */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #040814; }
 ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #f59e0b, #0ea5e9);
+    background: linear-gradient(180deg, #f59e0b, #0ea5e9, #10b981);
     border-radius: 999px;
 }
 
+/* Fondo principal profundo con horizonte solar y malla tecnológica fina */
 .stApp {
-    background-color: #070d19;
+    background-color: #040814;
     background-image:
-        radial-gradient(circle at 10% 6%, rgba(245, 158, 11, 0.14) 0%, transparent 34%),
-        radial-gradient(circle at 90% 8%, rgba(14, 165, 233, 0.15) 0%, transparent 36%),
-        radial-gradient(circle at 85% 90%, rgba(16, 185, 129, 0.10) 0%, transparent 38%),
-        linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
-    background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+        radial-gradient(ellipse 65% 40% at 12% 0%, rgba(245, 158, 11, 0.17) 0%, transparent 60%),
+        radial-gradient(ellipse 55% 40% at 92% 4%, rgba(14, 165, 233, 0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 80% 95%, rgba(16, 185, 129, 0.12) 0%, transparent 60%),
+        radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
     color: #f8fafc;
 }
 
+/* Divisores horizontales luminosos */
 hr {
     border: none !important;
     height: 1px !important;
-    background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.42), rgba(56, 189, 248, 0.42), transparent) !important;
-    margin: 24px 0 !important;
+    background: linear-gradient(90deg, transparent, rgba(251, 191, 36, 0.45), rgba(56, 189, 248, 0.45), transparent) !important;
+    margin: 26px 0 !important;
 }
 
+/* ================= BARRA LATERAL ================= */
 section[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #0c162b 0%, #091122 60%, #060b16 100%);
-    border-right: 1.5px solid rgba(56, 189, 248, 0.25);
-    box-shadow: 6px 0 28px rgba(0, 0, 0, 0.55);
+    background: linear-gradient(180deg, #0b1429 0%, #070e1f 55%, #040814 100%);
+    border-right: 1px solid rgba(56, 189, 248, 0.24);
+    box-shadow: 10px 0 36px rgba(0, 0, 0, 0.65);
+}
+
+.sidebar-brand {
+    background: linear-gradient(145deg, rgba(245, 158, 11, 0.16), rgba(14, 165, 233, 0.14));
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    border-radius: 18px;
+    padding: 16px 14px;
+    text-align: center;
+    margin-bottom: 18px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+.sidebar-brand-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.28rem;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+    background: linear-gradient(90deg, #fef08a, #fbbf24, #7dd3fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 6px 0 2px 0;
+}
+.sidebar-brand-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: #94a3b8;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.sb-section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #7dd3fc;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    margin: 6px 0 4px 0;
 }
 
 section[data-testid="stSidebar"] div[role="radiogroup"] { gap: 8px; }
 section[data-testid="stSidebar"] div[role="radiogroup"] label {
-    background: #101d35;
-    border: 1px solid rgba(148, 163, 184, 0.22);
+    background: rgba(15, 26, 48, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.20);
     border-radius: 12px;
     padding: 9px 12px !important;
-    transition: all 0.2s ease;
+    transition: all 0.22s ease;
     width: 100%;
 }
 section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
     border-color: #38bdf8;
-    background: #152645;
+    background: rgba(20, 36, 66, 0.95);
+    transform: translateX(2px);
 }
 section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {
     background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(14, 165, 233, 0.16));
     border: 1.5px solid #fbbf24;
-    box-shadow: 0 0 14px rgba(245, 158, 11, 0.22);
+    box-shadow: 0 0 18px rgba(245, 158, 11, 0.22);
 }
 
 span[data-baseweb="tag"] {
-    background: #0284c7 !important;
+    background: linear-gradient(90deg, #0284c7, #0ea5e9) !important;
     color: #ffffff !important;
-    border: 1px solid #38bdf8 !important;
+    border: 1px solid rgba(125, 211, 252, 0.55) !important;
     border-radius: 999px !important;
     font-weight: 700 !important;
 }
 
 div[data-baseweb="select"] > div,
 div[data-testid="stTextInput"] input {
-    background-color: #0e1a30 !important;
+    background-color: rgba(11, 21, 40, 0.92) !important;
     border: 1px solid rgba(56, 189, 248, 0.32) !important;
     border-radius: 12px !important;
     color: #f8fafc !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+div[data-testid="stTextInput"] input:focus {
+    border-color: #fbbf24 !important;
+    box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.20) !important;
 }
 
-div[data-testid="stExpander"] {
-    background: #0e182c !important;
-    border: 1px solid rgba(56, 189, 248, 0.30) !important;
-    border-radius: 16px !important;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.40) !important;
+/* Caja del Simulador en barra lateral */
+.sim-box {
+    border-radius: 18px;
+    padding: 18px;
+    margin-top: 10px;
+    margin-bottom: 14px;
+    backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+.sim-bar-bg {
+    width: 100%; height: 10px;
+    background: rgba(148, 163, 184, 0.18);
+    border-radius: 999px;
     overflow: hidden;
-    margin-bottom: 18px;
+    margin: 10px 0 6px 0;
+    border: 1px solid rgba(255, 255, 255, 0.08);
 }
-div[data-testid="stExpander"] summary {
-    background: linear-gradient(90deg, #13223d, #0f1c33);
-    padding: 12px 18px !important;
-    font-weight: 800 !important;
-    color: #fde68a !important;
-    border-bottom: 1px solid rgba(56, 189, 248, 0.18);
-}
-div[data-testid="stExpander"] summary:hover {
-    color: #ffffff !important;
-    background: #182b4d;
-}
-
-div[data-testid="stDataFrame"] {
-    border: 1px solid rgba(56, 189, 248, 0.35) !important;
-    border-radius: 0 0 14px 14px !important;
-    overflow: hidden !important;
-    background: #0b1324 !important;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45) !important;
-    padding: 4px;
-    margin-bottom: 16px;
-}
-
-.table-header-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    background: linear-gradient(90deg, #132340, #0f1d36);
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    border-bottom: none;
-    border-radius: 14px 14px 0 0;
-    padding: 10px 16px;
-    margin-bottom: -4px;
-    margin-top: 10px;
-}
-.table-header-title {
-    font-family: 'Outfit', sans-serif;
-    font-size: 0.96rem;
-    font-weight: 800;
-    color: #f8fafc;
-}
-.table-header-badge {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: #bae6fd;
-    background: rgba(14, 165, 233, 0.18);
-    border: 1px solid rgba(56, 189, 248, 0.45);
-    padding: 2px 10px;
-    border-radius: 999px;
-}
-
-.guide-card {
-    background: linear-gradient(165deg, #12213c 0%, #0b1426 100%);
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    border-radius: 18px;
-    padding: 20px 22px;
+.sim-bar-fill {
     height: 100%;
-    margin-bottom: 14px;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
-}
-.guide-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 10px;
-}
-.guide-badge {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.70rem;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-    padding: 3px 10px;
+    background: linear-gradient(90deg, #f43f5e 0%, #f59e0b 48%, #10b981 100%);
     border-radius: 999px;
-    text-transform: uppercase;
-}
-.guide-status {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    font-weight: 800;
-    padding: 3px 10px;
-    border-radius: 999px;
-}
-.guide-title {
-    font-family: 'Outfit', sans-serif;
-    font-size: 1.14rem;
-    font-weight: 800;
-    color: #ffffff;
-    margin: 0 0 12px 0;
-}
-.guide-row {
-    margin-bottom: 9px;
-    font-size: 0.88rem;
-    line-height: 1.56;
-    color: #cbd5e1;
-}
-.guide-row b { color: #f8fafc; }
-.guide-result {
-    margin-top: 12px;
-    padding: 10px 13px;
-    border-radius: 12px;
-    background: #08101f;
-    border: 1px solid rgba(56, 189, 248, 0.24);
-    font-size: 0.84rem;
-    line-height: 1.52;
-    color: #e2e8f0;
-}
-.guide-formula {
-    margin-top: 10px;
-    padding: 7px 12px;
-    border-radius: 10px;
-    background: rgba(245, 158, 11, 0.10);
-    border: 1px solid rgba(251, 191, 36, 0.30);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.79rem;
-    color: #fde68a;
-    display: block;
+    box-shadow: 0 0 12px rgba(251, 191, 36, 0.45);
 }
 
-.unit-intro {
-    background: linear-gradient(135deg, #0f1c35 0%, #132544 100%);
-    border: 1px solid rgba(56, 189, 248, 0.30);
-    border-radius: 18px;
-    padding: 22px 26px;
-    margin-bottom: 22px;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
-}
-.unit-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.74rem;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    margin-bottom: 6px;
-}
-.unit-title {
-    font-family: 'Outfit', sans-serif;
-    font-size: 1.62rem;
-    font-weight: 900;
-    color: #ffffff;
-    margin: 0 0 8px 0;
-}
-.unit-desc {
-    color: #cbd5e1;
-    font-size: 0.95rem;
-    line-height: 1.60;
-    margin: 0;
-}
-
-.sub-header {
-    font-family: 'Outfit', sans-serif;
-    font-size: 1.24rem;
-    font-weight: 800;
-    color: #f8fafc;
-    border-left: 4px solid #fbbf24;
-    padding-left: 14px;
-    margin: 26px 0 6px 0;
-}
-.sub-caption {
-    color: #94a3b8;
-    font-size: 0.88rem;
-    margin: 0 0 16px 18px;
-    line-height: 1.5;
-}
-
-.chart-note {
-    background: #0d172b;
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    border-left: 4px solid #38bdf8;
-    border-radius: 12px;
-    padding: 12px 16px;
-    margin-top: 10px;
-    margin-bottom: 14px;
-    font-size: 0.86rem;
-    line-height: 1.55;
-    color: #cbd5e1;
-}
-.chart-note b { color: #f8fafc; }
-
-.sec-output-box {
-    background: linear-gradient(155deg, rgba(16, 185, 129, 0.14), #0e192d 75%);
-    border: 1.5px solid rgba(52, 211, 153, 0.50);
-    border-radius: 16px;
-    padding: 18px 22px;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.40);
-}
-.sec-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 9px 12px;
-    border-radius: 10px;
-    background: #08101f;
-    border: 1px solid rgba(148, 163, 184, 0.20);
-    margin-bottom: 8px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.84rem;
-}
-
-.legend-strip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
-    font-size: 0.76rem;
-    font-weight: 700;
-}
-.legend-chip {
-    padding: 4px 11px;
-    border-radius: 999px;
-    border: 1px solid;
-}
-
-div[data-testid="stAlert"] {
-    border-radius: 14px !important;
-    border: 1px solid rgba(56, 189, 248, 0.32) !important;
-    background: #0f1b31 !important;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.30) !important;
-}
-
-.sidebar-brand {
-    background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(14, 165, 233, 0.18));
-    border: 1px solid rgba(251, 191, 36, 0.50);
-    border-radius: 16px;
-    padding: 16px;
-    text-align: center;
-    margin-bottom: 18px;
-}
-.sidebar-brand-title {
-    font-family: 'Outfit', sans-serif;
-    font-size: 1.30rem;
-    font-weight: 900;
-    background: linear-gradient(90deg, #fde68a, #fbbf24, #38bdf8);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    margin: 0;
-}
-.sidebar-brand-sub {
-    font-size: 0.72rem;
-    color: #cbd5e1;
-    letter-spacing: 0.9px;
-    text-transform: uppercase;
-    font-weight: 700;
-    margin-top: 3px;
-}
-
+/* ================= HERO 2.0 (2 COLUMNAS + EMBLEMA) ================= */
 .hero-container {
     position: relative;
-    background: linear-gradient(135deg, #0f1b33 0%, #122442 60%, #0d1d36 100%);
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    border-radius: 22px;
-    padding: 26px 32px 22px 32px;
-    margin-bottom: 18px;
+    background: linear-gradient(135deg, rgba(16, 28, 56, 0.90) 0%, rgba(11, 22, 46, 0.88) 55%, rgba(8, 18, 38, 0.94) 100%);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(56, 189, 248, 0.30);
+    border-radius: 24px;
+    padding: 28px 34px 26px 34px;
+    margin-bottom: 20px;
     overflow: hidden;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.50);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 22px 48px rgba(0, 0, 0, 0.55);
 }
 .hero-ribbon {
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 5px;
-    background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 38%, #38bdf8 72%, #10b981 100%);
+    background: linear-gradient(90deg, #f59e0b, #fbbf24, #38bdf8, #10b981, #f59e0b);
+    background-size: 220% 220%;
+    animation: shimmerRibbon 8s ease infinite;
+}
+.hero-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+}
+.hero-left {
+    flex: 1 1 560px;
+}
+.hero-right {
+    flex: 0 1 285px;
+    background: linear-gradient(155deg, rgba(8, 16, 34, 0.92), rgba(15, 30, 58, 0.82));
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    border-radius: 18px;
+    padding: 18px 20px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 26px rgba(0, 0, 0, 0.42);
+}
+.hero-metric-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.69rem;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: #fde68a;
+    text-transform: uppercase;
+}
+.hero-metric-big {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.05rem;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.1;
+    margin: 6px 0 4px 0;
+}
+.hero-metric-sub {
+    font-size: 0.80rem;
+    color: #6ee7b7;
+    font-weight: 700;
+}
+.hero-mini-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(148, 163, 184, 0.18);
+    font-size: 0.76rem;
+    color: #cbd5e1;
 }
 .hero-top-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
+    gap: 8px;
+    margin-bottom: 14px;
 }
 .pill {
-    background: rgba(245, 158, 11, 0.16);
+    background: rgba(245, 158, 11, 0.15);
     color: #fde68a;
-    border: 1px solid rgba(251, 191, 36, 0.50);
-    padding: 5px 13px;
+    border: 1px solid rgba(251, 191, 36, 0.45);
+    padding: 5px 12px;
     border-radius: 999px;
-    font-size: 0.75rem;
+    font-size: 0.73rem;
     font-weight: 800;
     font-family: 'JetBrains Mono', monospace;
 }
 .pill-blue {
-    background: rgba(14, 165, 233, 0.16);
+    background: rgba(14, 165, 233, 0.15);
     color: #bae6fd;
-    border-color: rgba(56, 189, 248, 0.50);
+    border-color: rgba(56, 189, 248, 0.45);
 }
 .pill-slate {
-    background: rgba(148, 163, 184, 0.16);
-    color: #f1f5f9;
-    border-color: rgba(148, 163, 184, 0.42);
+    background: rgba(148, 163, 184, 0.14);
+    color: #e2e8f0;
+    border-color: rgba(148, 163, 184, 0.35);
 }
 .pill-live {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(16, 185, 129, 0.16);
+    background: rgba(16, 185, 129, 0.15);
     color: #a7f3d0;
-    border: 1px solid rgba(52, 211, 153, 0.50);
-    padding: 5px 13px;
+    border: 1px solid rgba(52, 211, 153, 0.48);
+    padding: 5px 12px;
     border-radius: 999px;
-    font-size: 0.75rem;
+    font-size: 0.73rem;
     font-weight: 800;
     font-family: 'JetBrains Mono', monospace;
 }
@@ -438,170 +334,436 @@ div[data-testid="stAlert"] {
 }
 .hero-title {
     font-family: 'Outfit', sans-serif;
-    background: linear-gradient(90deg, #fef08a 0%, #fbbf24 45%, #7dd3fc 100%);
+    background: linear-gradient(90deg, #ffffff 0%, #fef08a 38%, #fbbf24 68%, #7dd3fc 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    font-size: 2.45rem;
+    font-size: 2.55rem;
     font-weight: 900;
     margin: 0 0 10px 0;
-    line-height: 1.14;
-    letter-spacing: -0.5px;
+    line-height: 1.12;
+    letter-spacing: -0.6px;
 }
 .hero-desc {
-    color: #dbeafe;
-    font-size: 0.99rem;
-    margin: 0 0 16px 0;
-    line-height: 1.55;
+    color: #cbd5e1;
+    font-size: 0.98rem;
+    margin: 0 0 18px 0;
+    line-height: 1.58;
 }
 .author-bar {
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 12px;
-    background: #081020;
-    border: 1px solid rgba(56, 189, 248, 0.35);
-    padding: 8px 18px;
+    background: rgba(6, 12, 26, 0.85);
+    border: 1px solid rgba(56, 189, 248, 0.28);
+    padding: 8px 16px;
     border-radius: 12px;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     color: #f8fafc;
 }
 .author-id {
     font-family: 'JetBrains Mono', monospace;
-    color: #070d19;
+    color: #040814;
     font-weight: 800;
-    background: #fbbf24;
+    background: linear-gradient(90deg, #fde047, #f59e0b);
     padding: 2px 10px;
     border-radius: 7px;
 }
 
+/* ================= TARJETAS KPI 2.0 ================= */
 .kpi-card {
-    background: linear-gradient(160deg, #12203a 0%, #0c1528 100%);
-    border: 1px solid rgba(148, 163, 184, 0.22);
+    position: relative;
+    background: linear-gradient(160deg, rgba(19, 34, 62, 0.86) 0%, rgba(10, 18, 36, 0.95) 100%);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(148, 163, 184, 0.18);
     border-radius: 18px;
-    padding: 16px 18px;
-    transition: transform 0.22s ease;
+    padding: 18px 20px;
+    transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
     margin-bottom: 12px;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 28px rgba(0, 0, 0, 0.42);
+    overflow: hidden;
 }
-.kpi-card:hover { transform: translateY(-3px); }
-.kpi-sky { border-top: 4px solid #38bdf8; }
-.kpi-amber { border-top: 4px solid #fbbf24; }
-.kpi-emerald { border-top: 4px solid #10b981; }
-.kpi-coral { border-top: 4px solid #f43f5e; }
+.kpi-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(56, 189, 248, 0.42);
+}
+.kpi-sky { border-top: 3.5px solid #38bdf8; }
+.kpi-amber { border-top: 3.5px solid #fbbf24; }
+.kpi-emerald { border-top: 3.5px solid #10b981; }
+.kpi-coral { border-top: 3.5px solid #f43f5e; }
 .kpi-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
 }
 .kpi-label {
     font-size: 0.72rem;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.85px;
     color: #94a3b8;
 }
 .kpi-icon {
-    width: 34px; height: 34px;
-    border-radius: 10px;
+    width: 38px; height: 38px;
+    border-radius: 11px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.1rem;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(148, 163, 184, 0.18);
+    font-size: 1.15rem;
 }
+.kpi-sky .kpi-icon { background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); }
+.kpi-amber .kpi-icon { background: rgba(251, 191, 36, 0.14); border: 1px solid rgba(251, 191, 36, 0.35); }
+.kpi-emerald .kpi-icon { background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); }
+.kpi-coral .kpi-icon { background: rgba(244, 63, 94, 0.14); border: 1px solid rgba(244, 63, 94, 0.35); }
 .kpi-value {
     font-family: 'Outfit', sans-serif;
-    font-size: 1.9rem;
+    font-size: 1.98rem;
     font-weight: 900;
     color: #ffffff;
     line-height: 1.12;
+    letter-spacing: -0.3px;
 }
 .kpi-sub {
     font-size: 0.78rem;
-    margin-top: 6px;
+    margin-top: 7px;
     font-weight: 600;
     color: #cbd5e1;
 }
 
+/* ================= PESTAÑAS DE NAVEGACIÓN 2.0 ================= */
 .stTabs [data-baseweb="tab-list"] {
-    gap: 6px;
+    gap: 8px;
     flex-wrap: wrap;
-    background: #0d172a;
-    padding: 8px;
-    border-radius: 16px;
-    border: 1px solid rgba(56, 189, 248, 0.25);
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
-    margin-bottom: 22px;
+    background: rgba(10, 18, 36, 0.88);
+    backdrop-filter: blur(12px);
+    padding: 9px;
+    border-radius: 18px;
+    border: 1px solid rgba(56, 189, 248, 0.24);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 26px rgba(0, 0, 0, 0.45);
+    margin-bottom: 24px;
 }
 .stTabs [data-baseweb="tab"] {
-    background-color: #13213a;
+    background-color: rgba(19, 33, 58, 0.75);
     color: #cbd5e1;
-    border-radius: 10px;
-    padding: 10px 14px;
+    border-radius: 12px;
+    padding: 11px 16px;
     font-weight: 700;
-    font-size: 0.84rem;
-    border: 1px solid rgba(148, 163, 184, 0.14);
-    transition: all 0.2s ease;
+    font-size: 0.85rem;
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    transition: all 0.22s ease;
 }
 .stTabs [data-baseweb="tab"]:hover {
-    background-color: #1a2e52;
+    background-color: rgba(28, 49, 86, 0.95);
     color: #ffffff;
     border-color: rgba(56, 189, 248, 0.50);
+    transform: translateY(-1px);
 }
 .stTabs [aria-selected="true"] {
-    background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%) !important;
-    color: #070d19 !important;
+    background: linear-gradient(90deg, #fde047 0%, #fbbf24 45%, #f59e0b 100%) !important;
+    color: #040814 !important;
     font-weight: 900 !important;
     border: none !important;
-    box-shadow: 0 0 18px rgba(245, 158, 11, 0.40);
+    box-shadow: 0 0 22px rgba(245, 158, 11, 0.42);
 }
 
-.sim-box {
-    border-radius: 16px;
-    padding: 16px;
+/* ================= ENCABEZADOS DE UNIDAD Y SUBTEMAS ================= */
+.unit-intro {
+    position: relative;
+    background: linear-gradient(135deg, rgba(16, 30, 58, 0.88) 0%, rgba(11, 22, 44, 0.94) 100%);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(56, 189, 248, 0.26);
+    border-radius: 20px;
+    padding: 22px 28px;
+    margin-bottom: 22px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 14px 32px rgba(0, 0, 0, 0.42);
+}
+.unit-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.73rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    margin-bottom: 6px;
+}
+.unit-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.66rem;
+    font-weight: 900;
+    color: #ffffff;
+    margin: 0 0 8px 0;
+    letter-spacing: -0.3px;
+}
+.unit-desc {
+    color: #cbd5e1;
+    font-size: 0.94rem;
+    line-height: 1.62;
+    margin: 0;
+}
+
+.sub-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0 6px 0;
+}
+.sub-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 900;
+    color: #040814;
+    background: linear-gradient(135deg, #fde047, #f59e0b);
+    padding: 4px 10px;
+    border-radius: 8px;
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.35);
+    flex-shrink: 0;
+}
+.sub-title-text {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.24rem;
+    font-weight: 800;
+    color: #f8fafc;
+    letter-spacing: -0.2px;
+}
+.sub-caption {
+    color: #94a3b8;
+    font-size: 0.88rem;
+    margin: 2px 0 16px 0;
+    line-height: 1.52;
+}
+
+/* ================= TARJETAS GUÍA 2.0 ================= */
+.guide-card {
+    background: linear-gradient(165deg, rgba(18, 33, 60, 0.86) 0%, rgba(10, 18, 36, 0.95) 100%);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 18px;
+    padding: 20px 22px;
+    height: 100%;
+    margin-bottom: 14px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 12px 28px rgba(0, 0, 0, 0.40);
+    transition: transform 0.22s ease, border-color 0.22s ease;
+}
+.guide-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(56, 189, 248, 0.38);
+}
+.guide-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 11px;
+}
+.guide-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.69rem;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+}
+.guide-status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.71rem;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+.guide-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin: 0 0 12px 0;
+}
+.guide-row {
+    margin-bottom: 9px;
+    font-size: 0.88rem;
+    line-height: 1.58;
+    color: #cbd5e1;
+}
+.guide-row b { color: #f8fafc; }
+.guide-result {
+    margin-top: 12px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: rgba(5, 11, 24, 0.85);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    font-size: 0.84rem;
+    line-height: 1.54;
+    color: #e2e8f0;
+}
+.guide-formula {
+    margin-top: 10px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: rgba(245, 158, 11, 0.10);
+    border: 1px solid rgba(251, 191, 36, 0.32);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: #fde68a;
+    display: block;
+}
+
+/* ================= NOTAS DE GRÁFICA, TABLAS Y EXPANDERS ================= */
+.chart-note {
+    background: rgba(11, 21, 40, 0.88);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-left: 4px solid #38bdf8;
+    border-radius: 12px;
+    padding: 12px 16px;
     margin-top: 10px;
     margin-bottom: 14px;
+    font-size: 0.86rem;
+    line-height: 1.56;
+    color: #cbd5e1;
 }
-.sim-bar-bg {
-    width: 100%; height: 10px;
-    background: rgba(148, 163, 184, 0.22);
-    border-radius: 999px;
+.chart-note b { color: #f8fafc; }
+
+div[data-testid="stExpander"] {
+    background: rgba(12, 22, 42, 0.90) !important;
+    border: 1px solid rgba(56, 189, 248, 0.28) !important;
+    border-radius: 16px !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42) !important;
     overflow: hidden;
-    margin: 10px 0 5px 0;
+    margin-bottom: 18px;
 }
-.sim-bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #f43f5e, #f59e0b, #10b981);
+div[data-testid="stExpander"] summary {
+    background: linear-gradient(90deg, rgba(20, 36, 66, 0.92), rgba(13, 25, 48, 0.92));
+    padding: 13px 18px !important;
+    font-weight: 800 !important;
+    color: #fde68a !important;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+}
+div[data-testid="stExpander"] summary:hover {
+    color: #ffffff !important;
+    background: rgba(26, 46, 82, 0.95);
+}
+
+.table-header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: linear-gradient(90deg, #132544, #0d1b34);
+    border: 1px solid rgba(56, 189, 248, 0.34);
+    border-bottom: none;
+    border-radius: 14px 14px 0 0;
+    padding: 11px 16px;
+    margin-bottom: -4px;
+    margin-top: 10px;
+}
+.table-header-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.96rem;
+    font-weight: 800;
+    color: #f8fafc;
+}
+.table-header-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.71rem;
+    font-weight: 700;
+    color: #bae6fd;
+    background: rgba(14, 165, 233, 0.18);
+    border: 1px solid rgba(56, 189, 248, 0.42);
+    padding: 3px 10px;
     border-radius: 999px;
 }
 
-.seg-card {
+div[data-testid="stDataFrame"] {
+    border: 1px solid rgba(56, 189, 248, 0.34) !important;
+    border-radius: 0 0 14px 14px !important;
+    overflow: hidden !important;
+    background: #081020 !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48) !important;
+    padding: 4px;
+    margin-bottom: 16px;
+}
+
+div[data-testid="stPyplot"] {
+    border: 1px solid rgba(56, 189, 248, 0.30);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.50);
+    background: #0b1426;
+    padding: 10px;
+}
+
+/* Bloques de código SQL estilo terminal pro */
+div[data-testid="stCodeBlock"] pre {
+    background: #050b18 !important;
+    border: 1px solid rgba(56, 189, 248, 0.28) !important;
+    border-radius: 14px !important;
+}
+
+/* Salida en vivo U1 */
+.sec-output-box {
+    background: linear-gradient(155deg, rgba(16, 185, 129, 0.15), rgba(11, 20, 38, 0.96) 75%);
+    border: 1.5px solid rgba(52, 211, 153, 0.48);
+    border-radius: 18px;
+    padding: 20px 22px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 28px rgba(0, 0, 0, 0.44);
+}
+.sec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 9px 13px;
+    border-radius: 10px;
+    background: rgba(5, 10, 22, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    margin-bottom: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.84rem;
+}
+
+/* Flujo de 3 pasos (U1) */
+.pipe-card {
+    background: linear-gradient(160deg, rgba(18, 32, 58, 0.86), rgba(10, 18, 36, 0.94));
+    border: 1px solid rgba(148, 163, 184, 0.20);
     border-radius: 16px;
+    padding: 16px 18px;
+    height: 100%;
+    margin-bottom: 12px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36);
+}
+
+/* Tarjetas de segmento y recomendaciones */
+.seg-card {
+    border-radius: 18px;
     padding: 18px 20px;
     height: 100%;
     margin-bottom: 14px;
-    background: #0f1b31;
-    transition: transform 0.2s ease;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.36);
+    background: linear-gradient(160deg, rgba(18, 32, 58, 0.88), rgba(10, 18, 36, 0.95));
+    border: 1px solid rgba(148, 163, 184, 0.20);
+    transition: transform 0.22s ease;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.40);
 }
 .seg-card:hover { transform: translateY(-3px); }
 
 .rec-card {
     border-radius: 18px;
-    padding: 20px;
+    padding: 22px;
     height: 100%;
-    background: linear-gradient(160deg, #12203a 0%, #0c1528 100%);
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    transition: transform 0.2s ease;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+    background: linear-gradient(160deg, rgba(18, 33, 60, 0.88) 0%, rgba(10, 18, 36, 0.96) 100%);
+    border: 1px solid rgba(148, 163, 184, 0.20);
+    transition: transform 0.22s ease, border-color 0.22s ease;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 26px rgba(0, 0, 0, 0.42);
 }
-.rec-card:hover { transform: translateY(-4px); }
+.rec-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(56, 189, 248, 0.35);
+}
 .rec-badge {
     display: inline-block;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.71rem;
+    font-size: 0.70rem;
     font-weight: 800;
     padding: 3px 10px;
     border-radius: 999px;
@@ -611,56 +773,74 @@ div[data-testid="stAlert"] {
 .rec-card h4 {
     font-family: 'Outfit', sans-serif;
     margin: 0 0 8px 0;
-    font-size: 1.10rem;
+    font-size: 1.12rem;
     font-weight: 800;
 }
 .rec-card p {
     color: #cbd5e1;
     font-size: 0.90rem;
-    line-height: 1.56;
+    line-height: 1.58;
     margin: 0;
 }
 
-div[data-testid="stPyplot"] {
-    border: 1px solid rgba(56, 189, 248, 0.30);
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
-    background: #0d1629;
-    padding: 8px;
+.legend-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 0.76rem;
+    font-weight: 700;
+}
+.legend-chip {
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid;
+}
+
+div[data-testid="stAlert"] {
+    border-radius: 14px !important;
+    border: 1px solid rgba(56, 189, 248, 0.32) !important;
+    background: rgba(14, 26, 48, 0.90) !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32) !important;
 }
 
 div.stDownloadButton > button {
-    background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%) !important;
-    color: #070d19 !important;
+    background: linear-gradient(90deg, #fde047 0%, #fbbf24 50%, #f59e0b 100%) !important;
+    color: #040814 !important;
     font-weight: 900 !important;
     border: none !important;
     border-radius: 12px !important;
-    padding: 12px 26px !important;
+    padding: 13px 28px !important;
     font-size: 0.96rem !important;
-    box-shadow: 0 8px 22px rgba(245, 158, 11, 0.32) !important;
-    transition: all 0.2s ease !important;
+    box-shadow: 0 10px 26px rgba(245, 158, 11, 0.34) !important;
+    transition: all 0.22s ease !important;
 }
 div.stDownloadButton > button:hover {
-    background: linear-gradient(90deg, #fde047 0%, #fbbf24 100%) !important;
     transform: translateY(-2px) !important;
+    box-shadow: 0 14px 32px rgba(251, 191, 36, 0.50) !important;
 }
 
+/* Pie de página ejecutivo */
 .footer-bar {
-    margin-top: 30px;
-    padding: 15px 22px;
-    background: #0d172a;
-    border: 1px solid rgba(56, 189, 248, 0.25);
-    border-radius: 14px;
-    text-align: center;
+    margin-top: 34px;
+    padding: 18px 24px;
+    background: linear-gradient(90deg, rgba(13, 23, 44, 0.92), rgba(16, 30, 56, 0.92), rgba(11, 26, 42, 0.92));
+    border: 1px solid rgba(56, 189, 248, 0.26);
+    border-radius: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
     color: #cbd5e1;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
 }
 </style>
 """)
 
 # ==========================================================
-# 2. COMPONENTES VISUALES DE EXPLICACIÓN CLARA
+# 3. COMPONENTES VISUALES REUTILIZABLES
 # ==========================================================
 def render_kpi(titulo, valor, subtitulo, icono, estilo="kpi-amber"):
     render_html(f"""
@@ -683,23 +863,28 @@ def render_unit_intro(etiqueta, titulo, descripcion, color_acento="#fbbf24"):
     </div>
     """)
 
-def render_sub_section(titulo, subtitulo=""):
-    render_html(f'<div class="sub-header">{titulo}</div>')
+def render_sub_section(codigo, titulo, subtitulo=""):
+    render_html(f"""
+    <div class="sub-wrap">
+        <span class="sub-num">{codigo}</span>
+        <span class="sub-title-text">{titulo}</span>
+    </div>
+    """)
     if subtitulo:
         render_html(f'<div class="sub-caption">{subtitulo}</div>')
 
 def render_guide_card(etiqueta, titulo, que_es, para_que, lectura_datos, color="#38bdf8", estado=None, estado_ok=True, formula=None):
     estado_html = ""
     if estado:
-        bg_e = "rgba(16,185,129,0.18)" if estado_ok else "rgba(244,63,94,0.18)"
+        bg_e = "rgba(16,185,129,0.16)" if estado_ok else "rgba(244,63,94,0.16)"
         col_e = "#6ee7b7" if estado_ok else "#fda4af"
-        bor_e = "rgba(16,185,129,0.5)" if estado_ok else "rgba(244,63,94,0.5)"
+        bor_e = "rgba(16,185,129,0.48)" if estado_ok else "rgba(244,63,94,0.48)"
         estado_html = f'<span class="guide-status" style="background:{bg_e}; color:{col_e}; border:1px solid {bor_e};">{estado}</span>'
     formula_html = f'<span class="guide-formula">{formula}</span>' if formula else ""
     render_html(f"""
-    <div class="guide-card" style="border-top: 4px solid {color};">
+    <div class="guide-card" style="border-top: 3.5px solid {color};">
         <div class="guide-top">
-            <span class="guide-badge" style="background:rgba(8,16,31,0.9); color:{color}; border:1px solid {color};">{etiqueta}</span>
+            <span class="guide-badge" style="background:rgba(5,11,24,0.9); color:{color}; border:1px solid {color};">{etiqueta}</span>
             {estado_html}
         </div>
         <div class="guide-title">{titulo}</div>
@@ -719,13 +904,13 @@ def render_table_header(titulo, badge):
     """)
 
 def estilizar_grafica(fig, ax, titulo, xlabel="", ylabel="", color_titulo="#f8fafc"):
-    fig.patch.set_facecolor('#0d1629')
-    ax.set_facecolor('#08101f')
-    ax.set_title(titulo, color=color_titulo, fontsize=11.8, fontweight='bold', pad=12)
-    ax.set_xlabel(xlabel, color='#cbd5e1', fontsize=9.6, fontweight='semibold')
-    ax.set_ylabel(ylabel, color='#cbd5e1', fontsize=9.6, fontweight='semibold')
+    fig.patch.set_facecolor('#0b1426')
+    ax.set_facecolor('#060c1a')
+    ax.set_title(titulo, color=color_titulo, fontsize=11.8, fontweight='bold', pad=13)
+    ax.set_xlabel(xlabel, color='#cbd5e1', fontsize=9.6, fontweight='semibold', labelpad=7)
+    ax.set_ylabel(ylabel, color='#cbd5e1', fontsize=9.6, fontweight='semibold', labelpad=7)
     ax.tick_params(colors='#94a3b8', labelsize=9)
-    ax.grid(color='#1e293b', linestyle='--', linewidth=0.8, alpha=0.9)
+    ax.grid(color='#1e293b', linestyle='--', linewidth=0.75, alpha=0.75)
     for spine in ['top', 'right']:
         ax.spines[spine].set_visible(False)
     for spine in ['bottom', 'left']:
@@ -738,7 +923,7 @@ def formatear_p(p: float) -> str:
     return f"{p:.2e}".replace("e-0", "e-") if p < 0.001 else f"{p:.4f}"
 
 # ==========================================================
-# 3. MOTOR DE ENMASCARAMIENTO PII COMPATIBLE CON RE2 (UNIDAD 1)
+# 4. MOTOR DE ENMASCARAMIENTO PII COMPATIBLE CON RE2 (UNIDAD 1)
 # ==========================================================
 def enmascarar_email_re2(email: str) -> str:
     return re.sub(r'^(.{2}).*(@.*)$', r'\1*****\2', str(email).strip())
@@ -789,7 +974,7 @@ def generar_demo_privacidad_u1(semilla: int):
     return df_pii_crudo, df_pii_protegido
 
 # ==========================================================
-# 4. FUNCIONES DE ESTILO PARA TABLAS
+# 5. ESTILOS DE TABLAS (PANDAS STYLER)
 # ==========================================================
 def estilizar_tabla_semillas(df, semilla_actual):
     nombre_activo = SEMILLAS_OPCIONES[semilla_actual]
@@ -890,7 +1075,7 @@ def estilizar_base_completa(df):
     return df.style.apply(estilos_fila, axis=1)
 
 # ==========================================================
-# 5. CARGA Y PROCESAMIENTO DE DATOS POR SEMILLA
+# 6. CARGA Y PROCESAMIENTO DE DATOS POR SEMILLA
 # ==========================================================
 SEMILLAS_OPCIONES = {
     42: "42 · Original (Exposición)",
@@ -1031,23 +1216,29 @@ def resumir_las_tres_semillas():
     return pd.DataFrame(filas)
 
 # ==========================================================
-# 6. BARRA LATERAL: SEMILLAS, FILTROS Y SIMULADOR
+# 7. BARRA LATERAL: CENTRO DE CONTROL
 # ==========================================================
 render_html("""
 <div class="sidebar-brand">
-    <div class="sidebar-brand-title">☀️ SOLAR ANALYTICS</div>
-    <div class="sidebar-brand-sub">Centro de Control · 6 Unidades</div>
+    <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="9" fill="#fbbf24"/>
+        <circle cx="24" cy="24" r="14" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <path d="M24 3V8M24 40V45M3 24H8M40 24H45M9.2 9.2L12.7 12.7M35.3 35.3L38.8 38.8M38.8 9.2L35.3 12.7M12.7 35.3L9.2 38.8" stroke="#fde047" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+    <div class="sidebar-brand-title">SOLAR ANALYTICS</div>
+    <div class="sidebar-brand-sub">Control Deck · INC-2505</div>
 </div>
 """, contenedor=st.sidebar)
 
-st.sidebar.markdown("### 🎲 Escenario de Datos (3 Semillas)")
+render_html('<div class="sb-section-tag">🎲 01 · Escenario de Semillas</div>', contenedor=st.sidebar)
 st.sidebar.caption("Alterna entre la semilla original (42) y las 2 alternativas (108 y 777).")
 
 semilla_activa = st.sidebar.radio(
     "Selecciona la semilla:",
     options=[42, 108, 777],
     format_func=lambda s: SEMILLAS_OPCIONES[s],
-    index=0
+    index=0,
+    label_visibility="collapsed"
 )
 
 (
@@ -1058,7 +1249,7 @@ semilla_activa = st.sidebar.radio(
 df_pii_crudo, df_pii_protegido = generar_demo_privacidad_u1(semilla_activa)
 
 st.sidebar.divider()
-st.sidebar.markdown("### 🎛️ Filtros de Base de Datos")
+render_html('<div class="sb-section-tag">🎛️ 02 · Filtros de Base</div>', contenedor=st.sidebar)
 st.sidebar.caption("Modifican KPIs, gráficas y los 150 registros en vivo.")
 
 filtro_temp = st.sidebar.multiselect("🌦️ Temporada:", options=['Seca', 'Lluvias'], default=['Seca', 'Lluvias'])
@@ -1083,7 +1274,7 @@ df_filtrado = df_limpio[
 ]
 
 st.sidebar.divider()
-st.sidebar.markdown("### ⚡ Simulador Predictivo")
+render_html('<div class="sb-section-tag">⚡ 03 · Simulador Predictivo</div>', contenedor=st.sidebar)
 st.sidebar.caption("Proyecta una vivienda nueva en U4, U5 y al inicio de la tabla (U6).")
 
 reg_global = stats.linregress(df_limpio['horas_sol_dia'], df_limpio['kwh_generados_dia'])
@@ -1101,54 +1292,70 @@ sim_cluster = km_final.predict(pd.DataFrame(sim_scaled[:, :2], columns=['horas_s
 sim_segmento = mapa_nombres[sim_cluster]
 
 if "Alto" in sim_segmento:
-    sim_bg = "linear-gradient(155deg, rgba(16, 185, 129, 0.20) 0%, #0d182d 78%)"
+    sim_bg = "linear-gradient(155deg, rgba(16, 185, 129, 0.22) 0%, rgba(10, 20, 38, 0.96) 78%)"
     sim_border = "rgba(52, 211, 153, 0.65)"
     sim_tag_color = "#34d399"
 elif "Moderado" in sim_segmento:
-    sim_bg = "linear-gradient(155deg, rgba(245, 158, 11, 0.20) 0%, #0d182d 78%)"
+    sim_bg = "linear-gradient(155deg, rgba(245, 158, 11, 0.22) 0%, rgba(10, 20, 38, 0.96) 78%)"
     sim_border = "rgba(251, 191, 36, 0.65)"
     sim_tag_color = "#fbbf24"
 else:
-    sim_bg = "linear-gradient(155deg, rgba(244, 63, 94, 0.20) 0%, #0d182d 78%)"
+    sim_bg = "linear-gradient(155deg, rgba(244, 63, 94, 0.22) 0%, rgba(10, 20, 38, 0.96) 78%)"
     sim_border = "rgba(251, 113, 133, 0.65)"
     sim_tag_color = "#fb7185"
 
 render_html(f"""
 <div class="sim-box" style="background:{sim_bg}; border:1.5px solid {sim_border};">
-    <div style="font-size:0.73rem; color:#fde68a; font-weight:800; text-transform:uppercase; letter-spacing:0.6px;">⭐ Vivienda Simulada en Vivo</div>
-    <div style="font-family:'Outfit',sans-serif; font-size:1.78rem; font-weight:900; color:#ffffff; margin:4px 0;">{kwh_est:.2f} kWh/día</div>
-    <div style="font-size:1.00rem; color:#34d399; font-weight:800;">💰 ${ahorro_est:,.2f} MXN / mes</div>
+    <div style="font-family:'JetBrains Mono',monospace; font-size:0.70rem; color:#fde68a; font-weight:800; text-transform:uppercase; letter-spacing:0.7px;">⭐ Vivienda Simulada en Vivo</div>
+    <div style="font-family:'Outfit',sans-serif; font-size:1.85rem; font-weight:900; color:#ffffff; margin:4px 0;">{kwh_est:.2f} kWh/día</div>
+    <div style="font-size:1.02rem; color:#34d399; font-weight:800;">💰 ${ahorro_est:,.2f} MXN / mes</div>
     <div class="sim-bar-bg"><div class="sim-bar-fill" style="width:{potencial_pct}%;"></div></div>
-    <div style="font-size:0.73rem; color:#cbd5e1; margin-bottom:8px;">Potencial solar: <b>{potencial_pct}%</b> del máximo histórico</div>
+    <div style="font-size:0.72rem; color:#cbd5e1; margin-bottom:8px;">Potencial solar: <b>{potencial_pct}%</b> del máximo histórico</div>
     <hr style="margin:8px 0;">
     <div style="font-size:0.72rem; color:#94a3b8;">Perfil K-Means asignado (Clúster C{sim_cluster}):</div>
     <div style="font-size:0.86rem; color:{sim_tag_color}; font-weight:800; margin-top:2px;">● {sim_segmento}</div>
 </div>
 """, contenedor=st.sidebar)
 
-st.sidebar.info("🔒 **Privacidad por Diseño (U1):** Revisa la Pestaña U1 para probar el enmascaramiento RE2 y entender cada capa de seguridad.")
+st.sidebar.info("🔒 **Privacidad por Diseño (U1):** Explora la Pestaña U1 para probar el enmascaramiento RE2 en tiempo real.")
 
 # ==========================================================
-# 7. ENCABEZADO HERO Y COMPARADOR DE SEMILLAS
+# 8. ENCABEZADO HERO 2.0 Y COMPARADOR DE SEMILLAS
 # ==========================================================
+valor_anual_millones = (df_limpio['ahorro_mensual_mxn'].sum() * 12) / 1_000_000
+ahorro_mensual_flota_global = df_limpio['ahorro_mensual_mxn'].sum()
+
 render_html(f"""
 <div class="hero-container">
     <div class="hero-ribbon"></div>
-    <div class="hero-top-row">
-        <span class="pill">⚡ INC-2505 · Análisis y Exploración de Datos</span>
-        <span class="pill pill-blue">🏠 150 Viviendas Monitoreadas</span>
-        <span class="pill pill-slate">🎲 Semilla {SEMILLAS_OPCIONES[semilla_activa]}</span>
-        <span class="pill-live"><span class="live-dot"></span>Guía Completa · 6 Unidades</span>
-    </div>
-    <h1 class="hero-title">☀️ Eficiencia de Paneles Solares y Ahorro Eléctrico</h1>
-    <p class="hero-desc">
-        <b>Pregunta de decisión:</b> <i>¿Qué factores determinan la generación eléctrica diaria y cómo debemos
-        segmentar a las viviendas para priorizar las rutas de mantenimiento preventivo?</i>
-    </p>
-    <div class="author-bar">
-        <span>👨‍💻 <b>Yair Gustavo Tapia Vazquez</b></span>
-        <span class="author-id">No. Control: 23680100</span>
-        <span style="color:#94a3b8;">TecNM · Instituto Tecnológico de Cuautla</span>
+    <div class="hero-grid">
+        <div class="hero-left">
+            <div class="hero-top-row">
+                <span class="pill">⚡ INC-2505 · Análisis y Exploración de Datos</span>
+                <span class="pill pill-blue">🏠 150 Viviendas Monitoreadas</span>
+                <span class="pill pill-slate">🎲 Semilla {SEMILLAS_OPCIONES[semilla_activa]}</span>
+                <span class="pill-live"><span class="live-dot"></span>6 Unidades Activas</span>
+            </div>
+            <h1 class="hero-title">☀️ Eficiencia de Paneles Solares y Ahorro Eléctrico</h1>
+            <p class="hero-desc">
+                <b>Pregunta de decisión:</b> <i>¿Qué factores determinan la generación eléctrica diaria y cómo debemos
+                segmentar a las viviendas para priorizar las rutas de mantenimiento preventivo?</i>
+            </p>
+            <div class="author-bar">
+                <span>👨‍💻 <b>Yair Gustavo Tapia Vazquez</b></span>
+                <span class="author-id">No. Control: 23680100</span>
+                <span style="color:#94a3b8;">TecNM · Instituto Tecnológico de Cuautla</span>
+            </div>
+        </div>
+        <div class="hero-right">
+            <div class="hero-metric-kicker">💎 Valor Energético Protegido</div>
+            <div class="hero-metric-big">${valor_anual_millones:.2f}M MXN</div>
+            <div class="hero-metric-sub">▲ ${ahorro_mensual_flota_global:,.0f} MXN / mes en 150 casas</div>
+            <div class="hero-mini-row">
+                <span>Tarifa base: <b>$3.50/kWh</b></span>
+                <span>K-Means: <b>k = {mejor_k}</b></span>
+            </div>
+        </div>
     </div>
 </div>
 """)
@@ -1173,7 +1380,7 @@ with st.expander("🔍 Comparativa exacta de los 3 escenarios de semilla (42, 10
     )
 
 # ==========================================================
-# 8. KPIs GLOBALES
+# 9. KPIs GLOBALES
 # ==========================================================
 if df_filtrado.empty:
     st.warning("⚠️ Ninguna vivienda cumple con los filtros seleccionados. Ajusta los controles de la barra lateral.")
@@ -1189,12 +1396,12 @@ with k2:
 with k3:
     render_kpi("Mediana Generación", f"{df_filtrado['kwh_generados_dia'].median():.2f} kWh", f"🌤️ Sol promedio: {df_filtrado['horas_sol_dia'].mean():.2f} hrs/día", "📊", "kpi-sky")
 with k4:
-    render_kpi("Ahorro Mensual Prom.", f"${df_filtrado['ahorro_mensual_mxn'].mean():,.0f} MXN", f"💵 Flota: ${ahorro_total_flota:,.0f} MXN/mes", "💰", "kpi-emerald")
+    render_kpi("Ahorro Mensual Prom.", f"${df_filtrado['ahorro_mensual_mxn'].mean():,.0f} MXN", f"💵 Flota filtrada: ${ahorro_total_flota:,.0f} MXN/mes", "💰", "kpi-emerald")
 
 st.write("")
 
 # ==========================================================
-# 9. PESTAÑAS DE LAS 6 UNIDADES
+# 10. PESTAÑAS DE LAS 6 UNIDADES
 # ==========================================================
 tab_u1, tab_u2, tab_u3, tab_u4, tab_u5, tab_u6 = st.tabs([
     "🔒 U1 · Fundamentos y Privacidad",
@@ -1217,9 +1424,36 @@ with tab_u1:
     )
 
     render_sub_section(
-        "1.1 Conceptos Fundamentales de Diseño y Protección de Datos",
-        "Qué significa cada principio de seguridad y arquitectura que sustenta la base de 150 hogares."
+        "1.1",
+        "Arquitectura de Privacidad en 3 Capas y Principios Éticos",
+        "Cómo se separa la identidad del cliente (CRM) de la capa analítica pública."
     )
+    p1, p2, p3 = st.columns(3)
+    with p1:
+        render_html("""
+        <div class="pipe-card" style="border-top: 3.5px solid #f43f5e;">
+            <div style="font-family:'JetBrains Mono',monospace; font-size:0.70rem; color:#fda4af; font-weight:800;">CAPA 1 · CRM PRIVADO</div>
+            <div style="font-family:'Outfit',sans-serif; font-size:1.06rem; font-weight:800; color:#ffffff; margin:6px 0;">📥 Ingesta con PII</div>
+            <div style="font-size:0.85rem; color:#cbd5e1; line-height:1.52;">Almacena nombre, correo, teléfono y medidor CFE bajo acceso restringido; nunca se expone en el dashboard.</div>
+        </div>
+        """)
+    with p2:
+        render_html("""
+        <div class="pipe-card" style="border-top: 3.5px solid #fbbf24;">
+            <div style="font-family:'JetBrains Mono',monospace; font-size:0.70rem; color:#fde68a; font-weight:800;">CAPA 2 · FILTRO RE2</div>
+            <div style="font-family:'Outfit',sans-serif; font-size:1.06rem; font-weight:800; color:#ffffff; margin:6px 0;">⚙️ Vista Enmascarada</div>
+            <div style="font-size:0.85rem; color:#cbd5e1; line-height:1.52;">Aplica <code>regexp_replace</code> en <code>v_datos_anonimizados</code> ocultando usuario de email, prefijo telefónico y medidor.</div>
+        </div>
+        """)
+    with p3:
+        render_html("""
+        <div class="pipe-card" style="border-top: 3.5px solid #10b981;">
+            <div style="font-family:'JetBrains Mono',monospace; font-size:0.70rem; color:#6ee7b7; font-weight:800;">CAPA 3 · ANALÍTICA U2–U6</div>
+            <div style="font-family:'Outfit',sans-serif; font-size:1.06rem; font-weight:800; color:#ffffff; margin:6px 0;">✅ Minimización Total</div>
+            <div style="font-size:0.85rem; color:#cbd5e1; line-height:1.52;">Solo viajan claves seudonimizadas (<code>SOL-001</code> a <code>SOL-150</code>) y variables energéticas hacia los modelos.</div>
+        </div>
+        """)
+
     u1_a, u1_b = st.columns(2)
     with u1_a:
         render_guide_card(
@@ -1248,7 +1482,8 @@ with tab_u1:
     st.divider()
 
     render_sub_section(
-        "1.2 Diccionario de las 6 Variables del Modelo Solar",
+        "1.2",
+        "Diccionario de las 6 Variables del Modelo Solar",
         "Cada columna cumple un rol específico dentro del flujo estadístico y de negocio."
     )
     diccionario_df = pd.DataFrame([
@@ -1271,7 +1506,8 @@ with tab_u1:
     st.divider()
 
     render_sub_section(
-        "1.3 Enmascaramiento en la Ingesta con Motor RE2 (Simulador Interactivo)",
+        "1.3",
+        "Enmascaramiento en la Ingesta con Motor RE2 (Simulador Interactivo)",
         "Cómo funcionan las expresiones regulares (RegEx) de DuckDB para ocultar datos sensibles al entrar al sistema."
     )
     re1, re2 = st.columns(2)
@@ -1313,7 +1549,7 @@ with tab_u1:
     with out_col:
         render_html(f"""
         <div class="sec-output-box">
-            <div style="font-size:0.76rem; color:#6ee7b7; font-weight:800; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:10px;">
+            <div style="font-family:'JetBrains Mono',monospace; font-size:0.74rem; color:#6ee7b7; font-weight:800; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:12px;">
                 🛡️ Salida Protegida en Tiempo Real (v_datos_anonimizados → Capa Analítica)
             </div>
             <div class="sec-row"><span style="color:#94a3b8;">clave_seudonima</span><span style="color:#fde68a; font-weight:800;">SOL-151 (ID Interno)</span></div>
@@ -1321,7 +1557,7 @@ with tab_u1:
             <div class="sec-row"><span style="color:#94a3b8;">email_protegido (RE2)</span><span style="color:#7dd3fc; font-weight:800;">{email_mask}</span></div>
             <div class="sec-row"><span style="color:#94a3b8;">telefono_protegido (RE2)</span><span style="color:#e2e8f0; font-weight:800;">{tel_mask}</span></div>
             <div class="sec-row"><span style="color:#94a3b8;">medidor_protegido (RE2)</span><span style="color:#fcd34d; font-weight:800;">{med_mask}</span></div>
-            <div style="font-size:0.80rem; color:#a7f3d0; margin-top:8px;">
+            <div style="font-size:0.80rem; color:#a7f3d0; margin-top:10px;">
                 ✅ <b>Resultado:</b> Los datos personales quedan filtrados en la capa de ingesta; nunca llegan a los modelos estadísticos.
             </div>
         </div>
@@ -1330,7 +1566,8 @@ with tab_u1:
     st.divider()
 
     render_sub_section(
-        "1.4 Auditoría Masiva: Capa Cruda (CRM Ficticio) vs. Vista Anonimizada",
+        "1.4",
+        "Auditoría Masiva: Capa Cruda (CRM Ficticio) vs. Vista Anonimizada",
         "Contraste de los primeros registros antes y después de aplicar el filtro de seguridad."
     )
     c_raw_u1, c_sec_u1 = st.columns(2)
@@ -1390,7 +1627,8 @@ with tab_u2:
         render_kpi("Rango Crudo Real", f"{df_crudo['kwh_generados_dia'].min():.1f} a {df_crudo['kwh_generados_dia'].max():.1f}", "kWh/día (Incluye valor negativo)", "🔎", "kpi-sky")
 
     render_sub_section(
-        "2.1 ¿Qué Mide Cada Estadístico Descriptivo y Para Qué Sirve?",
+        "2.1",
+        "¿Qué Mide Cada Estadístico Descriptivo y Para Qué Sirve?",
         "Explicación paso a paso de las métricas que usamos para auditar los 150 sensores solares."
     )
     u2_g1, u2_g2 = st.columns(2)
@@ -1440,7 +1678,8 @@ with tab_u2:
     st.divider()
 
     render_sub_section(
-        "2.2 Exploración Visual: Boxplots (Diagramas de Caja y Bigotes)",
+        "2.2",
+        "Exploración Visual: Boxplots (Diagramas de Caja y Bigotes)",
         "Cómo leer visualmente las anomalías crudas y la diferencia energética entre temporadas."
     )
     col_u2a, col_u2b = st.columns(2)
@@ -1473,10 +1712,13 @@ with tab_u2:
 
     with col_u2b:
         fig2, ax2 = plt.subplots(figsize=(6, 4.1))
+        orden_temp = ['Seca', 'Lluvias']
+        temp_presentes = [t for t in orden_temp if t in df_filtrado['temporada'].unique()]
         sns.boxplot(
             data=df_filtrado,
             x='temporada',
             y='kwh_generados_dia',
+            order=temp_presentes,
             hue='temporada',
             palette={'Seca': '#f59e0b', 'Lluvias': '#38bdf8'},
             legend=False,
@@ -1486,6 +1728,10 @@ with tab_u2:
             capprops=dict(color='#cbd5e1', linewidth=1.5),
             ax=ax2
         )
+        for idx_t, t_nom in enumerate(temp_presentes):
+            med_t = df_filtrado[df_filtrado['temporada'] == t_nom]['kwh_generados_dia'].median()
+            ax2.text(idx_t, med_t + 0.55, f"Med: {med_t:.1f}", ha='center', color='#ffffff', fontsize=8.5, fontweight='bold',
+                     bbox=dict(boxstyle='round,pad=0.2', facecolor='#060c1a', edgecolor='#475569', alpha=0.88))
         estilizar_grafica(fig2, ax2, "Contraste Estacional: Temporada Seca vs. Lluvias", "Temporada", "kWh por día", "#7dd3fc")
         plt.tight_layout()
         st.pyplot(fig2)
@@ -1500,7 +1746,8 @@ with tab_u2:
     st.divider()
 
     render_sub_section(
-        "2.3 Bitácora Puntual de Registros Defectuosos Detectados",
+        "2.3",
+        "Bitácora Puntual de Registros Defectuosos Detectados",
         "Listado exacto de las viviendas con fallos que pasarán al tratamiento de la Unidad 3."
     )
     mask_anom = (
@@ -1535,7 +1782,8 @@ with tab_u3:
     )
 
     render_sub_section(
-        "3.1 Explicación de las 3 Técnicas de Limpieza y Transformación",
+        "3.1",
+        "Explicación de las 3 Técnicas de Limpieza y Transformación",
         "Por qué elegimos cada método en lugar de simplemente borrar filas defectuosas."
     )
     u3_c1, u3_c2, u3_c3 = st.columns(3)
@@ -1579,7 +1827,8 @@ with tab_u3:
     st.divider()
 
     render_sub_section(
-        "3.2 Validación Antes vs. Después y Distribución Limpia",
+        "3.2",
+        "Validación Antes vs. Después y Distribución Limpia",
         "Comprobación numérica y visual de que el sesgo fue eliminado tras la limpieza."
     )
     comp_df = pd.DataFrame({
@@ -1630,7 +1879,7 @@ with tab_u3:
 
     with c_hist:
         fig_h, ax_h = plt.subplots(figsize=(7, 3.9))
-        sns.histplot(df_filtrado['kwh_generados_dia'], bins=16, kde=True, color='#f59e0b', edgecolor='#08101f', alpha=0.86, ax=ax_h)
+        sns.histplot(df_filtrado['kwh_generados_dia'], bins=16, kde=True, color='#f59e0b', edgecolor='#060c1a', alpha=0.88, ax=ax_h)
         cmap_solar = plt.cm.YlOrBr
         barras = [p for p in ax_h.patches]
         for idx, barra in enumerate(barras):
@@ -1638,7 +1887,7 @@ with tab_u3:
             barra.set_facecolor(cmap_solar(frac))
         if ax_h.lines:
             ax_h.lines[0].set_color('#38bdf8')
-            ax_h.lines[0].set_linewidth(2.6)
+            ax_h.lines[0].set_linewidth(2.7)
         m_f = df_filtrado['kwh_generados_dia'].mean()
         med_f = df_filtrado['kwh_generados_dia'].median()
         ax_h.axvline(m_f, color='#f43f5e', linestyle='--', linewidth=2.3, label=f'Media ({m_f:.1f})')
@@ -1658,7 +1907,8 @@ with tab_u3:
     st.divider()
 
     render_sub_section(
-        "3.3 Comprobación Matemática del Escalado Z-Score",
+        "3.3",
+        "Comprobación Matemática del Escalado Z-Score",
         "Contraste de unidades originales (horas, kWh, pesos) frente a su transformación estandarizada."
     )
     z_full_df = pd.DataFrame({
@@ -1733,7 +1983,8 @@ with tab_u4:
         render_kpi("Explicación (R²)", f"{reg_global.rvalue**2 * 100:.1f}%", f"+{reg_global.slope:.2f} kWh por hora solar", "🎯", "kpi-sky")
 
     render_sub_section(
-        "4.1 Paso Previo Obligatorio: Validación de Supuestos (Shapiro-Wilk y Levene)",
+        "4.1",
+        "Paso Previo Obligatorio: Validación de Supuestos (Shapiro-Wilk y Levene)",
         "Antes de confiar en una Prueba t, debemos verificar que los datos cumplan dos requisitos matemáticos. En estas dos pruebas buscamos p > 0.05."
     )
     sup1, sup2 = st.columns(2)
@@ -1771,7 +2022,8 @@ with tab_u4:
     st.divider()
 
     render_sub_section(
-        "4.2 Prueba de Hipótesis: Prueba t de Student e Intervalo de Confianza (IC 95%)",
+        "4.2",
+        "Prueba de Hipótesis: Prueba t de Student e Intervalo de Confianza (IC 95%)",
         "Comprobación científica de si limpiar los paneles genera más energía o si la diferencia fue simple casualidad."
     )
     t_col_left, t_col_right = st.columns([1.05, 1.2])
@@ -1800,10 +2052,12 @@ with tab_u4:
 
     with t_col_right:
         fig3, ax3 = plt.subplots(figsize=(6.4, 5.2))
+        orden_m = ['No', 'Si']
         sns.boxplot(
             data=df_limpio,
             x='mantenimiento_reciente',
             y='kwh_generados_dia',
+            order=orden_m,
             hue='mantenimiento_reciente',
             palette={'Si': '#10b981', 'No': '#f43f5e'},
             legend=False,
@@ -1813,6 +2067,10 @@ with tab_u4:
             capprops=dict(color='#cbd5e1', linewidth=1.5),
             ax=ax3
         )
+        for idx_m, m_val in enumerate(orden_m):
+            med_m = df_limpio[df_limpio['mantenimiento_reciente'] == m_val]['kwh_generados_dia'].median()
+            ax3.text(idx_m, med_m + 0.55, f"Med: {med_m:.1f}", ha='center', color='#fef08a', fontsize=8.8, fontweight='bold',
+                     bbox=dict(boxstyle='round,pad=0.22', facecolor='#060c1a', edgecolor='#475569', alpha=0.90))
         estilizar_grafica(fig3, ax3, "Prueba t: Paneles Sin Mantenimiento vs. Con Mantenimiento", "¿Mantenimiento reciente?", "kWh por día", "#6ee7b7")
         plt.tight_layout()
         st.pyplot(fig3)
@@ -1827,7 +2085,8 @@ with tab_u4:
     st.divider()
 
     render_sub_section(
-        "4.3 Correlación de Pearson (r), Determinación (R²) y Regresión Lineal (OLS)",
+        "4.3",
+        "Correlación de Pearson (r), Determinación (R²) y Regresión Lineal (OLS)",
         "Cómo cuantificamos el aporte de cada hora de sol para alimentar el simulador comercial."
     )
     r_col_left, r_col_right = st.columns([1.05, 1.2])
@@ -1860,17 +2119,17 @@ with tab_u4:
             df_filtrado['horas_sol_dia'],
             df_filtrado['kwh_generados_dia'],
             color='#38bdf8',
-            s=56,
+            s=58,
             alpha=0.80,
-            edgecolor='#08101f',
+            edgecolor='#060c1a',
             linewidth=0.7,
             label='Viviendas monitoreadas'
         )
         x_line = np.linspace(df_limpio['horas_sol_dia'].min(), df_limpio['horas_sol_dia'].max(), 100)
         y_line = reg_global.intercept + reg_global.slope * x_line
-        ax4.plot(x_line, y_line, color='#f59e0b', linewidth=6, alpha=0.22)
+        ax4.plot(x_line, y_line, color='#f59e0b', linewidth=7, alpha=0.20)
         ax4.plot(x_line, y_line, color='#fbbf24', linewidth=2.6, label='Recta OLS (U4)')
-        ax4.scatter([horas_sim], [kwh_est], color='#fbbf24', alpha=0.35, s=620, zorder=5)
+        ax4.scatter([horas_sim], [kwh_est], color='#fbbf24', alpha=0.35, s=640, zorder=5)
         ax4.scatter([horas_sim], [kwh_est], color='#ffffff', edgecolor='#f59e0b', linewidth=1.8, s=280, marker='*', zorder=6,
                     label=f'⭐ Simulación ({horas_sim:.2f}h → {kwh_est:.1f} kWh)')
         estilizar_grafica(fig4, ax4, "Regresión Lineal Simple + Proyección en Vivo", "Horas de sol al día", "kWh por día", "#7dd3fc")
@@ -1897,6 +2156,7 @@ with tab_u5:
     )
 
     render_sub_section(
+        "5.1",
         "Fase A (Pasos 1 y 2) · Nube de Puntos Sin Etiquetas y Escalamiento Z-Score",
         "Por qué empezamos observando los datos crudos sin colores y por qué es obligatorio escalar antes de medir distancias."
     )
@@ -1955,6 +2215,7 @@ with tab_u5:
     st.divider()
 
     render_sub_section(
+        "5.2",
         "Fase B (Pasos 3 y 4) · Coeficiente de Silueta y Coordenadas de Centroides",
         "Cómo decidimos matemáticamente cuántos grupos existen (k) y qué representa cada centroide."
     )
@@ -1962,9 +2223,9 @@ with tab_u5:
     with fb_col1:
         fig5, ax5 = plt.subplots(figsize=(6.4, 4.2))
         ax5.fill_between(rango_k, siluetas, color='#38bdf8', alpha=0.14)
-        ax5.plot(rango_k, siluetas, marker='o', color='#38bdf8', linewidth=2.6, markersize=9, markerfacecolor='#08101f', markeredgewidth=2.4)
+        ax5.plot(rango_k, siluetas, marker='o', color='#38bdf8', linewidth=2.6, markersize=9, markerfacecolor='#060c1a', markeredgewidth=2.4)
         ax5.axvline(mejor_k, color='#fbbf24', linestyle='--', linewidth=2.2, label=f'Óptimo: k = {mejor_k} ({max(siluetas):.3f})')
-        ax5.scatter([mejor_k], [max(siluetas)], color='#fbbf24', edgecolor='#08101f', s=170, zorder=6)
+        ax5.scatter([mejor_k], [max(siluetas)], color='#fbbf24', edgecolor='#060c1a', s=175, zorder=6)
         for k_val, s_val in zip(rango_k, siluetas):
             ax5.annotate(f"{s_val:.3f}", (k_val, s_val), textcoords="offset points", xytext=(0, 10),
                          ha='center', color='#f8fafc', fontsize=8.5, fontweight='bold')
@@ -2011,6 +2272,7 @@ with tab_u5:
     st.divider()
 
     render_sub_section(
+        "5.3",
         "Fase C (Pasos 5 y 6) · Mapa Final con Centroides y Perfilamiento de Negocio",
         "Traducción de etiquetas numéricas (C0, C1) a perfiles comprensibles para tomar decisiones operativas."
     )
@@ -2047,12 +2309,12 @@ with tab_u5:
             palette=paleta_dict,
             s=86,
             alpha=0.88,
-            edgecolor='#08101f',
+            edgecolor='#060c1a',
             linewidth=0.8,
             ax=ax6
         )
         ax6.scatter(df_centroides['Centroide_Horas_Sol'], df_centroides['Centroide_kWh_Dia'], color='#38bdf8', alpha=0.25, s=620, zorder=5)
-        ax6.scatter(df_centroides['Centroide_Horas_Sol'], df_centroides['Centroide_kWh_Dia'], color='#ffffff', edgecolor='#08101f',
+        ax6.scatter(df_centroides['Centroide_Horas_Sol'], df_centroides['Centroide_kWh_Dia'], color='#ffffff', edgecolor='#060c1a',
                     linewidth=2.0, s=220, marker='X', zorder=6, label='✖ Centroides K-Means')
         for _, c_row in df_centroides.iterrows():
             ax6.annotate(
@@ -2088,15 +2350,15 @@ with tab_u5:
                 bord, col_txt, accion = "#f43f5e", "#fda4af", "🚨 Decisión: Prioridad urgente de cuadrilla (lavado, poda e inversor)."
                 desc_neg = "Hogares con generación rezagada por suciedad, menor radiación o posible fallo técnico."
             render_html(f"""
-            <div class="seg-card" style="border:1px solid rgba(148,163,184,0.22); border-left:6px solid {bord};">
-                <div style="font-size:0.77rem; font-weight:800; color:{col_txt}; text-transform:uppercase;">
+            <div class="seg-card" style="border-left: 6px solid {bord};">
+                <div style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; font-weight:800; color:{col_txt}; text-transform:uppercase;">
                     Clúster C{int(row['cluster'])} · {row['segmento']}
                 </div>
-                <div style="font-family:'Outfit',sans-serif; font-size:1.52rem; font-weight:900; color:#ffffff; margin:4px 0;">
+                <div style="font-family:'Outfit',sans-serif; font-size:1.54rem; font-weight:900; color:#ffffff; margin:5px 0;">
                     {int(row['Viviendas'])} viviendas · {row['kWh_Prom']:.2f} kWh/día
                 </div>
-                <div style="font-size:0.84rem; color:#cbd5e1; margin-bottom:6px;">{desc_neg}</div>
-                <div style="font-size:0.83rem; color:#e2e8f0;">
+                <div style="font-size:0.84rem; color:#cbd5e1; margin-bottom:8px; line-height:1.5;">{desc_neg}</div>
+                <div style="font-size:0.82rem; color:#e2e8f0; background:rgba(5,11,24,0.75); padding:8px 10px; border-radius:10px; border:1px solid rgba(148,163,184,0.16);">
                     ✖ Centroide: <b>{row['Horas_Sol_Prom']:.2f} hrs</b> / <b>{row['kWh_Prom']:.2f} kWh</b> &nbsp;|&nbsp; 💰 <b>${row['Ahorro_Mensual_MXN']:,.2f} MXN/mes</b>
                 </div>
                 <div style="font-size:0.82rem; color:{col_txt}; font-weight:700; margin-top:8px;">{accion}</div>
@@ -2130,7 +2392,8 @@ with tab_u6:
     )
 
     render_sub_section(
-        "6.1 Arquitectura del Producto en Producción (Sin Costo de Licencia)",
+        "6.1",
+        "Arquitectura del Producto en Producción (Sin Costo de Licencia)",
         "Qué función cumple cada herramienta para llevar el análisis desde un cuaderno local hasta internet 24/7."
     )
     ar1, ar2, ar3 = st.columns(3)
@@ -2165,13 +2428,14 @@ with tab_u6:
     st.divider()
 
     render_sub_section(
-        "6.2 Plan de Acción Estratégico (3 Decisiones Conectadas a la Evidencia)",
+        "6.2",
+        "Plan de Acción Estratégico (3 Decisiones Conectadas a la Evidencia)",
         "Cómo se transforma cada hallazgo matemático (U2–U5) en una acción inmediata para la empresa."
     )
     r1, r2, r3 = st.columns(3)
     with r1:
         render_html("""
-        <div class="rec-card" style="border-top: 5px solid #f43f5e;">
+        <div class="rec-card" style="border-top: 4px solid #f43f5e;">
             <span class="rec-badge" style="background:rgba(244,63,94,0.16); color:#fda4af; border:1px solid rgba(244,63,94,0.45);">01 · BASADO EN K-MEANS (U5)</span>
             <h4 style="color: #fda4af;">🚨 Enfocar Cuadrillas en Bajo Rendimiento</h4>
             <p>Enviar técnicos de <b>lavado, poda de sombras y revisión de inversores</b> únicamente al segmento de bajo rendimiento, reduciendo costos de traslado y horas hombre en casas que ya operan bien.</p>
@@ -2179,7 +2443,7 @@ with tab_u6:
         """)
     with r2:
         render_html("""
-        <div class="rec-card" style="border-top: 5px solid #f59e0b;">
+        <div class="rec-card" style="border-top: 4px solid #f59e0b;">
             <span class="rec-badge" style="background:rgba(245,158,11,0.16); color:#fde68a; border:1px solid rgba(245,158,11,0.45);">02 · BASADO EN PRUEBA t (U4)</span>
             <h4 style="color: #fde68a;">🛠️ Campaña Pre-Temporada Seca</h4>
             <p>Usar la ganancia comprobada (<b>p &lt; 0.05</b> e IC 95 % positivo) como argumento comercial para vender pólizas de limpieza justo antes de la <b>temporada Seca</b> y proteger más de $3.5M MXN anuales.</p>
@@ -2187,7 +2451,7 @@ with tab_u6:
         """)
     with r3:
         render_html("""
-        <div class="rec-card" style="border-top: 5px solid #10b981;">
+        <div class="rec-card" style="border-top: 4px solid #10b981;">
             <span class="rec-badge" style="background:rgba(16,185,129,0.16); color:#6ee7b7; border:1px solid rgba(16,185,129,0.45);">03 · BASADO EN TUKEY Y U5</span>
             <h4 style="color: #6ee7b7;">🔋 Retención y Alertas Automáticas</h4>
             <p>Ofrecer <b>referidos y baterías de respaldo</b> al segmento de Alto Rendimiento, mientras la regla de <b>Tukey (IQR)</b> vigila los sensores 24/7 para detectar inversores averiados antes del reclamo.</p>
@@ -2197,7 +2461,8 @@ with tab_u6:
     st.divider()
 
     render_sub_section(
-        f"6.3 Base de Datos Completa ({len(df_filtrado)} viviendas · Semilla {semilla_activa} + ⭐ 1 Simulación)",
+        "6.3",
+        f"Base de Datos Completa ({len(df_filtrado)} viviendas · Semilla {semilla_activa} + ⭐ 1 Simulación)",
         "Explora cada vivienda con código de color por temporada, mantenimiento y segmento, o descarga el archivo limpio en CSV."
     )
 
@@ -2263,11 +2528,11 @@ with tab_u6:
     )
 
 # ==========================================================
-# 10. PIE DE PÁGINA
+# 11. PIE DE PÁGINA EJECUTIVO
 # ==========================================================
 render_html(f"""
 <div class="footer-bar">
-    ☀️ <b style="color:#fde68a;">Solar Analytics</b> · Proyecto Final INC-2505 Análisis y Exploración de Datos (Semilla {semilla_activa}) ·
-    Elaborado por <b style="color:#7dd3fc;">Yair Gustavo Tapia Vazquez (23680100)</b>
+    <div>☀️ <b style="color:#fde68a;">Solar Analytics</b> · Proyecto Integrador INC-2505 (Semilla {semilla_activa})</div>
+    <div>Elaborado por <b style="color:#7dd3fc;">Yair Gustavo Tapia Vazquez (23680100)</b> · TecNM Cuautla</div>
 </div>
 """)
