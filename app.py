@@ -28,21 +28,23 @@ def render_html(html: str, contenedor=None):
         st.markdown(html_limpio, unsafe_allow_html=True)
 
 # ==========================================================
-# 2. SISTEMA DE COLORES · LUZ SOLAR & PANEL FOTOVOLTAICO
+# 2. SISTEMA DE DISEÑO CSS · FOTOVOLTAICO & ENERGÍA SOLAR
 # ==========================================================
 render_html("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --solar-bg: #faf7f0;
-    --panel-navy: #0b2240;
-    --panel-blue: #16427a;
-    --sun-gold: #f59e0b;
-    --sun-orange: #ea580c;
-    --sky-blue: #0284c7;
-    --eco-green: #16a34a;
-    --alert-red: #dc2626;
+    --bg-deep: #060c16;
+    --surface-1: rgba(13, 28, 52, 0.84);
+    --surface-2: rgba(9, 20, 38, 0.94);
+    --border-soft: rgba(144, 224, 239, 0.18);
+    --border-sky: rgba(0, 180, 216, 0.36);
+    --amber: #ffb703;
+    --sun-orange: #fb8500;
+    --sky: #00b4d8;
+    --emerald: #22c55e;
+    --coral: #ff595e;
 }
 
 html, body, [class*="css"] {
@@ -61,85 +63,71 @@ html, body, [class*="css"] {
     100% { background-position: 0% 50%; }
 }
 
-/* Contenedor principal */
+/* Ajuste del contenedor principal para mejor aprovechamiento de pantalla */
 .block-container {
     padding-top: 2.2rem !important;
     padding-bottom: 2.5rem !important;
     max-width: 1420px;
 }
 
-/* Barra superior luminosa */
+/* Barra superior translúcida */
 header[data-testid="stHeader"] {
-    background: rgba(250, 247, 240, 0.86) !important;
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(245, 158, 11, 0.25);
+    background: rgba(6, 12, 22, 0.74) !important;
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255, 183, 3, 0.20);
 }
 
 /* Scrollbar solar */
 ::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: #f1ede2; }
+::-webkit-scrollbar-track { background: #060c16; }
 ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #f59e0b, #ea580c, #0284c7);
+    background: linear-gradient(180deg, #ffb703, #fb8500, #00b4d8, #22c55e);
     border-radius: 999px;
 }
 
-/* Fondo principal: Luz solar cálida con cielo claro y trama sutil */
+/* Fondo principal: silicio monocristalino con luz solar cálida y celdas fotovoltaicas */
 .stApp {
-    background-color: #faf7f0;
+    background-color: #060c16;
     background-image:
-        radial-gradient(ellipse 68% 36% at 8% 0%, rgba(251, 191, 36, 0.28) 0%, rgba(249, 115, 22, 0.08) 42%, transparent 68%),
-        radial-gradient(ellipse 52% 35% at 94% 2%, rgba(14, 165, 233, 0.16) 0%, transparent 62%),
-        radial-gradient(ellipse 50% 35% at 85% 98%, rgba(22, 163, 74, 0.11) 0%, transparent 60%),
-        linear-gradient(rgba(11, 34, 64, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(11, 34, 64, 0.04) 1px, transparent 1px);
+        radial-gradient(ellipse 68% 42% at 10% 0%, rgba(255, 183, 3, 0.24) 0%, rgba(251, 133, 0, 0.08) 38%, transparent 65%),
+        radial-gradient(ellipse 55% 40% at 92% 6%, rgba(0, 180, 216, 0.20) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 82% 96%, rgba(34, 197, 94, 0.14) 0%, transparent 60%),
+        linear-gradient(rgba(76, 201, 240, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(76, 201, 240, 0.045) 1px, transparent 1px);
     background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-    color: #0f172a;
-}
-
-/* Textos nativos en el área principal siempre legibles en oscuro */
-section.main [data-testid="stMarkdownContainer"] p,
-section.main [data-testid="stCaptionContainer"] p,
-section.main label[data-testid="stWidgetLabel"] p {
-    color: #1e293b;
+    color: #fffbeb;
 }
 
 /* Divisores horizontales solares */
 hr {
     border: none !important;
-    height: 1.5px !important;
-    background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.55), rgba(2, 132, 199, 0.45), rgba(22, 163, 74, 0.45), transparent) !important;
+    height: 1px !important;
+    background: linear-gradient(90deg, transparent, rgba(255, 183, 3, 0.55), rgba(0, 180, 216, 0.45), rgba(34, 197, 94, 0.45), transparent) !important;
     margin: 26px 0 !important;
 }
 
-/* ================= BARRA LATERAL: PANEL FOTOVOLTAICO AZUL PROFUNDO ================= */
+/* ================= BARRA LATERAL ================= */
 section[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #0b2240 0%, #102e56 55%, #091b33 100%);
-    border-right: 3px solid #f59e0b;
-    box-shadow: 8px 0 32px rgba(11, 34, 64, 0.28);
-}
-
-section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
-section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p,
-section[data-testid="stSidebar"] label[data-testid="stWidgetLabel"] p,
-section[data-testid="stSidebar"] div[role="radiogroup"] label p {
-    color: #f1f5f9 !important;
+    background: linear-gradient(180deg, #0a182d 0%, #071222 55%, #050b15 100%);
+    border-right: 1px solid rgba(255, 183, 3, 0.28);
+    box-shadow: 10px 0 36px rgba(0, 0, 0, 0.65);
 }
 
 .sidebar-brand {
-    background: linear-gradient(145deg, rgba(251, 191, 36, 0.22), rgba(234, 88, 12, 0.14) 55%, rgba(14, 165, 233, 0.18));
-    border: 1.5px solid #fbbf24;
+    background: linear-gradient(145deg, rgba(255, 183, 3, 0.20), rgba(251, 133, 0, 0.12) 48%, rgba(0, 180, 216, 0.16));
+    border: 1px solid rgba(255, 183, 3, 0.55);
     border-radius: 18px;
     padding: 16px 14px;
     text-align: center;
     margin-bottom: 18px;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    box-shadow: inset 0 1px 0 rgba(255, 251, 235, 0.14), 0 10px 24px rgba(0, 0, 0, 0.38);
 }
 .sidebar-brand-title {
     font-family: 'Outfit', sans-serif;
     font-size: 1.28rem;
     font-weight: 900;
     letter-spacing: 0.4px;
-    background: linear-gradient(90deg, #ffffff, #fef08a, #fbbf24);
+    background: linear-gradient(90deg, #fffbeb, #ffd166, #ffb703, #4cc9f0);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     margin: 6px 0 2px 0;
@@ -147,7 +135,7 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {
 .sidebar-brand-sub {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.68rem;
-    color: #bae6fd;
+    color: #90e0ef;
     letter-spacing: 1px;
     text-transform: uppercase;
     font-weight: 700;
@@ -160,7 +148,7 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.72rem;
     font-weight: 800;
-    color: #fde047;
+    color: #ffd166;
     text-transform: uppercase;
     letter-spacing: 0.8px;
     margin: 6px 0 4px 0;
@@ -168,50 +156,43 @@ section[data-testid="stSidebar"] div[role="radiogroup"] label p {
 
 section[data-testid="stSidebar"] div[role="radiogroup"] { gap: 8px; }
 section[data-testid="stSidebar"] div[role="radiogroup"] label {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(186, 230, 253, 0.24);
+    background: rgba(12, 26, 48, 0.88);
+    border: 1px solid rgba(144, 224, 239, 0.20);
     border-radius: 12px;
     padding: 9px 12px !important;
     transition: all 0.22s ease;
     width: 100%;
 }
 section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
-    border-color: #fbbf24;
-    background: rgba(255, 255, 255, 0.14);
+    border-color: #00b4d8;
+    background: rgba(16, 36, 66, 0.96);
     transform: translateX(2px);
 }
 section[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {
-    background: linear-gradient(135deg, rgba(245, 158, 11, 0.34), rgba(234, 88, 12, 0.26));
-    border: 1.5px solid #fde047;
-    box-shadow: 0 0 16px rgba(251, 191, 36, 0.30);
-}
-
-section[data-testid="stSidebar"] div[data-baseweb="select"] > div {
-    background-color: rgba(7, 22, 42, 0.85) !important;
-    border: 1px solid rgba(186, 230, 253, 0.35) !important;
-    border-radius: 12px !important;
-    color: #ffffff !important;
+    background: linear-gradient(135deg, rgba(255, 183, 3, 0.24), rgba(251, 133, 0, 0.16));
+    border: 1.5px solid #ffb703;
+    box-shadow: 0 0 18px rgba(255, 183, 3, 0.26);
 }
 
 span[data-baseweb="tag"] {
-    background: linear-gradient(90deg, #f59e0b, #ea580c) !important;
+    background: linear-gradient(90deg, #0077b6, #00b4d8) !important;
     color: #ffffff !important;
-    border: none !important;
+    border: 1px solid rgba(144, 224, 239, 0.55) !important;
     border-radius: 999px !important;
     font-weight: 700 !important;
 }
 
-/* Inputs en área principal claros y nítidos */
-section.main div[data-testid="stTextInput"] input {
-    background-color: #ffffff !important;
-    border: 1.5px solid #cbd5e1 !important;
+div[data-baseweb="select"] > div,
+div[data-testid="stTextInput"] input {
+    background-color: rgba(9, 21, 39, 0.92) !important;
+    border: 1px solid rgba(0, 180, 216, 0.35) !important;
     border-radius: 12px !important;
-    color: #0f172a !important;
-    box-shadow: 0 2px 6px rgba(11, 34, 64, 0.05);
+    color: #fffbeb !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
-section.main div[data-testid="stTextInput"] input:focus {
-    border-color: #f59e0b !important;
-    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.20) !important;
+div[data-testid="stTextInput"] input:focus {
+    border-color: #ffb703 !important;
+    box-shadow: 0 0 0 2px rgba(255, 183, 3, 0.24) !important;
 }
 
 /* Caja del Simulador en barra lateral */
@@ -220,37 +201,41 @@ section.main div[data-testid="stTextInput"] input:focus {
     padding: 18px;
     margin-top: 10px;
     margin-bottom: 14px;
-    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32);
+    backdrop-filter: blur(12px);
+    box-shadow: inset 0 1px 0 rgba(255, 251, 235, 0.12), 0 12px 28px rgba(0, 0, 0, 0.45);
 }
 .sim-bar-bg {
     width: 100%; height: 10px;
-    background: rgba(255, 255, 255, 0.16);
+    background: rgba(144, 224, 239, 0.16);
     border-radius: 999px;
     overflow: hidden;
     margin: 10px 0 6px 0;
+    border: 1px solid rgba(255, 255, 255, 0.08);
 }
 .sim-bar-fill {
     height: 100%;
-    background: linear-gradient(90deg, #f43f5e 0%, #f59e0b 48%, #22c55e 100%);
+    background: linear-gradient(90deg, #ff595e 0%, #fb8500 35%, #ffb703 65%, #22c55e 100%);
     border-radius: 999px;
+    box-shadow: 0 0 12px rgba(255, 183, 3, 0.50);
 }
 
-/* ================= HERO 2.0: PANEL SOLAR CON BRILLO DORADO ================= */
+/* ================= HERO 2.0 (2 COLUMNAS + EMBLEMA) ================= */
 .hero-container {
     position: relative;
-    background: linear-gradient(130deg, #0b2240 0%, #153e75 56%, #0c4a6e 100%);
-    border: 1.5px solid rgba(251, 191, 36, 0.55);
+    background: linear-gradient(135deg, rgba(12, 27, 52, 0.92) 0%, rgba(15, 34, 64, 0.88) 55%, rgba(8, 22, 42, 0.95) 100%);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 183, 3, 0.34);
     border-radius: 24px;
     padding: 28px 34px 26px 34px;
     margin-bottom: 20px;
     overflow: hidden;
-    box-shadow: 0 20px 44px rgba(11, 34, 64, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 251, 235, 0.12), 0 22px 48px rgba(0, 0, 0, 0.55);
 }
 .hero-ribbon {
     position: absolute;
     top: 0; left: 0; right: 0;
-    height: 6px;
-    background: linear-gradient(90deg, #ea580c, #f59e0b, #fde047, #22c55e, #38bdf8, #ea580c);
+    height: 5px;
+    background: linear-gradient(90deg, #fb8500, #ffb703, #ffd166, #00b4d8, #22c55e, #fb8500);
     background-size: 220% 220%;
     animation: shimmerRibbon 8s ease infinite;
 }
@@ -261,44 +246,46 @@ section.main div[data-testid="stTextInput"] input:focus {
     align-items: center;
     gap: 24px;
 }
-.hero-left { flex: 1 1 560px; }
+.hero-left {
+    flex: 1 1 560px;
+}
 .hero-right {
     flex: 0 1 285px;
-    background: linear-gradient(155deg, #fffbeb 0%, #fef3c7 100%);
-    border: 2px solid #f59e0b;
+    background: linear-gradient(155deg, rgba(7, 17, 33, 0.94), rgba(14, 34, 62, 0.86));
+    border: 1px solid rgba(255, 183, 3, 0.45);
     border-radius: 18px;
     padding: 18px 20px;
-    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.22);
+    box-shadow: inset 0 1px 0 rgba(255, 209, 102, 0.16), 0 12px 26px rgba(0, 0, 0, 0.45);
 }
 .hero-metric-kicker {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.70rem;
+    font-size: 0.69rem;
     font-weight: 800;
     letter-spacing: 0.8px;
-    color: #b45309;
+    color: #ffd166;
     text-transform: uppercase;
 }
 .hero-metric-big {
     font-family: 'Outfit', sans-serif;
-    font-size: 2.1rem;
+    font-size: 2.05rem;
     font-weight: 900;
-    color: #0b2240;
+    color: #fffbeb;
     line-height: 1.1;
     margin: 6px 0 4px 0;
 }
 .hero-metric-sub {
-    font-size: 0.81rem;
-    color: #15803d;
-    font-weight: 800;
+    font-size: 0.80rem;
+    color: #4ade80;
+    font-weight: 700;
 }
 .hero-mini-row {
     display: flex;
     justify-content: space-between;
     margin-top: 12px;
     padding-top: 10px;
-    border-top: 1px solid rgba(180, 83, 9, 0.22);
-    font-size: 0.77rem;
-    color: #451a03;
+    border-top: 1px solid rgba(144, 224, 239, 0.18);
+    font-size: 0.76rem;
+    color: #cbd5e1;
 }
 .hero-top-row {
     display: flex;
@@ -308,9 +295,9 @@ section.main div[data-testid="stTextInput"] input:focus {
     margin-bottom: 14px;
 }
 .pill {
-    background: rgba(251, 191, 36, 0.22);
-    color: #fef08a;
-    border: 1px solid rgba(251, 191, 36, 0.65);
+    background: rgba(255, 183, 3, 0.16);
+    color: #ffd166;
+    border: 1px solid rgba(255, 183, 3, 0.50);
     padding: 5px 12px;
     border-radius: 999px;
     font-size: 0.73rem;
@@ -318,22 +305,22 @@ section.main div[data-testid="stTextInput"] input:focus {
     font-family: 'JetBrains Mono', monospace;
 }
 .pill-blue {
-    background: rgba(56, 189, 248, 0.20);
-    color: #e0f2fe;
-    border-color: rgba(125, 211, 252, 0.55);
+    background: rgba(0, 180, 216, 0.16);
+    color: #90e0ef;
+    border-color: rgba(0, 180, 216, 0.50);
 }
 .pill-slate {
-    background: rgba(255, 255, 255, 0.14);
-    color: #ffffff;
-    border-color: rgba(255, 255, 255, 0.35);
+    background: rgba(251, 133, 0, 0.14);
+    color: #fed7aa;
+    border-color: rgba(251, 133, 0, 0.42);
 }
 .pill-live {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(34, 197, 94, 0.22);
-    color: #dcfce7;
-    border: 1px solid rgba(74, 222, 128, 0.60);
+    background: rgba(34, 197, 94, 0.16);
+    color: #86efac;
+    border: 1px solid rgba(34, 197, 94, 0.52);
     padding: 5px 12px;
     border-radius: 999px;
     font-size: 0.73rem;
@@ -349,7 +336,7 @@ section.main div[data-testid="stTextInput"] input:focus {
 }
 .hero-title {
     font-family: 'Outfit', sans-serif;
-    background: linear-gradient(90deg, #ffffff 0%, #fef08a 52%, #fbbf24 100%);
+    background: linear-gradient(90deg, #fffbeb 0%, #ffd166 35%, #ffb703 68%, #fb8500 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     font-size: 2.55rem;
@@ -359,53 +346,53 @@ section.main div[data-testid="stTextInput"] input:focus {
     letter-spacing: -0.6px;
 }
 .hero-desc {
-    color: #e0f2fe;
+    color: #dbeafe;
     font-size: 0.98rem;
     margin: 0 0 18px 0;
     line-height: 1.58;
 }
-.hero-desc b, .hero-desc i { color: #ffffff; }
 .author-bar {
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 12px;
-    background: rgba(7, 20, 38, 0.65);
-    border: 1px solid rgba(251, 191, 36, 0.45);
+    background: rgba(6, 13, 25, 0.88);
+    border: 1px solid rgba(255, 183, 3, 0.30);
     padding: 8px 16px;
     border-radius: 12px;
     font-size: 0.86rem;
-    color: #ffffff;
+    color: #fffbeb;
 }
 .author-id {
     font-family: 'JetBrains Mono', monospace;
-    color: #0b2240;
+    color: #060c16;
     font-weight: 800;
-    background: linear-gradient(90deg, #fde047, #f59e0b);
+    background: linear-gradient(90deg, #ffd166, #ffb703, #fb8500);
     padding: 2px 10px;
     border-radius: 7px;
 }
 
-/* ================= TARJETAS KPI LUMINOSAS ================= */
+/* ================= TARJETAS KPI 2.0 ================= */
 .kpi-card {
     position: relative;
-    background: #ffffff;
-    border: 1px solid rgba(11, 34, 64, 0.11);
+    background: linear-gradient(160deg, rgba(15, 32, 58, 0.88) 0%, rgba(8, 18, 34, 0.96) 100%);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(144, 224, 239, 0.18);
     border-radius: 18px;
     padding: 18px 20px;
-    transition: transform 0.24s ease, box-shadow 0.24s ease;
+    transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
     margin-bottom: 12px;
-    box-shadow: 0 10px 26px rgba(11, 34, 64, 0.08);
+    box-shadow: inset 0 1px 0 rgba(255, 251, 235, 0.08), 0 12px 28px rgba(0, 0, 0, 0.42);
     overflow: hidden;
 }
 .kpi-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 16px 32px rgba(11, 34, 64, 0.13);
+    border-color: rgba(255, 183, 3, 0.45);
 }
-.kpi-sky { border-top: 4px solid #0284c7; }
-.kpi-amber { border-top: 4px solid #f59e0b; }
-.kpi-emerald { border-top: 4px solid #16a34a; }
-.kpi-coral { border-top: 4px solid #dc2626; }
+.kpi-sky { border-top: 3.5px solid #00b4d8; }
+.kpi-amber { border-top: 3.5px solid #ffb703; }
+.kpi-emerald { border-top: 3.5px solid #22c55e; }
+.kpi-coral { border-top: 3.5px solid #ff595e; }
 .kpi-top {
     display: flex;
     justify-content: space-between;
@@ -417,7 +404,7 @@ section.main div[data-testid="stTextInput"] input:focus {
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.85px;
-    color: #475569;
+    color: #90e0ef;
 }
 .kpi-icon {
     width: 38px; height: 38px;
@@ -427,76 +414,75 @@ section.main div[data-testid="stTextInput"] input:focus {
     justify-content: center;
     font-size: 1.15rem;
 }
-.kpi-sky .kpi-icon { background: #e0f2fe; border: 1px solid #bae6fd; }
-.kpi-amber .kpi-icon { background: #fef3c7; border: 1px solid #fde68a; }
-.kpi-emerald .kpi-icon { background: #dcfce7; border: 1px solid #bbf7d0; }
-.kpi-coral .kpi-icon { background: #fee2e2; border: 1px solid #fecaca; }
+.kpi-sky .kpi-icon { background: rgba(0, 180, 216, 0.16); border: 1px solid rgba(0, 180, 216, 0.40); }
+.kpi-amber .kpi-icon { background: rgba(255, 183, 3, 0.16); border: 1px solid rgba(255, 183, 3, 0.42); }
+.kpi-emerald .kpi-icon { background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(34, 197, 94, 0.40); }
+.kpi-coral .kpi-icon { background: rgba(255, 89, 94, 0.16); border: 1px solid rgba(255, 89, 94, 0.40); }
 .kpi-value {
     font-family: 'Outfit', sans-serif;
-    font-size: 2.0rem;
+    font-size: 1.98rem;
     font-weight: 900;
-    color: #0b2240;
+    color: #fffbeb;
     line-height: 1.12;
     letter-spacing: -0.3px;
 }
 .kpi-sub {
-    font-size: 0.79rem;
+    font-size: 0.78rem;
     margin-top: 7px;
     font-weight: 600;
-    color: #475569;
+    color: #cbd5e1;
 }
 
-/* ================= PESTAÑAS DE NAVEGACIÓN SOLAR ================= */
+/* ================= PESTAÑAS DE NAVEGACIÓN 2.0 ================= */
 .stTabs [data-baseweb="tab-list"] {
     gap: 8px;
     flex-wrap: wrap;
-    background: #edf2f8;
+    background: rgba(8, 18, 35, 0.90);
+    backdrop-filter: blur(12px);
     padding: 9px;
     border-radius: 18px;
-    border: 1.5px solid rgba(11, 34, 64, 0.12);
-    box-shadow: 0 8px 20px rgba(11, 34, 64, 0.07);
+    border: 1px solid rgba(255, 183, 3, 0.26);
+    box-shadow: inset 0 1px 0 rgba(255, 251, 235, 0.06), 0 10px 26px rgba(0, 0, 0, 0.45);
     margin-bottom: 24px;
 }
 .stTabs [data-baseweb="tab"] {
-    background-color: #ffffff;
-    color: #1e3a5f !important;
+    background-color: rgba(14, 30, 56, 0.78);
+    color: #cbd5e1;
     border-radius: 12px;
     padding: 11px 16px;
     font-weight: 700;
     font-size: 0.85rem;
-    border: 1px solid rgba(11, 34, 64, 0.10);
+    border: 1px solid rgba(144, 224, 239, 0.14);
     transition: all 0.22s ease;
 }
 .stTabs [data-baseweb="tab"]:hover {
-    background-color: #fffbeb;
-    color: #b45309 !important;
-    border-color: #f59e0b;
+    background-color: rgba(20, 44, 78, 0.96);
+    color: #fffbeb;
+    border-color: rgba(255, 183, 3, 0.55);
     transform: translateY(-1px);
 }
 .stTabs [aria-selected="true"] {
-    background: linear-gradient(90deg, #f59e0b 0%, #ea580c 100%) !important;
-    color: #ffffff !important;
+    background: linear-gradient(90deg, #ffd166 0%, #ffb703 48%, #fb8500 100%) !important;
+    color: #060c16 !important;
     font-weight: 900 !important;
     border: none !important;
-    box-shadow: 0 8px 20px rgba(234, 88, 12, 0.34);
-}
-.stTabs [aria-selected="true"] p {
-    color: #ffffff !important;
+    box-shadow: 0 0 22px rgba(255, 183, 3, 0.45);
 }
 
 /* ================= ENCABEZADOS DE UNIDAD Y SUBTEMAS ================= */
 .unit-intro {
     position: relative;
-    background: linear-gradient(135deg, #ffffff 0%, #fffdf7 100%);
-    border: 1px solid rgba(11, 34, 64, 0.12);
+    background: linear-gradient(135deg, rgba(14, 31, 58, 0.90) 0%, rgba(9, 21, 41, 0.95) 100%);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 180, 216, 0.28);
     border-radius: 20px;
     padding: 22px 28px;
     margin-bottom: 22px;
-    box-shadow: 0 10px 28px rgba(11, 34, 64, 0.08);
+    box-shadow: inset 0 1px 0 rgba(255, 251, 235, 0.08), 0 14px 32px rgba(0, 0, 0, 0.42);
 }
 .unit-tag {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.74rem;
+    font-size: 0.73rem;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.9px;
@@ -506,13 +492,13 @@ section.main div[data-testid="stTextInput"] input:focus {
     font-family: 'Outfit', sans-serif;
     font-size: 1.66rem;
     font-weight: 900;
-    color: #0b2240;
+    color: #fffbeb;
     margin: 0 0 8px 0;
     letter-spacing: -0.3px;
 }
 .unit-desc {
-    color: #334155;
-    font-size: 0.95rem;
+    color: #cbd5e1;
+    font-size: 0.94rem;
     line-height: 1.62;
     margin: 0;
 }
@@ -527,41 +513,42 @@ section.main div[data-testid="stTextInput"] input:focus {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.78rem;
     font-weight: 900;
-    color: #ffffff;
-    background: linear-gradient(135deg, #f59e0b, #ea580c);
-    padding: 4px 11px;
+    color: #060c16;
+    background: linear-gradient(135deg, #ffd166, #ffb703, #fb8500);
+    padding: 4px 10px;
     border-radius: 8px;
-    box-shadow: 0 4px 12px rgba(234, 88, 12, 0.28);
+    box-shadow: 0 0 12px rgba(255, 183, 3, 0.38);
     flex-shrink: 0;
 }
 .sub-title-text {
     font-family: 'Outfit', sans-serif;
-    font-size: 1.26rem;
+    font-size: 1.24rem;
     font-weight: 800;
-    color: #0b2240;
+    color: #fffbeb;
     letter-spacing: -0.2px;
 }
 .sub-caption {
-    color: #475569;
-    font-size: 0.89rem;
+    color: #90e0ef;
+    font-size: 0.88rem;
     margin: 2px 0 16px 0;
     line-height: 1.52;
 }
 
-/* ================= TARJETAS GUÍA CLARAS ================= */
+/* ================= TARJETAS GUÍA 2.0 ================= */
 .guide-card {
-    background: #ffffff;
-    border: 1px solid rgba(11, 34, 64, 0.12);
+    background: linear-gradient(165deg, rgba(14, 31, 56, 0.88) 0%, rgba(8, 18, 34, 0.96) 100%);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(144, 224, 239, 0.18);
     border-radius: 18px;
     padding: 20px 22px;
     height: 100%;
     margin-bottom: 14px;
-    box-shadow: 0 10px 26px rgba(11, 34, 64, 0.07);
-    transition: transform 0.22s ease, box-shadow 0.22s ease;
+    box-shadow: inset 0 1px 0 rgba(255, 251, 235, 0.07), 0 12px 28px rgba(0, 0, 0, 0.40);
+    transition: transform 0.22s ease, border-color 0.22s ease;
 }
 .guide-card:hover {
     transform: translateY(-3px);
-    box-shadow: 0 14px 32px rgba(11, 34, 64, 0.12);
+    border-color: rgba(255, 183, 3, 0.42);
 }
 .guide-top {
     display: flex;
@@ -591,87 +578,71 @@ section.main div[data-testid="stTextInput"] input:focus {
     font-family: 'Outfit', sans-serif;
     font-size: 1.15rem;
     font-weight: 800;
-    color: #0b2240;
+    color: #fffbeb;
     margin: 0 0 12px 0;
 }
 .guide-row {
     margin-bottom: 9px;
-    font-size: 0.89rem;
+    font-size: 0.88rem;
     line-height: 1.58;
-    color: #334155;
+    color: #cbd5e1;
 }
-.guide-row b { color: #0b2240; }
-.guide-row code {
-    background: #f1f5f9;
-    color: #0369a1;
-    padding: 1px 6px;
-    border-radius: 5px;
-    font-weight: 700;
-}
+.guide-row b { color: #fffbeb; }
 .guide-result {
     margin-top: 12px;
     padding: 11px 14px;
     border-radius: 12px;
-    background: #f0f9ff;
-    border: 1px solid #bae6fd;
-    font-size: 0.85rem;
+    background: rgba(5, 12, 24, 0.88);
+    border: 1px solid rgba(0, 180, 216, 0.26);
+    font-size: 0.84rem;
     line-height: 1.54;
-    color: #0c2d57;
-}
-.guide-result code {
-    background: #e0f2fe;
-    color: #0369a1;
-    padding: 1px 6px;
-    border-radius: 5px;
-    font-weight: 700;
+    color: #e2e8f0;
 }
 .guide-formula {
     margin-top: 10px;
     padding: 8px 12px;
     border-radius: 10px;
-    background: #fffbeb;
-    border: 1px solid #fcd34d;
+    background: rgba(255, 183, 3, 0.12);
+    border: 1px solid rgba(255, 183, 3, 0.36);
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.79rem;
-    font-weight: 700;
-    color: #92400e;
+    font-size: 0.78rem;
+    color: #ffd166;
     display: block;
 }
 
-/* ================= NOTAS, TABLAS Y EXPANDERS ================= */
+/* ================= NOTAS DE GRÁFICA, TABLAS Y EXPANDERS ================= */
 .chart-note {
-    background: #ffffff;
-    border: 1px solid rgba(11, 34, 64, 0.12);
-    border-left: 4px solid #f59e0b;
+    background: rgba(9, 20, 38, 0.90);
+    border: 1px solid rgba(144, 224, 239, 0.18);
+    border-left: 4px solid #ffb703;
     border-radius: 12px;
     padding: 12px 16px;
     margin-top: 10px;
     margin-bottom: 14px;
-    font-size: 0.87rem;
+    font-size: 0.86rem;
     line-height: 1.56;
-    color: #334155;
-    box-shadow: 0 4px 12px rgba(11, 34, 64, 0.05);
+    color: #cbd5e1;
 }
-.chart-note b { color: #0b2240; }
+.chart-note b { color: #fffbeb; }
 
 div[data-testid="stExpander"] {
-    background: #ffffff !important;
-    border: 1.5px solid rgba(11, 34, 64, 0.15) !important;
+    background: rgba(10, 21, 40, 0.92) !important;
+    border: 1px solid rgba(255, 183, 3, 0.28) !important;
     border-radius: 16px !important;
-    box-shadow: 0 10px 24px rgba(11, 34, 64, 0.08) !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42) !important;
     overflow: hidden;
     margin-bottom: 18px;
 }
 div[data-testid="stExpander"] summary {
-    background: linear-gradient(90deg, #eff6ff, #fffbeb);
+    background: linear-gradient(90deg, rgba(17, 36, 66, 0.94), rgba(11, 24, 46, 0.94));
     padding: 13px 18px !important;
     font-weight: 800 !important;
-    color: #0b2240 !important;
-    border-bottom: 1px solid rgba(11, 34, 64, 0.10);
+    color: #ffd166 !important;
+    border-bottom: 1px solid rgba(255, 183, 3, 0.18);
 }
 div[data-testid="stExpander"] summary:hover {
-    background: #fef3c7;
-    color: #92400e !important;
+    color: #fffbeb !important;
+    background: rgba(22, 46, 82, 0.96);
 }
 
 .table-header-bar {
@@ -680,8 +651,8 @@ div[data-testid="stExpander"] summary:hover {
     align-items: center;
     flex-wrap: wrap;
     gap: 8px;
-    background: linear-gradient(90deg, #0b2240, #16427a);
-    border: 1px solid #0b2240;
+    background: linear-gradient(90deg, #102544, #0a1a32);
+    border: 1px solid rgba(0, 180, 216, 0.36);
     border-bottom: none;
     border-radius: 14px 14px 0 0;
     padding: 11px 16px;
@@ -692,51 +663,52 @@ div[data-testid="stExpander"] summary:hover {
     font-family: 'Outfit', sans-serif;
     font-size: 0.96rem;
     font-weight: 800;
-    color: #ffffff;
+    color: #fffbeb;
 }
 .table-header-badge {
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.71rem;
-    font-weight: 800;
-    color: #0b2240;
-    background: #fde047;
+    font-weight: 700;
+    color: #ffd166;
+    background: rgba(255, 183, 3, 0.16);
+    border: 1px solid rgba(255, 183, 3, 0.42);
     padding: 3px 10px;
     border-radius: 999px;
 }
 
 div[data-testid="stDataFrame"] {
-    border: 1.5px solid rgba(11, 34, 64, 0.18) !important;
+    border: 1px solid rgba(0, 180, 216, 0.36) !important;
     border-radius: 0 0 14px 14px !important;
     overflow: hidden !important;
-    background: #ffffff !important;
-    box-shadow: 0 12px 26px rgba(11, 34, 64, 0.09) !important;
+    background: #071121 !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48) !important;
     padding: 4px;
     margin-bottom: 16px;
 }
 
 div[data-testid="stPyplot"] {
-    border: 1.5px solid rgba(11, 34, 64, 0.14);
+    border: 1px solid rgba(0, 180, 216, 0.32);
     border-radius: 18px;
     overflow: hidden;
-    box-shadow: 0 12px 28px rgba(11, 34, 64, 0.09);
-    background: #ffffff;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.50);
+    background: #0a1628;
     padding: 10px;
 }
 
-/* Bloques de código SQL legibles */
+/* Bloques de código SQL */
 div[data-testid="stCodeBlock"] pre {
-    background: #0b1c34 !important;
-    border: 1.5px solid #16427a !important;
+    background: #050c18 !important;
+    border: 1px solid rgba(0, 180, 216, 0.30) !important;
     border-radius: 14px !important;
 }
 
 /* Salida en vivo U1 */
 .sec-output-box {
-    background: linear-gradient(155deg, #f0fdf4 0%, #ffffff 78%);
-    border: 2px solid #16a34a;
+    background: linear-gradient(155deg, rgba(34, 197, 94, 0.16), rgba(9, 20, 38, 0.96) 75%);
+    border: 1.5px solid rgba(74, 222, 128, 0.50);
     border-radius: 18px;
     padding: 20px 22px;
-    box-shadow: 0 12px 26px rgba(22, 163, 74, 0.12);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 28px rgba(0, 0, 0, 0.44);
 }
 .sec-row {
     display: flex;
@@ -746,8 +718,8 @@ div[data-testid="stCodeBlock"] pre {
     gap: 8px;
     padding: 9px 13px;
     border-radius: 10px;
-    background: #ffffff;
-    border: 1px solid #bbf7d0;
+    background: rgba(5, 11, 22, 0.88);
+    border: 1px solid rgba(144, 224, 239, 0.18);
     margin-bottom: 8px;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.84rem;
@@ -755,20 +727,13 @@ div[data-testid="stCodeBlock"] pre {
 
 /* Flujo de 3 pasos (U1) */
 .pipe-card {
-    background: #ffffff;
-    border: 1px solid rgba(11, 34, 64, 0.12);
+    background: linear-gradient(160deg, rgba(14, 31, 56, 0.88), rgba(8, 18, 34, 0.96));
+    border: 1px solid rgba(144, 224, 239, 0.20);
     border-radius: 16px;
     padding: 16px 18px;
     height: 100%;
     margin-bottom: 12px;
-    box-shadow: 0 8px 20px rgba(11, 34, 64, 0.07);
-}
-.pipe-card code {
-    background: #f1f5f9;
-    color: #0369a1;
-    padding: 1px 5px;
-    border-radius: 4px;
-    font-weight: 700;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36);
 }
 
 /* Tarjetas de segmento y recomendaciones */
@@ -777,10 +742,10 @@ div[data-testid="stCodeBlock"] pre {
     padding: 18px 20px;
     height: 100%;
     margin-bottom: 14px;
-    background: #ffffff;
-    border: 1px solid rgba(11, 34, 64, 0.12);
+    background: linear-gradient(160deg, rgba(14, 31, 56, 0.90), rgba(8, 18, 34, 0.96));
+    border: 1px solid rgba(144, 224, 239, 0.20);
     transition: transform 0.22s ease;
-    box-shadow: 0 10px 24px rgba(11, 34, 64, 0.08);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.40);
 }
 .seg-card:hover { transform: translateY(-3px); }
 
@@ -788,14 +753,14 @@ div[data-testid="stCodeBlock"] pre {
     border-radius: 18px;
     padding: 22px;
     height: 100%;
-    background: #ffffff;
-    border: 1px solid rgba(11, 34, 64, 0.12);
-    transition: transform 0.22s ease, box-shadow 0.22s ease;
-    box-shadow: 0 10px 26px rgba(11, 34, 64, 0.08);
+    background: linear-gradient(160deg, rgba(14, 31, 56, 0.90) 0%, rgba(8, 18, 34, 0.96) 100%);
+    border: 1px solid rgba(144, 224, 239, 0.20);
+    transition: transform 0.22s ease, border-color 0.22s ease;
+    box-shadow: inset 0 1px 0 rgba(255, 251, 235, 0.06), 0 12px 26px rgba(0, 0, 0, 0.42);
 }
 .rec-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 16px 32px rgba(11, 34, 64, 0.13);
+    border-color: rgba(255, 183, 3, 0.40);
 }
 .rec-badge {
     display: inline-block;
@@ -814,7 +779,7 @@ div[data-testid="stCodeBlock"] pre {
     font-weight: 800;
 }
 .rec-card p {
-    color: #334155;
+    color: #cbd5e1;
     font-size: 0.90rem;
     line-height: 1.58;
     margin: 0;
@@ -834,51 +799,44 @@ div[data-testid="stCodeBlock"] pre {
     border: 1px solid;
 }
 
-section.main div[data-testid="stAlert"] {
+div[data-testid="stAlert"] {
     border-radius: 14px !important;
-    border: 1px solid #fde68a !important;
-    background: #fffbeb !important;
-    color: #78350f !important;
-    box-shadow: 0 6px 16px rgba(11, 34, 64, 0.06) !important;
-}
-section[data-testid="stSidebar"] div[data-testid="stAlert"] {
-    border-radius: 14px !important;
-    border: 1px solid rgba(251, 191, 36, 0.45) !important;
-    background: rgba(255, 255, 255, 0.08) !important;
-    color: #f8fafc !important;
+    border: 1px solid rgba(255, 183, 3, 0.34) !important;
+    background: rgba(12, 26, 48, 0.92) !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32) !important;
 }
 
 div.stDownloadButton > button {
-    background: linear-gradient(90deg, #f59e0b 0%, #ea580c 100%) !important;
-    color: #ffffff !important;
+    background: linear-gradient(90deg, #ffd166 0%, #ffb703 50%, #fb8500 100%) !important;
+    color: #060c16 !important;
     font-weight: 900 !important;
     border: none !important;
     border-radius: 12px !important;
     padding: 13px 28px !important;
     font-size: 0.96rem !important;
-    box-shadow: 0 10px 24px rgba(234, 88, 12, 0.30) !important;
+    box-shadow: 0 10px 26px rgba(255, 183, 3, 0.36) !important;
     transition: all 0.22s ease !important;
 }
 div.stDownloadButton > button:hover {
     transform: translateY(-2px) !important;
-    box-shadow: 0 14px 30px rgba(234, 88, 12, 0.45) !important;
+    box-shadow: 0 14px 32px rgba(251, 133, 0, 0.50) !important;
 }
 
-/* Pie de página fotovoltaico */
+/* Pie de página ejecutivo */
 .footer-bar {
     margin-top: 34px;
     padding: 18px 24px;
-    background: linear-gradient(90deg, #0b2240, #16427a, #0c4a6e);
-    border: 1.5px solid #f59e0b;
+    background: linear-gradient(90deg, rgba(11, 24, 44, 0.94), rgba(15, 32, 58, 0.94), rgba(10, 28, 42, 0.94));
+    border: 1px solid rgba(255, 183, 3, 0.28);
     border-radius: 16px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    color: #e0f2fe;
-    font-size: 0.85rem;
-    box-shadow: 0 12px 26px rgba(11, 34, 64, 0.20);
+    color: #cbd5e1;
+    font-size: 0.84rem;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
 }
 </style>
 """)
@@ -898,7 +856,7 @@ def render_kpi(titulo, valor, subtitulo, icono, estilo="kpi-amber"):
     </div>
     """)
 
-def render_unit_intro(etiqueta, titulo, descripcion, color_acento="#f59e0b"):
+def render_unit_intro(etiqueta, titulo, descripcion, color_acento="#ffb703"):
     render_html(f"""
     <div class="unit-intro" style="border-left: 6px solid {color_acento};">
         <div class="unit-tag" style="color: {color_acento};">{etiqueta}</div>
@@ -917,18 +875,18 @@ def render_sub_section(codigo, titulo, subtitulo=""):
     if subtitulo:
         render_html(f'<div class="sub-caption">{subtitulo}</div>')
 
-def render_guide_card(etiqueta, titulo, que_es, para_que, lectura_datos, color="#0284c7", estado=None, estado_ok=True, formula=None):
+def render_guide_card(etiqueta, titulo, que_es, para_que, lectura_datos, color="#00b4d8", estado=None, estado_ok=True, formula=None):
     estado_html = ""
     if estado:
-        bg_e = "#dcfce7" if estado_ok else "#fee2e2"
-        col_e = "#15803d" if estado_ok else "#b91c1c"
-        bor_e = "#86efac" if estado_ok else "#fca5a5"
+        bg_e = "rgba(34,197,94,0.16)" if estado_ok else "rgba(255,89,94,0.16)"
+        col_e = "#4ade80" if estado_ok else "#ff858d"
+        bor_e = "rgba(34,197,94,0.48)" if estado_ok else "rgba(255,89,94,0.48)"
         estado_html = f'<span class="guide-status" style="background:{bg_e}; color:{col_e}; border:1px solid {bor_e};">{estado}</span>'
     formula_html = f'<span class="guide-formula">{formula}</span>' if formula else ""
     render_html(f"""
-    <div class="guide-card" style="border-top: 4px solid {color};">
+    <div class="guide-card" style="border-top: 3.5px solid {color};">
         <div class="guide-top">
-            <span class="guide-badge" style="background:#f8fafc; color:{color}; border:1.5px solid {color};">{etiqueta}</span>
+            <span class="guide-badge" style="background:rgba(5,12,24,0.92); color:{color}; border:1px solid {color};">{etiqueta}</span>
             {estado_html}
         </div>
         <div class="guide-title">{titulo}</div>
@@ -947,18 +905,18 @@ def render_table_header(titulo, badge):
     </div>
     """)
 
-def estilizar_grafica(fig, ax, titulo, xlabel="", ylabel="", color_titulo="#0b2240"):
-    fig.patch.set_facecolor('#ffffff')
-    ax.set_facecolor('#fafcff')
+def estilizar_grafica(fig, ax, titulo, xlabel="", ylabel="", color_titulo="#fffbeb"):
+    fig.patch.set_facecolor('#0a1628')
+    ax.set_facecolor('#060e1c')
     ax.set_title(titulo, color=color_titulo, fontsize=11.8, fontweight='bold', pad=13)
-    ax.set_xlabel(xlabel, color='#334155', fontsize=9.6, fontweight='semibold', labelpad=7)
-    ax.set_ylabel(ylabel, color='#334155', fontsize=9.6, fontweight='semibold', labelpad=7)
-    ax.tick_params(colors='#475569', labelsize=9)
-    ax.grid(color='#dbe6f2', linestyle='--', linewidth=0.8, alpha=0.90)
+    ax.set_xlabel(xlabel, color='#cbd5e1', fontsize=9.6, fontweight='semibold', labelpad=7)
+    ax.set_ylabel(ylabel, color='#cbd5e1', fontsize=9.6, fontweight='semibold', labelpad=7)
+    ax.tick_params(colors='#90e0ef', labelsize=9)
+    ax.grid(color='#1b314f', linestyle='--', linewidth=0.75, alpha=0.80)
     for spine in ['top', 'right']:
         ax.spines[spine].set_visible(False)
     for spine in ['bottom', 'left']:
-        ax.spines[spine].set_color('#94a3b8')
+        ax.spines[spine].set_color('#2b4870')
 
 def cero_limpio(val):
     return 0.0 if abs(val) < 1e-10 else round(float(val), 2)
@@ -1018,7 +976,7 @@ def generar_demo_privacidad_u1(semilla: int):
     return df_pii_crudo, df_pii_protegido
 
 # ==========================================================
-# 5. ESTILOS DE TABLAS (MODO LUZ SOLAR · ALTO CONTRASTE)
+# 5. ESTILOS DE TABLAS (PALETA SOLAR)
 # ==========================================================
 def estilizar_tabla_semillas(df, semilla_actual):
     nombre_activo = SEMILLAS_OPCIONES[semilla_actual]
@@ -1028,20 +986,20 @@ def estilizar_tabla_semillas(df, semilla_actual):
         for col in row.index:
             if es_activa:
                 if col == 'Escenario':
-                    estilos.append('background-color: #fde68a; color: #78350f; font-weight: 900;')
+                    estilos.append('background-color: #422a04; color: #ffd166; font-weight: 900;')
                 elif col in ['p-valor (Prueba t)', 'Ahorro Prom. (MXN)']:
-                    estilos.append('background-color: #dcfce7; color: #14532d; font-weight: 800;')
+                    estilos.append('background-color: #0a3622; color: #4ade80; font-weight: 800;')
                 else:
-                    estilos.append('background-color: #fffbeb; color: #0b2240; font-weight: 800;')
+                    estilos.append('background-color: #133154; color: #fffbeb; font-weight: 800;')
             else:
                 if col == 'Escenario':
-                    estilos.append('background-color: #f1f5f9; color: #0b2240; font-weight: 700;')
+                    estilos.append('background-color: #0d1d36; color: #e2e8f0; font-weight: 700;')
                 elif col in ['p-valor (Prueba t)', 'Ahorro Prom. (MXN)']:
-                    estilos.append('background-color: #f0fdf4; color: #166534; font-weight: 700;')
+                    estilos.append('background-color: #072619; color: #4ade80; font-weight: 700;')
                 elif col in ['Pearson (r)', 'Silueta Máx.', 'Estadístico t']:
-                    estilos.append('background-color: #e0f2fe; color: #075985; font-weight: 700;')
+                    estilos.append('background-color: #0b2640; color: #90e0ef; font-weight: 700;')
                 else:
-                    estilos.append('background-color: #ffffff; color: #1e293b;')
+                    estilos.append('background-color: #091426; color: #cbd5e1;')
         return estilos
     return df.style.apply(estilos_fila, axis=1)
 
@@ -1051,14 +1009,14 @@ def estilizar_tabla_anomalias(df):
         estilos = []
         for col in row.index:
             if col == 'id_vivienda':
-                estilos.append('background-color: #e0f2fe; color: #075985; font-weight: 800;')
+                estilos.append('background-color: #0c223d; color: #90e0ef; font-weight: 800;')
             elif col == 'Diagnostico':
                 if 'Outlier' in diag:
-                    estilos.append('background-color: #fee2e2; color: #991b1b; font-weight: 800;')
+                    estilos.append('background-color: #42141a; color: #ff858d; font-weight: 800;')
                 else:
-                    estilos.append('background-color: #fef3c7; color: #92400e; font-weight: 800;')
+                    estilos.append('background-color: #422a04; color: #ffd166; font-weight: 800;')
             else:
-                estilos.append('background-color: #ffffff; color: #0f172a; font-weight: 600;')
+                estilos.append('background-color: #091426; color: #fffbeb; font-weight: 600;')
         return estilos
     return df.style.format({'horas_sol_dia': '{:.2f}', 'kwh_generados_dia': '{:.2f}'}, na_rep='NULL (Vacío)').apply(estilos_fila, axis=1)
 
@@ -1066,55 +1024,55 @@ def estilizar_tabla_segmento(df, col_seg='segmento'):
     def estilos_fila(row):
         seg = str(row[col_seg])
         if 'Alto' in seg:
-            bg_main, txt_main = '#dcfce7', '#14532d'
+            bg_main, txt_main = '#0a3622', '#4ade80'
         elif 'Moderado' in seg:
-            bg_main, txt_main = '#fef3c7', '#92400e'
+            bg_main, txt_main = '#422a04', '#ffd166'
         else:
-            bg_main, txt_main = '#fee2e2', '#991b1b'
+            bg_main, txt_main = '#42141a', '#ff858d'
         estilos = []
         for col in row.index:
             if col in ['cluster', 'Cluster_ID', col_seg]:
                 estilos.append(f'background-color: {bg_main}; color: {txt_main}; font-weight: 800;')
             elif 'Ahorro' in col:
-                estilos.append('background-color: #f0fdf4; color: #15803d; font-weight: 800;')
+                estilos.append('background-color: #072619; color: #4ade80; font-weight: 800;')
             elif 'Z' in col:
-                estilos.append('background-color: #e0f2fe; color: #075985; font-weight: 700;')
+                estilos.append('background-color: #0b2640; color: #90e0ef; font-weight: 700;')
             else:
-                estilos.append('background-color: #ffffff; color: #0b2240; font-weight: 700;')
+                estilos.append('background-color: #0a182d; color: #fffbeb; font-weight: 700;')
         return estilos
     return df.style.apply(estilos_fila, axis=1)
 
 def estilizar_base_completa(df):
     def estilos_fila(row):
         if row['id_vivienda'] == '⭐ SIMULACIÓN':
-            return ['background-color: #fef08a; color: #78350f; font-weight: 900;'] * len(row)
+            return ['background-color: #422a04; color: #ffd166; font-weight: 900;'] * len(row)
         estilos = []
         for col in row.index:
             val = row[col]
             if col == 'id_vivienda':
-                estilos.append('background-color: #eff6ff; color: #0b2240; font-weight: 800;')
+                estilos.append('background-color: #0c223d; color: #90e0ef; font-weight: 800;')
             elif col == 'temporada':
                 if val == 'Seca':
-                    estilos.append('background-color: #fef3c7; color: #b45309; font-weight: 700;')
+                    estilos.append('background-color: #452507; color: #ffd166; font-weight: 700;')
                 else:
-                    estilos.append('background-color: #e0f2fe; color: #0369a1; font-weight: 700;')
+                    estilos.append('background-color: #092c44; color: #90e0ef; font-weight: 700;')
             elif col == 'mantenimiento_reciente':
                 if val == 'Si':
-                    estilos.append('background-color: #dcfce7; color: #15803d; font-weight: 800;')
+                    estilos.append('background-color: #0a3622; color: #4ade80; font-weight: 800;')
                 else:
-                    estilos.append('background-color: #fee2e2; color: #b91c1c; font-weight: 800;')
+                    estilos.append('background-color: #42141a; color: #ff858d; font-weight: 800;')
             elif col == 'ahorro_mensual_mxn':
-                estilos.append('background-color: #f0fdf4; color: #15803d; font-weight: 800;')
+                estilos.append('background-color: #072619; color: #4ade80; font-weight: 800;')
             elif col == 'segmento':
                 s = str(val)
                 if 'Alto' in s:
-                    estilos.append('background-color: #dcfce7; color: #15803d; font-weight: 800;')
+                    estilos.append('background-color: #0a3622; color: #4ade80; font-weight: 800;')
                 elif 'Moderado' in s:
-                    estilos.append('background-color: #fef3c7; color: #92400e; font-weight: 800;')
+                    estilos.append('background-color: #452507; color: #ffd166; font-weight: 800;')
                 else:
-                    estilos.append('background-color: #fee2e2; color: #b91c1c; font-weight: 800;')
+                    estilos.append('background-color: #42141a; color: #ff858d; font-weight: 800;')
             else:
-                estilos.append('background-color: #ffffff; color: #0f172a; font-weight: 600;')
+                estilos.append('background-color: #091426; color: #fffbeb; font-weight: 600;')
         return estilos
     return df.style.apply(estilos_fila, axis=1)
 
@@ -1265,9 +1223,9 @@ def resumir_las_tres_semillas():
 render_html("""
 <div class="sidebar-brand">
     <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="24" cy="24" r="9" fill="#fbbf24"/>
-        <circle cx="24" cy="24" r="14" stroke="#7dd3fc" stroke-width="1.6" stroke-dasharray="4 3"/>
-        <path d="M24 3V8M24 40V45M3 24H8M40 24H45M9.2 9.2L12.7 12.7M35.3 35.3L38.8 38.8M38.8 9.2L35.3 12.7M12.7 35.3L9.2 38.8" stroke="#fde047" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="24" cy="24" r="9" fill="#ffb703"/>
+        <circle cx="24" cy="24" r="14" stroke="#4cc9f0" stroke-width="1.6" stroke-dasharray="4 3"/>
+        <path d="M24 3V8M24 40V45M3 24H8M40 24H45M9.2 9.2L12.7 12.7M35.3 35.3L38.8 38.8M38.8 9.2L35.3 12.7M12.7 35.3L9.2 38.8" stroke="#ffd166" stroke-width="2.2" stroke-linecap="round"/>
     </svg>
     <div class="sidebar-brand-title">SOLAR ANALYTICS</div>
     <div class="sidebar-brand-sub">Control Deck · INC-2505</div>
@@ -1336,27 +1294,27 @@ sim_cluster = km_final.predict(pd.DataFrame(sim_scaled[:, :2], columns=['horas_s
 sim_segmento = mapa_nombres[sim_cluster]
 
 if "Alto" in sim_segmento:
-    sim_bg = "linear-gradient(155deg, rgba(22, 163, 74, 0.30) 0%, rgba(9, 25, 48, 0.96) 78%)"
-    sim_border = "#4ade80"
-    sim_tag_color = "#86efac"
+    sim_bg = "linear-gradient(155deg, rgba(34, 197, 94, 0.22) 0%, rgba(9, 20, 38, 0.96) 78%)"
+    sim_border = "rgba(74, 222, 128, 0.65)"
+    sim_tag_color = "#4ade80"
 elif "Moderado" in sim_segmento:
-    sim_bg = "linear-gradient(155deg, rgba(245, 158, 11, 0.32) 0%, rgba(9, 25, 48, 0.96) 78%)"
-    sim_border = "#fbbf24"
-    sim_tag_color = "#fde047"
+    sim_bg = "linear-gradient(155deg, rgba(255, 183, 3, 0.24) 0%, rgba(9, 20, 38, 0.96) 78%)"
+    sim_border = "rgba(255, 209, 102, 0.68)"
+    sim_tag_color = "#ffd166"
 else:
-    sim_bg = "linear-gradient(155deg, rgba(220, 38, 38, 0.30) 0%, rgba(9, 25, 48, 0.96) 78%)"
-    sim_border = "#f87171"
-    sim_tag_color = "#fca5a5"
+    sim_bg = "linear-gradient(155deg, rgba(255, 89, 94, 0.22) 0%, rgba(9, 20, 38, 0.96) 78%)"
+    sim_border = "rgba(255, 133, 141, 0.65)"
+    sim_tag_color = "#ff858d"
 
 render_html(f"""
 <div class="sim-box" style="background:{sim_bg}; border:1.5px solid {sim_border};">
-    <div style="font-family:'JetBrains Mono',monospace; font-size:0.70rem; color:#fde047; font-weight:800; text-transform:uppercase; letter-spacing:0.7px;">⭐ Vivienda Simulada en Vivo</div>
-    <div style="font-family:'Outfit',sans-serif; font-size:1.85rem; font-weight:900; color:#ffffff; margin:4px 0;">{kwh_est:.2f} kWh/día</div>
-    <div style="font-size:1.02rem; color:#86efac; font-weight:800;">💰 ${ahorro_est:,.2f} MXN / mes</div>
+    <div style="font-family:'JetBrains Mono',monospace; font-size:0.70rem; color:#ffd166; font-weight:800; text-transform:uppercase; letter-spacing:0.7px;">⭐ Vivienda Simulada en Vivo</div>
+    <div style="font-family:'Outfit',sans-serif; font-size:1.85rem; font-weight:900; color:#fffbeb; margin:4px 0;">{kwh_est:.2f} kWh/día</div>
+    <div style="font-size:1.02rem; color:#4ade80; font-weight:800;">💰 ${ahorro_est:,.2f} MXN / mes</div>
     <div class="sim-bar-bg"><div class="sim-bar-fill" style="width:{potencial_pct}%;"></div></div>
-    <div style="font-size:0.72rem; color:#e2e8f0; margin-bottom:8px;">Potencial solar: <b>{potencial_pct}%</b> del máximo histórico</div>
+    <div style="font-size:0.72rem; color:#cbd5e1; margin-bottom:8px;">Potencial solar: <b>{potencial_pct}%</b> del máximo histórico</div>
     <hr style="margin:8px 0;">
-    <div style="font-size:0.72rem; color:#bae6fd;">Perfil K-Means asignado (Clúster C{sim_cluster}):</div>
+    <div style="font-size:0.72rem; color:#90e0ef;">Perfil K-Means asignado (Clúster C{sim_cluster}):</div>
     <div style="font-size:0.86rem; color:{sim_tag_color}; font-weight:800; margin-top:2px;">● {sim_segmento}</div>
 </div>
 """, contenedor=st.sidebar)
@@ -1388,7 +1346,7 @@ render_html(f"""
             <div class="author-bar">
                 <span>👨‍💻 <b>Yair Gustavo Tapia Vazquez</b></span>
                 <span class="author-id">No. Control: 23680100</span>
-                <span style="color:#bae6fd;">TecNM · Instituto Tecnológico de Cuautla</span>
+                <span style="color:#90e0ef;">TecNM · Instituto Tecnológico de Cuautla</span>
             </div>
         </div>
         <div class="hero-right">
@@ -1464,7 +1422,7 @@ with tab_u1:
         "UNIDAD 1 · FUNDAMENTOS, DISEÑO DE DATOS Y ÉTICA",
         "Reproducibilidad Científica, Privacidad por Diseño y Enmascaramiento RE2",
         "Antes de analizar números, todo proyecto de Ciencia de Datos debe definir qué problema resuelve, garantizar que sus resultados sean reproducibles y asegurar que ningún dato personal identificable (PII) quede expuesto.",
-        color_acento="#16a34a"
+        color_acento="#22c55e"
     )
 
     render_sub_section(
@@ -1475,26 +1433,26 @@ with tab_u1:
     p1, p2, p3 = st.columns(3)
     with p1:
         render_html("""
-        <div class="pipe-card" style="border-top: 4px solid #dc2626;">
-            <div style="font-family:'JetBrains Mono',monospace; font-size:0.70rem; color:#b91c1c; font-weight:800;">CAPA 1 · CRM PRIVADO</div>
-            <div style="font-family:'Outfit',sans-serif; font-size:1.06rem; font-weight:800; color:#0b2240; margin:6px 0;">📥 Ingesta con PII</div>
-            <div style="font-size:0.86rem; color:#334155; line-height:1.52;">Almacena nombre, correo, teléfono y medidor CFE bajo acceso restringido; nunca se expone en el dashboard.</div>
+        <div class="pipe-card" style="border-top: 3.5px solid #ff595e;">
+            <div style="font-family:'JetBrains Mono',monospace; font-size:0.70rem; color:#ff858d; font-weight:800;">CAPA 1 · CRM PRIVADO</div>
+            <div style="font-family:'Outfit',sans-serif; font-size:1.06rem; font-weight:800; color:#fffbeb; margin:6px 0;">📥 Ingesta con PII</div>
+            <div style="font-size:0.85rem; color:#cbd5e1; line-height:1.52;">Almacena nombre, correo, teléfono y medidor CFE bajo acceso restringido; nunca se expone en el dashboard.</div>
         </div>
         """)
     with p2:
         render_html("""
-        <div class="pipe-card" style="border-top: 4px solid #f59e0b;">
-            <div style="font-family:'JetBrains Mono',monospace; font-size:0.70rem; color:#b45309; font-weight:800;">CAPA 2 · FILTRO RE2</div>
-            <div style="font-family:'Outfit',sans-serif; font-size:1.06rem; font-weight:800; color:#0b2240; margin:6px 0;">⚙️ Vista Enmascarada</div>
-            <div style="font-size:0.86rem; color:#334155; line-height:1.52;">Aplica <code>regexp_replace</code> en <code>v_datos_anonimizados</code> ocultando usuario de email, prefijo telefónico y medidor.</div>
+        <div class="pipe-card" style="border-top: 3.5px solid #ffb703;">
+            <div style="font-family:'JetBrains Mono',monospace; font-size:0.70rem; color:#ffd166; font-weight:800;">CAPA 2 · FILTRO RE2</div>
+            <div style="font-family:'Outfit',sans-serif; font-size:1.06rem; font-weight:800; color:#fffbeb; margin:6px 0;">⚙️ Vista Enmascarada</div>
+            <div style="font-size:0.85rem; color:#cbd5e1; line-height:1.52;">Aplica <code>regexp_replace</code> en <code>v_datos_anonimizados</code> ocultando usuario de email, prefijo telefónico y medidor.</div>
         </div>
         """)
     with p3:
         render_html("""
-        <div class="pipe-card" style="border-top: 4px solid #16a34a;">
-            <div style="font-family:'JetBrains Mono',monospace; font-size:0.70rem; color:#15803d; font-weight:800;">CAPA 3 · ANALÍTICA U2–U6</div>
-            <div style="font-family:'Outfit',sans-serif; font-size:1.06rem; font-weight:800; color:#0b2240; margin:6px 0;">✅ Minimización Total</div>
-            <div style="font-size:0.86rem; color:#334155; line-height:1.52;">Solo viajan claves seudonimizadas (<code>SOL-001</code> a <code>SOL-150</code>) y variables energéticas hacia los modelos.</div>
+        <div class="pipe-card" style="border-top: 3.5px solid #22c55e;">
+            <div style="font-family:'JetBrains Mono',monospace; font-size:0.70rem; color:#4ade80; font-weight:800;">CAPA 3 · ANALÍTICA U2–U6</div>
+            <div style="font-family:'Outfit',sans-serif; font-size:1.06rem; font-weight:800; color:#fffbeb; margin:6px 0;">✅ Minimización Total</div>
+            <div style="font-size:0.85rem; color:#cbd5e1; line-height:1.52;">Solo viajan claves seudonimizadas (<code>SOL-001</code> a <code>SOL-150</code>) y variables energéticas hacia los modelos.</div>
         </div>
         """)
 
@@ -1506,7 +1464,7 @@ with tab_u1:
             "<b>PII</b> (Información de Identificación Personal) es cualquier dato que identifica a una persona (nombre, correo, teléfono, medidor). La minimización consiste en <b>excluir esos campos</b> desde el diseño.",
             "Evita filtraciones legales o de seguridad cuando el dashboard se publica en la nube; para calcular regresión o K-Means no se necesita saber quién vive en la casa.",
             "Solo pasan a U2–U6 las claves seudonimizadas <b>SOL-001 a SOL-150</b> y las 5 variables energéticas. El cruce con direcciones queda restringido al CRM privado.",
-            color="#16a34a",
+            color="#22c55e",
             estado="✅ 0% PII Expuesta",
             estado_ok=True
         )
@@ -1517,7 +1475,7 @@ with tab_u1:
             "Una semilla es el punto de arranque matemático del generador de números aleatorios en Python (<code>np.random.seed</code>).",
             "Garantiza que cualquier auditor o docente que ejecute el código obtenga exactamente las mismas 150 viviendas y resultados, pudiendo también probar otros escenarios.",
             f"Actualmente estás viendo la <b>Semilla {semilla_activa}</b>. Puedes cambiar a <code>108</code> o <code>777</code> en la barra lateral para validar que todo el modelo se recalcula en vivo.",
-            color="#0284c7",
+            color="#00b4d8",
             estado=f"🎲 Activa: {semilla_activa}",
             estado_ok=True,
             formula=f"np.random.seed({semilla_activa})  →  150 hogares reproducibles"
@@ -1540,9 +1498,9 @@ with tab_u1:
     ])
     styled_dic = (
         diccionario_df.style
-        .set_properties(subset=['Variable'], **{'background-color': '#fef3c7', 'color': '#92400e', 'font-weight': '800'})
-        .set_properties(subset=['Tipo', 'Unidad donde actúa'], **{'background-color': '#e0f2fe', 'color': '#075985', 'font-weight': '700'})
-        .set_properties(subset=['Para qué sirve'], **{'background-color': '#ffffff', 'color': '#1e293b'})
+        .set_properties(subset=['Variable'], **{'background-color': '#0c223d', 'color': '#ffd166', 'font-weight': '800'})
+        .set_properties(subset=['Tipo', 'Unidad donde actúa'], **{'background-color': '#0b2640', 'color': '#90e0ef', 'font-weight': '700'})
+        .set_properties(subset=['Para qué sirve'], **{'background-color': '#091426', 'color': '#e2e8f0'})
     )
     render_table_header("📚 Esquema de Variables Analíticas", "6 Columnas · 150 Registros")
     st.dataframe(styled_dic, use_container_width=True, hide_index=True)
@@ -1562,7 +1520,7 @@ with tab_u1:
             "Expresión regular con dos grupos de captura: <code>(.{2})</code> guarda los primeros 2 caracteres y <code>(@.*)</code> conserva el dominio.",
             "Oculta la identidad del usuario manteniendo visible el proveedor de correo para soporte o auditoría.",
             "Ejemplo: <code>yair.tapia@solarhome.mx</code> se transforma automáticamente en <code>ya*****@solarhome.mx</code>.",
-            color="#0284c7",
+            color="#00b4d8",
             formula="regexp_replace(email, '^(.{2}).*(@.*)$', '$1*****$2')"
         )
     with re2:
@@ -1572,7 +1530,7 @@ with tab_u1:
             "El patrón <code>.*(.{4})$</code> consume todo el texto inicial y captura únicamente los últimos 4 dígitos del número.",
             "Impide realizar llamadas o localizar una cuenta de CFE, pero permite confirmar la terminación con el titular.",
             "Ejemplo: <code>735-248-9104</code> pasa a <code>***-***-9104</code> y el medidor a <code>CFE-******-573</code>.",
-            color="#ea580c",
+            color="#fb8500",
             formula="regexp_replace(phone, '.*(.{4})$', '***-***-$1')"
         )
 
@@ -1593,15 +1551,15 @@ with tab_u1:
     with out_col:
         render_html(f"""
         <div class="sec-output-box">
-            <div style="font-family:'JetBrains Mono',monospace; font-size:0.74rem; color:#15803d; font-weight:800; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:12px;">
+            <div style="font-family:'JetBrains Mono',monospace; font-size:0.74rem; color:#4ade80; font-weight:800; letter-spacing:0.6px; text-transform:uppercase; margin-bottom:12px;">
                 🛡️ Salida Protegida en Tiempo Real (v_datos_anonimizados → Capa Analítica)
             </div>
-            <div class="sec-row"><span style="color:#475569;">clave_seudonima</span><span style="color:#b45309; font-weight:800;">SOL-151 (ID Interno)</span></div>
-            <div class="sec-row"><span style="color:#475569;">titular_protegido</span><span style="color:#15803d; font-weight:800;">{nom_mask}</span></div>
-            <div class="sec-row"><span style="color:#475569;">email_protegido (RE2)</span><span style="color:#0369a1; font-weight:800;">{email_mask}</span></div>
-            <div class="sec-row"><span style="color:#475569;">telefono_protegido (RE2)</span><span style="color:#0b2240; font-weight:800;">{tel_mask}</span></div>
-            <div class="sec-row"><span style="color:#475569;">medidor_protegido (RE2)</span><span style="color:#c2410c; font-weight:800;">{med_mask}</span></div>
-            <div style="font-size:0.82rem; color:#166534; margin-top:10px;">
+            <div class="sec-row"><span style="color:#90e0ef;">clave_seudonima</span><span style="color:#ffd166; font-weight:800;">SOL-151 (ID Interno)</span></div>
+            <div class="sec-row"><span style="color:#90e0ef;">titular_protegido</span><span style="color:#4ade80; font-weight:800;">{nom_mask}</span></div>
+            <div class="sec-row"><span style="color:#90e0ef;">email_protegido (RE2)</span><span style="color:#4cc9f0; font-weight:800;">{email_mask}</span></div>
+            <div class="sec-row"><span style="color:#90e0ef;">telefono_protegido (RE2)</span><span style="color:#fffbeb; font-weight:800;">{tel_mask}</span></div>
+            <div class="sec-row"><span style="color:#90e0ef;">medidor_protegido (RE2)</span><span style="color:#ffb703; font-weight:800;">{med_mask}</span></div>
+            <div style="font-size:0.80rem; color:#86efac; margin-top:10px;">
                 ✅ <b>Resultado:</b> Los datos personales quedan filtrados en la capa de ingesta; nunca llegan a los modelos estadísticos.
             </div>
         </div>
@@ -1619,9 +1577,9 @@ with tab_u1:
         render_table_header("🚨 ANTES: Capa Cruda CRM (PII Expuesta)", "Acceso restringido")
         styled_raw_u1 = (
             df_pii_crudo.head(12).style
-            .set_properties(subset=['id_vivienda'], **{'background-color': '#eff6ff', 'color': '#0b2240', 'font-weight': '800'})
-            .set_properties(subset=['titular_crm', 'email_real', 'telefono_real', 'medidor_cfe'], **{'background-color': '#fee2e2', 'color': '#991b1b', 'font-weight': '700'})
-            .set_properties(subset=['ciudad'], **{'background-color': '#ffffff', 'color': '#334155'})
+            .set_properties(subset=['id_vivienda'], **{'background-color': '#0c223d', 'color': '#90e0ef', 'font-weight': '800'})
+            .set_properties(subset=['titular_crm', 'email_real', 'telefono_real', 'medidor_cfe'], **{'background-color': '#42141a', 'color': '#ff858d', 'font-weight': '700'})
+            .set_properties(subset=['ciudad'], **{'background-color': '#091426', 'color': '#cbd5e1'})
         )
         st.dataframe(styled_raw_u1, use_container_width=True, hide_index=True, height=320)
 
@@ -1629,9 +1587,9 @@ with tab_u1:
         render_table_header("🛡️ DESPUÉS: Vista v_datos_anonimizados (RE2)", "150 registros protegidos")
         styled_sec_u1 = (
             df_pii_protegido.head(12).style
-            .set_properties(subset=['id_vivienda'], **{'background-color': '#eff6ff', 'color': '#0b2240', 'font-weight': '800'})
-            .set_properties(subset=['titular_protegido', 'email_protegido', 'telefono_protegido', 'medidor_protegido'], **{'background-color': '#dcfce7', 'color': '#14532d', 'font-weight': '800'})
-            .set_properties(subset=['ciudad'], **{'background-color': '#ffffff', 'color': '#334155'})
+            .set_properties(subset=['id_vivienda'], **{'background-color': '#0c223d', 'color': '#90e0ef', 'font-weight': '800'})
+            .set_properties(subset=['titular_protegido', 'email_protegido', 'telefono_protegido', 'medidor_protegido'], **{'background-color': '#0a3622', 'color': '#4ade80', 'font-weight': '800'})
+            .set_properties(subset=['ciudad'], **{'background-color': '#091426', 'color': '#cbd5e1'})
         )
         st.dataframe(styled_sec_u1, use_container_width=True, hide_index=True, height=320)
 
@@ -1657,7 +1615,7 @@ with tab_u2:
         "UNIDAD 2 · ESTADÍSTICA DESCRIPTIVA Y ANÁLISIS EXPLORATORIO (EDA)",
         "Caracterización Base, Dispersión Robusta y Auditoría de Sensores (Tukey)",
         "Antes de limpiar o modelar, debemos radiografiar los datos crudos: descubrir dónde se concentra la generación normal, qué tan dispersos están los hogares y qué lecturas son errores físicos de sensores.",
-        color_acento="#f59e0b"
+        color_acento="#ffb703"
     )
 
     d1, d2, d3, d4 = st.columns(4)
@@ -1683,7 +1641,7 @@ with tab_u2:
             "La <b>Media</b> suma todo y divide entre el total; la <b>Mediana</b> es el valor exacto del medio al ordenar los datos de menor a mayor.",
             "Comparar ambas revela si existen errores extremos. Si los datos tienen picos irreales, la media se desvía mientras la mediana resiste sin alterarse.",
             f"En crudo la media es <b>{df_crudo['kwh_generados_dia'].mean():.2f} kWh</b> (arrastrada por los picos de 85 y 92.5), mientras la mediana ya señala el centro real: <b>{df_crudo['kwh_generados_dia'].median():.2f} kWh</b>.",
-            color="#f59e0b"
+            color="#ffb703"
         )
     with u2_g2:
         render_guide_card(
@@ -1692,7 +1650,7 @@ with tab_u2:
             "Mide qué tanto se alejan en promedio las lecturas individuales respecto a la media.",
             "Cuantifica la estabilidad del sistema. Un valor exageradamente alto advierte de fallos severos de medición o alta inestabilidad entre viviendas.",
             f"Con los datos crudos la desviación se dispara a <b>±{df_crudo['kwh_generados_dia'].std():.2f} kWh</b>; tras limpiar en U3 bajará a <b>±{df_limpio['kwh_generados_dia'].std():.2f} kWh</b>.",
-            color="#0284c7"
+            color="#00b4d8"
         )
 
     u2_g3, u2_g4 = st.columns(2)
@@ -1703,7 +1661,7 @@ with tab_u2:
             "<b>Q1</b> (percentil 25) y <b>Q3</b> (percentil 75) encierran el <b>50 % central</b> y más estable de los hogares. El IQR es simplemente su resta.",
             "Permite medir la variabilidad normal de los paneles ignorando matemáticamente el 25 % inferior y el 25 % superior donde suelen esconderse los errores.",
             f"El 50 % central de tus viviendas opera entre <b>{tukey_info['Q1']}</b> y <b>{tukey_info['Q3']} kWh/día</b>, dando un <b>IQR = {tukey_info['IQR']} kWh</b>.",
-            color="#16a34a",
+            color="#22c55e",
             formula=f"IQR = Q3 ({tukey_info['Q3']}) - Q1 ({tukey_info['Q1']}) = {tukey_info['IQR']} kWh"
         )
     with u2_g4:
@@ -1713,7 +1671,7 @@ with tab_u2:
             "Fórmula estadística que calcula un 'piso' y un 'techo' de operación normal a partir de los cuartiles.",
             "Automatiza la detección objetiva de <b>outliers</b> (inversores rotos o picos imposibles) sin depender de opiniones subjetivas.",
             f"Toda lectura fuera de <b>[{tukey_info['lim_inf']}, {tukey_info['lim_sup']}] kWh</b> dispara alerta. Así se aislaron los <b>{tukey_info['n_outliers']} casos atípicos</b> ({tukey_info['valores_outliers_txt']} kWh).",
-            color="#dc2626",
+            color="#ff595e",
             estado=f"🚨 {tukey_info['n_outliers']} Outliers",
             estado_ok=False,
             formula=f"Límites = [Q1 - 1.5·IQR , Q3 + 1.5·IQR] = [{tukey_info['lim_inf']} , {tukey_info['lim_sup']}]"
@@ -1731,25 +1689,25 @@ with tab_u2:
         fig1, ax1 = plt.subplots(figsize=(6, 4.1))
         sns.boxplot(
             y=df_crudo['kwh_generados_dia'],
-            color='#f87171',
+            color='#ff595e',
             width=0.38,
-            boxprops=dict(edgecolor='#b91c1c', linewidth=1.7),
-            medianprops=dict(color='#0b2240', linewidth=2.5),
-            whiskerprops=dict(color='#b91c1c', linewidth=1.5),
-            capprops=dict(color='#b91c1c', linewidth=1.5),
-            flierprops=dict(marker='D', markerfacecolor='#f59e0b', markeredgecolor='#991b1b', markersize=8.5),
+            boxprops=dict(edgecolor='#ff858d', linewidth=1.7),
+            medianprops=dict(color='#ffd166', linewidth=2.4),
+            whiskerprops=dict(color='#ff858d', linewidth=1.5),
+            capprops=dict(color='#ff858d', linewidth=1.5),
+            flierprops=dict(marker='D', markerfacecolor='#ffb703', markeredgecolor='#ff595e', markersize=8.5),
             ax=ax1
         )
-        ax1.axhline(tukey_info['lim_sup'], color='#ea580c', linestyle='--', linewidth=1.6, label=f"Techo Tukey ({tukey_info['lim_sup']})")
-        ax1.axhline(tukey_info['lim_inf'], color='#0284c7', linestyle='--', linewidth=1.6, label=f"Piso Tukey ({tukey_info['lim_inf']})")
-        estilizar_grafica(fig1, ax1, "Auditoría Cruda: Outliers en Diamante (Tukey)", "", "kWh por día", "#991b1b")
-        ax1.legend(facecolor='#ffffff', edgecolor='#cbd5e1', labelcolor='#0f172a', fontsize=8.5)
+        ax1.axhline(tukey_info['lim_sup'], color='#ffb703', linestyle='--', linewidth=1.5, label=f"Techo Tukey ({tukey_info['lim_sup']})")
+        ax1.axhline(tukey_info['lim_inf'], color='#4cc9f0', linestyle='--', linewidth=1.5, label=f"Piso Tukey ({tukey_info['lim_inf']})")
+        estilizar_grafica(fig1, ax1, "Auditoría Cruda: Outliers en Diamante (Tukey)", "", "kWh por día", "#ff858d")
+        ax1.legend(facecolor='#0d1d36', edgecolor='#2b4870', labelcolor='#fffbeb', fontsize=8.5)
         plt.tight_layout()
         st.pyplot(fig1)
         plt.close(fig1)
         render_html("""
         <div class="chart-note">
-            <b>📖 Cómo leer esta gráfica:</b> La caja roja es el 50 % central de los hogares, la línea oscura es la mediana y los
+            <b>📖 Cómo leer esta gráfica:</b> La caja roja es el 50 % central de los hogares, la línea amarilla es la mediana y los
             <b>diamantes dorados</b> fuera de las líneas punteadas son las lecturas atípicas que aplastan la escala vertical.
         </div>
         """)
@@ -1764,25 +1722,25 @@ with tab_u2:
             y='kwh_generados_dia',
             order=temp_presentes,
             hue='temporada',
-            palette={'Seca': '#f59e0b', 'Lluvias': '#0284c7'},
+            palette={'Seca': '#fb8500', 'Lluvias': '#00b4d8'},
             legend=False,
             width=0.44,
-            medianprops=dict(color='#0b2240', linewidth=2.5),
-            whiskerprops=dict(color='#334155', linewidth=1.5),
-            capprops=dict(color='#334155', linewidth=1.5),
+            medianprops=dict(color='#fffbeb', linewidth=2.4),
+            whiskerprops=dict(color='#cbd5e1', linewidth=1.5),
+            capprops=dict(color='#cbd5e1', linewidth=1.5),
             ax=ax2
         )
         for idx_t, t_nom in enumerate(temp_presentes):
             med_t = df_filtrado[df_filtrado['temporada'] == t_nom]['kwh_generados_dia'].median()
-            ax2.text(idx_t, med_t + 0.55, f"Med: {med_t:.1f}", ha='center', color='#0b2240', fontsize=8.6, fontweight='bold',
-                     bbox=dict(boxstyle='round,pad=0.22', facecolor='#ffffff', edgecolor='#94a3b8', alpha=0.95))
-        estilizar_grafica(fig2, ax2, "Contraste Estacional: Temporada Seca vs. Lluvias", "Temporada", "kWh por día", "#0b2240")
+            ax2.text(idx_t, med_t + 0.55, f"Med: {med_t:.1f}", ha='center', color='#fffbeb', fontsize=8.5, fontweight='bold',
+                     bbox=dict(boxstyle='round,pad=0.2', facecolor='#060e1c', edgecolor='#2b4870', alpha=0.88))
+        estilizar_grafica(fig2, ax2, "Contraste Estacional: Temporada Seca vs. Lluvias", "Temporada", "kWh por día", "#90e0ef")
         plt.tight_layout()
         st.pyplot(fig2)
         plt.close(fig2)
         render_html("""
         <div class="chart-note">
-            <b>📖 Cómo leer esta gráfica:</b> La caja dorada (<b>Seca</b>) está claramente más arriba que la azul (<b>Lluvias</b>),
+            <b>📖 Cómo leer esta gráfica:</b> La caja naranja (<b>Seca</b>) está claramente más arriba que la azul (<b>Lluvias</b>),
             confirmando el impacto directo de contar con mayor radiación solar diaria en época de estiaje.
         </div>
         """)
@@ -1822,7 +1780,7 @@ with tab_u3:
         "UNIDAD 3 · PREPARACIÓN, LIMPIEZA Y NORMALIZACIÓN DE DATOS",
         "Data Wrangling Sin Perder Hogares: Imputación, Capping y Z-Score",
         "Bajo el principio 'Garbage In, Garbage Out', aquí saneamos las anomalías detectadas en U2 sin eliminar ninguna de las 150 viviendas y homologamos las escalas numéricas para que los algoritmos posteriores sean precisos.",
-        color_acento="#0284c7"
+        color_acento="#00b4d8"
     )
 
     render_sub_section(
@@ -1838,7 +1796,7 @@ with tab_u3:
             "Sustituye las celdas vacías (<code>NaN</code>) por la mediana estadística de cada columna en lugar de borrar la fila completa.",
             "Evita perder tamaño de muestra y, al usar la mediana en vez de la media, el relleno no se contamina con los picos extremos.",
             f"Los {tukey_info['nulos_kwh'] + tukey_info['nulos_sol']} nulos se rellenaron con <b>{tukey_info['mediana_kwh']} kWh</b> y <b>{tukey_info['mediana_sol']} hrs</b>. Vacíos finales: <b>0</b>.",
-            color="#16a34a",
+            color="#22c55e",
             estado="✅ 0 Vacíos",
             estado_ok=True,
             formula=f"NaN → {tukey_info['mediana_kwh']} kWh | {tukey_info['mediana_sol']} hrs"
@@ -1850,7 +1808,7 @@ with tab_u3:
             "Recorta los valores que rebasan las fronteras de Tukey y los ajusta exactamente al límite permitido (piso o techo).",
             "Neutraliza los errores de sensor sin eliminar la vivienda ni destruir sus demás columnas válidas (temporada, horas de sol).",
             f"Los {tukey_info['n_outliers']} valores extremos ({tukey_info['valores_outliers_txt']}) se contuvieron dentro de <b>[{tukey_info['lim_inf']}, {tukey_info['lim_sup']}] kWh</b>, conservando las <b>150 viviendas</b>.",
-            color="#ea580c",
+            color="#fb8500",
             estado="✅ 150/150 Casas",
             estado_ok=True,
             formula="clip(Q1 - 1.5·IQR , Q3 + 1.5·IQR)"
@@ -1862,7 +1820,7 @@ with tab_u3:
             "Transforma cada variable para centrarla en <b>media 0</b> y <b>desviación estándar 1</b>. Un Z = +1 significa 1 desviación sobre el promedio.",
             "Indispensable antes de K-Means (U5): impide que los kWh o los pesos dominen el cálculo de distancias sobre las horas de sol.",
             "Horas de sol, kWh y ahorro quedan en la misma escala adimensional (<b>μ = 0.00, σ = 1.00</b>) lista para clustering.",
-            color="#0284c7",
+            color="#00b4d8",
             estado="✅ μ=0 · σ=1",
             estado_ok=True,
             formula="Z = (X - μ) / σ"
@@ -1905,9 +1863,9 @@ with tab_u3:
     styled_comp = (
         comp_df.style
         .format({'Antes (Crudo)': '{:.2f}', 'Después (Limpio)': '{:.2f}'})
-        .set_properties(subset=['Métrica'], **{'background-color': '#eff6ff', 'color': '#0b2240', 'font-weight': '800'})
-        .set_properties(subset=['Antes (Crudo)'], **{'background-color': '#fee2e2', 'color': '#991b1b', 'font-weight': '800'})
-        .set_properties(subset=['Después (Limpio)'], **{'background-color': '#dcfce7', 'color': '#14532d', 'font-weight': '800'})
+        .set_properties(subset=['Métrica'], **{'background-color': '#0c223d', 'color': '#e2e8f0', 'font-weight': '800'})
+        .set_properties(subset=['Antes (Crudo)'], **{'background-color': '#42141a', 'color': '#ff858d', 'font-weight': '800'})
+        .set_properties(subset=['Después (Limpio)'], **{'background-color': '#0a3622', 'color': '#4ade80', 'font-weight': '800'})
     )
 
     c_tab, c_hist = st.columns([1.05, 1.4])
@@ -1923,27 +1881,27 @@ with tab_u3:
 
     with c_hist:
         fig_h, ax_h = plt.subplots(figsize=(7, 3.9))
-        sns.histplot(df_filtrado['kwh_generados_dia'], bins=16, kde=True, color='#f59e0b', edgecolor='#ffffff', alpha=0.92, ax=ax_h)
+        sns.histplot(df_filtrado['kwh_generados_dia'], bins=16, kde=True, color='#ffb703', edgecolor='#060e1c', alpha=0.90, ax=ax_h)
         cmap_solar = plt.cm.YlOrRd
         barras = [p for p in ax_h.patches]
         for idx, barra in enumerate(barras):
-            frac = 0.25 + 0.50 * (idx / max(len(barras) - 1, 1))
+            frac = 0.22 + 0.52 * (idx / max(len(barras) - 1, 1))
             barra.set_facecolor(cmap_solar(frac))
         if ax_h.lines:
-            ax_h.lines[0].set_color('#0b2240')
+            ax_h.lines[0].set_color('#4cc9f0')
             ax_h.lines[0].set_linewidth(2.7)
         m_f = df_filtrado['kwh_generados_dia'].mean()
         med_f = df_filtrado['kwh_generados_dia'].median()
-        ax_h.axvline(m_f, color='#dc2626', linestyle='--', linewidth=2.3, label=f'Media ({m_f:.1f})')
-        ax_h.axvline(med_f, color='#16a34a', linestyle='-', linewidth=2.3, label=f'Mediana ({med_f:.1f})')
-        estilizar_grafica(fig_h, ax_h, "Histograma y Curva KDE de Generación Limpia", "kWh por día", "Frecuencia", "#0b2240")
-        ax_h.legend(facecolor='#ffffff', edgecolor='#cbd5e1', labelcolor='#0f172a')
+        ax_h.axvline(m_f, color='#ff595e', linestyle='--', linewidth=2.3, label=f'Media ({m_f:.1f})')
+        ax_h.axvline(med_f, color='#22c55e', linestyle='-', linewidth=2.3, label=f'Mediana ({med_f:.1f})')
+        estilizar_grafica(fig_h, ax_h, "Histograma y Curva KDE de Generación Limpia", "kWh por día", "Frecuencia", "#ffd166")
+        ax_h.legend(facecolor='#0d1d36', edgecolor='#2b4870', labelcolor='#fffbeb')
         plt.tight_layout()
         st.pyplot(fig_h)
         plt.close(fig_h)
         render_html("""
         <div class="chart-note">
-            <b>📖 Cómo leer esta gráfica:</b> Cada barra cuenta cuántas casas generan en ese rango; la línea azul marino (<b>KDE</b>)
+            <b>📖 Cómo leer esta gráfica:</b> Cada barra cuenta cuántas casas generan en ese rango; la línea azul (<b>KDE</b>)
             dibuja una campana simétrica y las líneas de Media y Mediana coinciden casi en el mismo punto.
         </div>
         """)
@@ -1981,9 +1939,9 @@ with tab_u3:
     styled_z_u3 = (
         z_full_df.style
         .format({'Media Original': '{:,.2f}', 'Desv. Original': '{:,.2f}', 'Media Z-Score': '{:.2f}', 'Desv. Z-Score': '{:.2f}'})
-        .set_properties(subset=['Variable'], **{'background-color': '#fef3c7', 'color': '#92400e', 'font-weight': '800'})
-        .set_properties(subset=['Media Original', 'Desv. Original'], **{'background-color': '#e0f2fe', 'color': '#075985', 'font-weight': '700'})
-        .set_properties(subset=['Media Z-Score', 'Desv. Z-Score'], **{'background-color': '#dcfce7', 'color': '#14532d', 'font-weight': '800'})
+        .set_properties(subset=['Variable'], **{'background-color': '#0c223d', 'color': '#ffd166', 'font-weight': '800'})
+        .set_properties(subset=['Media Original', 'Desv. Original'], **{'background-color': '#0b2640', 'color': '#90e0ef', 'font-weight': '700'})
+        .set_properties(subset=['Media Z-Score', 'Desv. Z-Score'], **{'background-color': '#0a3622', 'color': '#4ade80', 'font-weight': '800'})
     )
     render_table_header("⚖️ Escalas Originales vs. Variables Estandarizadas (StandardScaler)", "Homologación Métrica")
     st.dataframe(styled_z_u3, use_container_width=True, hide_index=True)
@@ -1996,7 +1954,7 @@ with tab_u4:
         "UNIDAD 4 · ESTADÍSTICA INFERENCIAL Y MODELADO PREDICTIVO",
         "Pruebas de Supuestos, Prueba t de Student y Regresión Lineal Simple (OLS)",
         "Pasamos de describir el pasado a demostrar hipótesis científicas y predecir el futuro. Aquí se explica paso a paso para qué sirve cada prueba (Shapiro-Wilk, Levene, Prueba t, IC 95%, Pearson y R²) y cómo leer sus resultados.",
-        color_acento="#0284c7"
+        color_acento="#00b4d8"
     )
 
     g_si = df_limpio[df_limpio['mantenimiento_reciente'] == 'Si']['kwh_generados_dia']
@@ -2043,7 +2001,7 @@ with tab_u4:
             "La Prueba t es una prueba paramétrica: necesita que los datos no estén severamente sesgados para que su valor p sea matemáticamente válido.",
             f"Obtuvimos <b>p = {p_norm_si:.3f}</b> (Sí) y <b>p = {p_norm_no:.3f}</b> (No). Como buscamos <b>p &gt; 0.05</b> para NO rechazar la normalidad, "
             + ("ambos grupos son normales y aprueban el supuesto." if norm_ok else "algún grupo muestra ligera desviación, pero por Teorema del Límite Central (n=150) la prueba sigue siendo robusta."),
-            color="#16a34a" if norm_ok else "#ea580c",
+            color="#22c55e" if norm_ok else "#fb8500",
             estado=f"{'✅ Cumple' if norm_ok else '⚠️ Revisar'} (p > 0.05)",
             estado_ok=norm_ok,
             formula=f"Shapiro-Wilk → Sí: p = {p_norm_si:.3f}  |  No: p = {p_norm_no:.3f}"
@@ -2057,7 +2015,7 @@ with tab_u4:
             "Define qué versión exacta de la fórmula usar: si <b>p &gt; 0.05</b> se aplica la <b>t de Student clásica</b>; si p ≤ 0.05 se activa automáticamente la corrección de <b>Welch</b>.",
             f"Obtuvimos <b>p = {p_levene:.3f}</b> (F = {stat_lev:.3f}). "
             + ("Al superar ampliamente 0.05, las varianzas son homogéneas y usamos la Prueba t clásica." if lev_ok else "Al ser menor o igual a 0.05, nuestro código aplica automáticamente la Prueba t de Welch."),
-            color="#0284c7",
+            color="#00b4d8",
             estado=f"{'✅ Varianzas Iguales' if lev_ok else '⚙️ Corrección Welch'}",
             estado_ok=lev_ok,
             formula=f"Levene → p = {p_levene:.3f}  →  equal_var = {usa_student_clasica}"
@@ -2079,7 +2037,7 @@ with tab_u4:
             "<b>H₀ (Hipótesis Nula):</b> Limpiar no sirve (μ_Sí = μ_No). <b>H₁ (Alternativa):</b> Sí hay diferencia real. El <b>estadístico t</b> mide cuántas veces la diferencia supera al ruido muestral, y el <b>valor p</b> es la probabilidad de ver ese resultado por pura suerte.",
             "A diferencia de Shapiro/Levene, aquí <b>buscamos p &lt; 0.05</b> para descartar la casualidad y demostrar que invertir en mantenimiento es rentable.",
             f"Con <b>t = {t_stat:.2f}</b> y <b>p = {formatear_p(p_val)}</b> (prácticamente 0% de azar), rechazamos H₀ y comprobamos una mejora real de <b>+{dif:.2f} kWh/día</b>.",
-            color="#16a34a",
+            color="#22c55e",
             estado="✅ Significativo (p < 0.05)" if p_ok else "⚠️ No Significativo",
             estado_ok=p_ok,
             formula=f"t = {t_stat:.2f}  |  p = {formatear_p(p_val)}"
@@ -2090,7 +2048,7 @@ with tab_u4:
             "Rango numérico donde, con 95 % de confianza estadística, se encuentra la verdadera ganancia promedio si aplicáramos mantenimiento a toda la población de viviendas.",
             "Da certeza financiera al negocio: si el intervalo completo está por encima de cero, garantiza retorno positivo incluso en el escenario conservador.",
             f"Los paneles limpios generan entre <b>+{ic_inf:.2f} y +{ic_sup:.2f} kWh/día extra</b>. Como no incluye el 0, el beneficio económico está respaldado.",
-            color="#f59e0b",
+            color="#ffb703",
             formula=f"IC 95% = [+{ic_inf:.2f} , +{ic_sup:.2f}] kWh/día"
         )
 
@@ -2103,26 +2061,26 @@ with tab_u4:
             y='kwh_generados_dia',
             order=orden_m,
             hue='mantenimiento_reciente',
-            palette={'Si': '#16a34a', 'No': '#dc2626'},
+            palette={'Si': '#22c55e', 'No': '#ff595e'},
             legend=False,
             width=0.44,
-            medianprops=dict(color='#fef08a', linewidth=2.6),
-            whiskerprops=dict(color='#334155', linewidth=1.5),
-            capprops=dict(color='#334155', linewidth=1.5),
+            medianprops=dict(color='#ffd166', linewidth=2.5),
+            whiskerprops=dict(color='#cbd5e1', linewidth=1.5),
+            capprops=dict(color='#cbd5e1', linewidth=1.5),
             ax=ax3
         )
         for idx_m, m_val in enumerate(orden_m):
             med_m = df_limpio[df_limpio['mantenimiento_reciente'] == m_val]['kwh_generados_dia'].median()
-            ax3.text(idx_m, med_m + 0.55, f"Med: {med_m:.1f}", ha='center', color='#0b2240', fontsize=8.8, fontweight='bold',
-                     bbox=dict(boxstyle='round,pad=0.22', facecolor='#ffffff', edgecolor='#94a3b8', alpha=0.96))
-        estilizar_grafica(fig3, ax3, "Prueba t: Paneles Sin Mantenimiento vs. Con Mantenimiento", "¿Mantenimiento reciente?", "kWh por día", "#0b2240")
+            ax3.text(idx_m, med_m + 0.55, f"Med: {med_m:.1f}", ha='center', color='#ffd166', fontsize=8.8, fontweight='bold',
+                     bbox=dict(boxstyle='round,pad=0.22', facecolor='#060e1c', edgecolor='#2b4870', alpha=0.90))
+        estilizar_grafica(fig3, ax3, "Prueba t: Paneles Sin Mantenimiento vs. Con Mantenimiento", "¿Mantenimiento reciente?", "kWh por día", "#4ade80")
         plt.tight_layout()
         st.pyplot(fig3)
         plt.close(fig3)
         render_html(f"""
         <div class="chart-note">
             <b>📖 Cómo leer esta gráfica:</b> La caja verde (<b>Sí</b>) está visiblemente elevada respecto a la roja (<b>No</b>).
-            La separación entre sus medianas confirma visualmente el resultado de la Prueba t (<b>+{dif:.2f} kWh/día</b>).
+            La separación entre sus medianas amarillas confirma visualmente el resultado de la Prueba t (<b>+{dif:.2f} kWh/día</b>).
         </div>
         """)
 
@@ -2141,7 +2099,7 @@ with tab_u4:
             "<b>Pearson (r)</b> va de -1 a +1 y mide la fuerza y dirección de la relación lineal. <b>R²</b> (r al cuadrado en %) indica qué parte de la energía depende directamente del sol.",
             "Permite saber si las horas de sol son un buen predictor antes de construir cotizaciones comerciales.",
             f"Con <b>r = {reg_global.rvalue:.3f}</b> existe una correlación positiva fuerte. El <b>R² = {reg_global.rvalue**2 * 100:.1f}%</b> indica qué proporción de la variación diaria se explica solo por el sol (el resto por mantenimiento y ruido).",
-            color="#f59e0b",
+            color="#ffb703",
             formula=f"r = {reg_global.rvalue:.3f}  |  R² = {reg_global.rvalue**2 * 100:.1f}%"
         )
         res_ok = p_res_shapiro > 0.05
@@ -2151,7 +2109,7 @@ with tab_u4:
             "La recta de <b>Mínimos Cuadrados (OLS)</b> estima la generación con un punto base (intercepto) más una pendiente por cada hora solar. Los <b>residuos</b> son los errores (real menos predicho).",
             "Validar normalidad en los residuos con <b>Shapiro-Wilk (p &gt; 0.05)</b> asegura que el modelo solo tiene ruido aleatorio y no un sesgo sistemático.",
             f"Cada hora de sol aporta <b>+{reg_global.slope:.2f} kWh/día</b>. Para tu simulación (<b>{horas_sim:.2f} h</b>) predice <b>{kwh_est:.2f} kWh</b>. Shapiro en residuos: <b>p = {p_res_shapiro:.3f}</b>.",
-            color="#0284c7",
+            color="#00b4d8",
             estado="✅ Residuos Normales" if res_ok else "⚠️ Revisar Residuos",
             estado_ok=res_ok,
             formula=f"kWh = {reg_global.intercept:.2f} + {reg_global.slope:.2f} × Horas_Sol"
@@ -2162,28 +2120,28 @@ with tab_u4:
         ax4.scatter(
             df_filtrado['horas_sol_dia'],
             df_filtrado['kwh_generados_dia'],
-            color='#0284c7',
+            color='#4cc9f0',
             s=58,
-            alpha=0.78,
-            edgecolor='#ffffff',
+            alpha=0.82,
+            edgecolor='#060e1c',
             linewidth=0.7,
             label='Viviendas monitoreadas'
         )
         x_line = np.linspace(df_limpio['horas_sol_dia'].min(), df_limpio['horas_sol_dia'].max(), 100)
         y_line = reg_global.intercept + reg_global.slope * x_line
-        ax4.plot(x_line, y_line, color='#fbbf24', linewidth=7, alpha=0.35)
-        ax4.plot(x_line, y_line, color='#ea580c', linewidth=2.6, label='Recta OLS (U4)')
-        ax4.scatter([horas_sim], [kwh_est], color='#fde047', alpha=0.55, s=640, zorder=5)
-        ax4.scatter([horas_sim], [kwh_est], color='#f59e0b', edgecolor='#0b2240', linewidth=1.6, s=280, marker='*', zorder=6,
+        ax4.plot(x_line, y_line, color='#fb8500', linewidth=7, alpha=0.24)
+        ax4.plot(x_line, y_line, color='#ffb703', linewidth=2.6, label='Recta OLS (U4)')
+        ax4.scatter([horas_sim], [kwh_est], color='#ffb703', alpha=0.38, s=640, zorder=5)
+        ax4.scatter([horas_sim], [kwh_est], color='#fffbeb', edgecolor='#fb8500', linewidth=1.8, s=280, marker='*', zorder=6,
                     label=f'⭐ Simulación ({horas_sim:.2f}h → {kwh_est:.1f} kWh)')
-        estilizar_grafica(fig4, ax4, "Regresión Lineal Simple + Proyección en Vivo", "Horas de sol al día", "kWh por día", "#0b2240")
-        ax4.legend(facecolor='#ffffff', edgecolor='#cbd5e1', labelcolor='#0f172a', loc='upper left')
+        estilizar_grafica(fig4, ax4, "Regresión Lineal Simple + Proyección en Vivo", "Horas de sol al día", "kWh por día", "#90e0ef")
+        ax4.legend(facecolor='#0d1d36', edgecolor='#2b4870', labelcolor='#fffbeb', loc='upper left')
         plt.tight_layout()
         st.pyplot(fig4)
         plt.close(fig4)
         render_html("""
         <div class="chart-note">
-            <b>⚠️ Rigor estadístico (Correlación ≠ Causalidad):</b> La recta naranja proyecta la estrella <b>⭐</b> en vivo, pero
+            <b>⚠️ Rigor estadístico (Correlación ≠ Causalidad):</b> La recta dorada proyecta la estrella <b>⭐</b> en vivo, pero
             recordamos que factores no medidos aquí (sombras de árboles, inclinación del techo o temperatura) también influyen en la vida real.
         </div>
         """)
@@ -2196,7 +2154,7 @@ with tab_u5:
         f"UNIDAD 5 · APRENDIZAJE NO SUPERVISADO (K-MEANS · k = {mejor_k})",
         "Segmentación Inteligente de Hogares en 6 Pasos Metodológicos",
         f"En aprendizaje no supervisado los datos llegan sin etiquetas. Aquí explicamos cómo K-Means descubre grupos naturales evaluando k = 2 a 6 mediante el Coeficiente de Silueta (máximo {max(siluetas):.3f} en k = {mejor_k}) y cómo traducimos los clústeres a decisiones comerciales.",
-        color_acento="#f59e0b"
+        color_acento="#ffb703"
     )
 
     render_sub_section(
@@ -2210,15 +2168,15 @@ with tab_u5:
         ax_pre.scatter(
             df_filtrado['horas_sol_dia'],
             df_filtrado['kwh_generados_dia'],
-            color='#64748b',
-            edgecolor='#0b2240',
-            linewidth=0.65,
+            color='#94a3b8',
+            edgecolor='#4cc9f0',
+            linewidth=0.75,
             s=66,
-            alpha=0.80,
+            alpha=0.86,
             label='Viviendas sin clasificar'
         )
-        estilizar_grafica(fig_pre, ax_pre, "Paso 1: Exploración Inicial (Sin Etiquetas ni Clústeres)", "Horas de sol al día", "kWh por día", "#0b2240")
-        ax_pre.legend(facecolor='#ffffff', edgecolor='#cbd5e1', labelcolor='#0f172a', loc='upper left')
+        estilizar_grafica(fig_pre, ax_pre, "Paso 1: Exploración Inicial (Sin Etiquetas ni Clústeres)", "Horas de sol al día", "kWh por día", "#e2e8f0")
+        ax_pre.legend(facecolor='#0d1d36', edgecolor='#2b4870', labelcolor='#fffbeb', loc='upper left')
         plt.tight_layout()
         st.pyplot(fig_pre)
         plt.close(fig_pre)
@@ -2235,7 +2193,7 @@ with tab_u5:
             "K-Means agrupa hogares midiendo qué tan cerca están entre sí en un plano cartesiano mediante <b>distancia Euclidiana</b>.",
             "Si una variable va de 2 a 10 (horas) y otra de 8 a 30 (kWh), la variable más grande sesgaría los grupos. <code>StandardScaler</code> las iguala.",
             "Al transformar ambas a <b>Media = 0.00</b> y <b>Desviación = 1.00</b>, las horas de sol y los kWh pesan exactamente lo mismo al formar los clústeres.",
-            color="#0284c7",
+            color="#00b4d8",
             estado="✅ Escalas Homologadas",
             estado_ok=True
         )
@@ -2249,9 +2207,9 @@ with tab_u5:
         styled_z_u5 = (
             z_u5_df.style
             .format({'Media Orig.': '{:.2f}', 'Desv. Orig.': '{:.2f}', 'Media Z': '{:.2f}', 'Desv. Z': '{:.2f}'})
-            .set_properties(subset=['Variable'], **{'background-color': '#fef3c7', 'color': '#92400e', 'font-weight': '800'})
-            .set_properties(subset=['Media Orig.', 'Desv. Orig.'], **{'background-color': '#e0f2fe', 'color': '#075985', 'font-weight': '700'})
-            .set_properties(subset=['Media Z', 'Desv. Z'], **{'background-color': '#dcfce7', 'color': '#14532d', 'font-weight': '800'})
+            .set_properties(subset=['Variable'], **{'background-color': '#0c223d', 'color': '#ffd166', 'font-weight': '800'})
+            .set_properties(subset=['Media Orig.', 'Desv. Orig.'], **{'background-color': '#0b2640', 'color': '#90e0ef', 'font-weight': '700'})
+            .set_properties(subset=['Media Z', 'Desv. Z'], **{'background-color': '#0a3622', 'color': '#4ade80', 'font-weight': '800'})
         )
         render_table_header("⚖️ Verificación de Variables de Entrada (X_cluster)", "Media 0 · Desv 1")
         st.dataframe(styled_z_u5, use_container_width=True, hide_index=True)
@@ -2266,16 +2224,16 @@ with tab_u5:
     fb_col1, fb_col2 = st.columns([1.15, 1.05])
     with fb_col1:
         fig5, ax5 = plt.subplots(figsize=(6.4, 4.2))
-        ax5.fill_between(rango_k, siluetas, color='#0284c7', alpha=0.14)
-        ax5.plot(rango_k, siluetas, marker='o', color='#0284c7', linewidth=2.6, markersize=9, markerfacecolor='#ffffff', markeredgewidth=2.4)
-        ax5.axvline(mejor_k, color='#ea580c', linestyle='--', linewidth=2.2, label=f'Óptimo: k = {mejor_k} ({max(siluetas):.3f})')
-        ax5.scatter([mejor_k], [max(siluetas)], color='#f59e0b', edgecolor='#0b2240', s=175, zorder=6)
+        ax5.fill_between(rango_k, siluetas, color='#00b4d8', alpha=0.16)
+        ax5.plot(rango_k, siluetas, marker='o', color='#4cc9f0', linewidth=2.6, markersize=9, markerfacecolor='#060e1c', markeredgewidth=2.4)
+        ax5.axvline(mejor_k, color='#ffb703', linestyle='--', linewidth=2.2, label=f'Óptimo: k = {mejor_k} ({max(siluetas):.3f})')
+        ax5.scatter([mejor_k], [max(siluetas)], color='#ffb703', edgecolor='#060e1c', s=175, zorder=6)
         for k_val, s_val in zip(rango_k, siluetas):
             ax5.annotate(f"{s_val:.3f}", (k_val, s_val), textcoords="offset points", xytext=(0, 10),
-                         ha='center', color='#0b2240', fontsize=8.5, fontweight='bold')
+                         ha='center', color='#fffbeb', fontsize=8.5, fontweight='bold')
         ax5.set_ylim(min(siluetas) - 0.06, max(siluetas) + 0.08)
-        estilizar_grafica(fig5, ax5, "Paso 3: Evaluación de k (Coeficiente de Silueta)", "Número de clústeres (k)", "Coeficiente de Silueta", "#0b2240")
-        ax5.legend(facecolor='#ffffff', edgecolor='#cbd5e1', labelcolor='#0f172a')
+        estilizar_grafica(fig5, ax5, "Paso 3: Evaluación de k (Coeficiente de Silueta)", "Número de clústeres (k)", "Coeficiente de Silueta", "#90e0ef")
+        ax5.legend(facecolor='#0d1d36', edgecolor='#2b4870', labelcolor='#fffbeb')
         plt.tight_layout()
         st.pyplot(fig5)
         plt.close(fig5)
@@ -2293,7 +2251,7 @@ with tab_u5:
             "Un <b>centroide</b> es el punto central geométrico de cada clúster: representa al 'hogar promedio típico' de ese segmento.",
             "Permite clasificar cualquier vivienda nueva (como la de tu simulador lateral) asignándola al centroide más cercano.",
             f"Con <b>k = {mejor_k}</b> entrenamos el modelo definitivo y convertimos las coordenadas Z-Score de vuelta a <b>horas de sol y kWh reales</b> para interpretarlas.",
-            color="#f59e0b",
+            color="#ffb703",
             estado=f"🎯 Óptimo: k = {mejor_k}",
             estado_ok=True
         )
@@ -2322,15 +2280,15 @@ with tab_u5:
     )
 
     paleta_dict = {}
-    colores_extra = ['#0284c7', '#ea580c', '#eab308']
+    colores_extra = ['#00b4d8', '#fb8500', '#ffd166']
     idx_extra = 0
     for nombre in nombres_seg:
         if "Alto" in nombre:
-            paleta_dict[nombre] = '#16a34a'
+            paleta_dict[nombre] = '#22c55e'
         elif "Bajo" in nombre:
-            paleta_dict[nombre] = '#dc2626'
+            paleta_dict[nombre] = '#ff595e'
         elif "Moderado" in nombre:
-            paleta_dict[nombre] = '#f59e0b'
+            paleta_dict[nombre] = '#ffb703'
         else:
             paleta_dict[nombre] = colores_extra[idx_extra % len(colores_extra)]
             idx_extra += 1
@@ -2352,32 +2310,32 @@ with tab_u5:
             hue='segmento',
             palette=paleta_dict,
             s=86,
-            alpha=0.85,
-            edgecolor='#ffffff',
+            alpha=0.88,
+            edgecolor='#060e1c',
             linewidth=0.8,
             ax=ax6
         )
-        ax6.scatter(df_centroides['Centroide_Horas_Sol'], df_centroides['Centroide_kWh_Dia'], color='#bae6fd', alpha=0.65, s=620, zorder=5)
-        ax6.scatter(df_centroides['Centroide_Horas_Sol'], df_centroides['Centroide_kWh_Dia'], color='#0b2240', edgecolor='#ffffff',
-                    linewidth=1.8, s=220, marker='X', zorder=6, label='✖ Centroides K-Means')
+        ax6.scatter(df_centroides['Centroide_Horas_Sol'], df_centroides['Centroide_kWh_Dia'], color='#00b4d8', alpha=0.28, s=620, zorder=5)
+        ax6.scatter(df_centroides['Centroide_Horas_Sol'], df_centroides['Centroide_kWh_Dia'], color='#fffbeb', edgecolor='#060e1c',
+                    linewidth=2.0, s=220, marker='X', zorder=6, label='✖ Centroides K-Means')
         for _, c_row in df_centroides.iterrows():
             ax6.annotate(
                 f"C{int(c_row['Cluster_ID'])}",
                 (c_row['Centroide_Horas_Sol'], c_row['Centroide_kWh_Dia']),
-                textcoords="offset points", xytext=(9, 8), color='#0b2240', fontsize=9, fontweight='bold',
-                bbox=dict(boxstyle='round,pad=0.22', facecolor='#ffffff', edgecolor='#0284c7', alpha=0.96), zorder=8
+                textcoords="offset points", xytext=(9, 8), color='#fffbeb', fontsize=9, fontweight='bold',
+                bbox=dict(boxstyle='round,pad=0.22', facecolor='#0d1d36', edgecolor='#4cc9f0', alpha=0.95), zorder=8
             )
-        ax6.scatter([horas_sim], [kwh_est], color='#fde047', alpha=0.55, s=620, zorder=6)
-        ax6.scatter([horas_sim], [kwh_est], color='#f59e0b', edgecolor='#0b2240', linewidth=1.6, s=290, marker='*', zorder=7, label='⭐ Tu Simulación')
+        ax6.scatter([horas_sim], [kwh_est], color='#ffb703', alpha=0.38, s=620, zorder=6)
+        ax6.scatter([horas_sim], [kwh_est], color='#fffbeb', edgecolor='#fb8500', linewidth=1.8, s=290, marker='*', zorder=7, label='⭐ Tu Simulación')
 
-        estilizar_grafica(fig6, ax6, f"Paso 6: Mapa de Segmentos y Centroides (k={mejor_k})", "Horas de sol al día", "kWh por día", "#0b2240")
-        ax6.legend(title="Perfil y Referencias", facecolor='#ffffff', edgecolor='#cbd5e1', labelcolor='#0f172a', title_fontsize=8.5, fontsize=7.8, loc='upper left')
+        estilizar_grafica(fig6, ax6, f"Paso 6: Mapa de Segmentos y Centroides (k={mejor_k})", "Horas de sol al día", "kWh por día", "#ffd166")
+        ax6.legend(title="Perfil y Referencias", facecolor='#0d1d36', edgecolor='#2b4870', labelcolor='#fffbeb', title_fontsize=8.5, fontsize=7.8, loc='upper left')
         plt.tight_layout()
         st.pyplot(fig6)
         plt.close(fig6)
         render_html("""
         <div class="chart-note">
-            <b>📖 Cómo leer esta gráfica:</b> Cada color agrupa viviendas de rendimiento parecido; las <b>cruces azul marino (✖)</b>
+            <b>📖 Cómo leer esta gráfica:</b> Cada color agrupa viviendas de rendimiento parecido; las <b>cruces blancas (✖)</b>
             marcan el centro exacto de cada grupo y la <b>estrella dorada (⭐)</b> clasifica tu vivienda simulada en tiempo real.
         </div>
         """)
@@ -2385,27 +2343,27 @@ with tab_u5:
     with fc_col2:
         for _, row in resumen.iterrows():
             if "Alto" in row['segmento']:
-                bord, col_txt, accion = "#16a34a", "#15803d", "🌟 Decisión: Retención, programa de referidos y venta de baterías."
+                bord, col_txt, accion = "#22c55e", "#4ade80", "🌟 Decisión: Retención, programa de referidos y venta de baterías."
                 desc_neg = "Hogares con excelente aprovechamiento solar y alto ahorro mensual; no requieren visita técnica urgente."
             elif "Moderado" in row['segmento']:
-                bord, col_txt, accion = "#f59e0b", "#b45309", "🛠️ Decisión: Agendar póliza de limpieza semestral preventiva."
+                bord, col_txt, accion = "#ffb703", "#ffd166", "🛠️ Decisión: Agendar póliza de limpieza semestral preventiva."
                 desc_neg = "Hogares en rango intermedio con margen de mejora mediante limpieza programada."
             else:
-                bord, col_txt, accion = "#dc2626", "#b91c1c", "🚨 Decisión: Prioridad urgente de cuadrilla (lavado, poda e inversor)."
+                bord, col_txt, accion = "#ff595e", "#ff858d", "🚨 Decisión: Prioridad urgente de cuadrilla (lavado, poda e inversor)."
                 desc_neg = "Hogares con generación rezagada por suciedad, menor radiación o posible fallo técnico."
             render_html(f"""
             <div class="seg-card" style="border-left: 6px solid {bord};">
                 <div style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; font-weight:800; color:{col_txt}; text-transform:uppercase;">
                     Clúster C{int(row['cluster'])} · {row['segmento']}
                 </div>
-                <div style="font-family:'Outfit',sans-serif; font-size:1.54rem; font-weight:900; color:#0b2240; margin:5px 0;">
+                <div style="font-family:'Outfit',sans-serif; font-size:1.54rem; font-weight:900; color:#fffbeb; margin:5px 0;">
                     {int(row['Viviendas'])} viviendas · {row['kWh_Prom']:.2f} kWh/día
                 </div>
-                <div style="font-size:0.85rem; color:#334155; margin-bottom:8px; line-height:1.5;">{desc_neg}</div>
-                <div style="font-size:0.83rem; color:#0b2240; background:#f8fafc; padding:8px 10px; border-radius:10px; border:1px solid #e2e8f0;">
+                <div style="font-size:0.84rem; color:#cbd5e1; margin-bottom:8px; line-height:1.5;">{desc_neg}</div>
+                <div style="font-size:0.82rem; color:#e2e8f0; background:rgba(5,12,24,0.80); padding:8px 10px; border-radius:10px; border:1px solid rgba(144,224,239,0.16);">
                     ✖ Centroide: <b>{row['Horas_Sol_Prom']:.2f} hrs</b> / <b>{row['kWh_Prom']:.2f} kWh</b> &nbsp;|&nbsp; 💰 <b>${row['Ahorro_Mensual_MXN']:,.2f} MXN/mes</b>
                 </div>
-                <div style="font-size:0.83rem; color:{col_txt}; font-weight:700; margin-top:8px;">{accion}</div>
+                <div style="font-size:0.82rem; color:{col_txt}; font-weight:700; margin-top:8px;">{accion}</div>
             </div>
             """)
 
@@ -2432,7 +2390,7 @@ with tab_u6:
         "UNIDAD 6 · COMUNICACIÓN DE RESULTADOS Y DESPLIEGUE EN PRODUCCIÓN",
         "Storytelling Ejecutivo, Arquitectura Web y Base de Telemetría Descargable",
         "Un análisis solo genera valor cuando se traduce en decisiones concretas y queda accesible para el negocio. Esta unidad integra el despliegue gratuito en la nube, las 3 acciones prioritarias y la auditoría completa de los 150 registros.",
-        color_acento="#16a34a"
+        color_acento="#22c55e"
     )
 
     render_sub_section(
@@ -2448,7 +2406,7 @@ with tab_u6:
             "Entorno interactivo en la nube para escribir y probar código en Python (Pandas, SciPy, Scikit-Learn).",
             "Permite diseñar el dataset, verificar supuestos estadísticos y validar K-Means de forma reproducible.",
             "Aquí se probaron las 6 unidades con semilla fija antes de pasar a la interfaz web.",
-            color="#f59e0b"
+            color="#ffb703"
         )
     with ar2:
         render_guide_card(
@@ -2457,7 +2415,7 @@ with tab_u6:
             "Repositorio público que almacena <code>app.py</code> y las librerías exactas en <code>requirements.txt</code>.",
             "Guarda el historial de cambios y dispara actualizaciones automáticas en la web con cada <i>commit</i>.",
             "Garantiza trazabilidad del código fuente y facilita auditoría técnica por parte del docente.",
-            color="#0284c7"
+            color="#00b4d8"
         )
     with ar3:
         render_guide_card(
@@ -2466,7 +2424,7 @@ with tab_u6:
             "Servidor web gratuito que ejecuta la aplicación en tiempo real y la hace accesible incluso por código QR.",
             "Con <code>@st.cache_data</code> memoriza los cálculos pesados para que filtros y simulador respondan en milisegundos.",
             "Permite explorar las 3 semillas, simular prospectos y descargar los datos limpios en CSV.",
-            color="#16a34a"
+            color="#22c55e"
         )
 
     st.divider()
@@ -2479,25 +2437,25 @@ with tab_u6:
     r1, r2, r3 = st.columns(3)
     with r1:
         render_html("""
-        <div class="rec-card" style="border-top: 4px solid #dc2626;">
-            <span class="rec-badge" style="background:#fee2e2; color:#b91c1c; border:1px solid #fca5a5;">01 · BASADO EN K-MEANS (U5)</span>
-            <h4 style="color: #991b1b;">🚨 Enfocar Cuadrillas en Bajo Rendimiento</h4>
+        <div class="rec-card" style="border-top: 4px solid #ff595e;">
+            <span class="rec-badge" style="background:rgba(255,89,94,0.16); color:#ff858d; border:1px solid rgba(255,89,94,0.45);">01 · BASADO EN K-MEANS (U5)</span>
+            <h4 style="color: #ff858d;">🚨 Enfocar Cuadrillas en Bajo Rendimiento</h4>
             <p>Enviar técnicos de <b>lavado, poda de sombras y revisión de inversores</b> únicamente al segmento de bajo rendimiento, reduciendo costos de traslado y horas hombre en casas que ya operan bien.</p>
         </div>
         """)
     with r2:
         render_html("""
-        <div class="rec-card" style="border-top: 4px solid #f59e0b;">
-            <span class="rec-badge" style="background:#fef3c7; color:#b45309; border:1px solid #fcd34d;">02 · BASADO EN PRUEBA t (U4)</span>
-            <h4 style="color: #92400e;">🛠️ Campaña Pre-Temporada Seca</h4>
+        <div class="rec-card" style="border-top: 4px solid #ffb703;">
+            <span class="rec-badge" style="background:rgba(255,183,3,0.16); color:#ffd166; border:1px solid rgba(255,183,3,0.45);">02 · BASADO EN PRUEBA t (U4)</span>
+            <h4 style="color: #ffd166;">🛠️ Campaña Pre-Temporada Seca</h4>
             <p>Usar la ganancia comprobada (<b>p &lt; 0.05</b> e IC 95 % positivo) como argumento comercial para vender pólizas de limpieza justo antes de la <b>temporada Seca</b> y proteger más de $3.5M MXN anuales.</p>
         </div>
         """)
     with r3:
         render_html("""
-        <div class="rec-card" style="border-top: 4px solid #16a34a;">
-            <span class="rec-badge" style="background:#dcfce7; color:#15803d; border:1px solid #86efac;">03 · BASADO EN TUKEY Y U5</span>
-            <h4 style="color: #14532d;">🔋 Retención y Alertas Automáticas</h4>
+        <div class="rec-card" style="border-top: 4px solid #22c55e;">
+            <span class="rec-badge" style="background:rgba(34,197,94,0.16); color:#4ade80; border:1px solid rgba(34,197,94,0.45);">03 · BASADO EN TUKEY Y U5</span>
+            <h4 style="color: #4ade80;">🔋 Retención y Alertas Automáticas</h4>
             <p>Ofrecer <b>referidos y baterías de respaldo</b> al segmento de Alto Rendimiento, mientras la regla de <b>Tukey (IQR)</b> vigila los sensores 24/7 para detectar inversores averiados antes del reclamo.</p>
         </div>
         """)
@@ -2512,11 +2470,11 @@ with tab_u6:
 
     render_html("""
     <div class="legend-strip">
-        <span class="legend-chip" style="background:#fef08a; color:#78350f; border-color:#f59e0b;">⭐ Fila Dorada: Simulación en Vivo</span>
-        <span class="legend-chip" style="background:#fef3c7; color:#b45309; border-color:#fbbf24;">☀️ Seca</span>
-        <span class="legend-chip" style="background:#e0f2fe; color:#0369a1; border-color:#7dd3fc;">🌧️ Lluvias</span>
-        <span class="legend-chip" style="background:#dcfce7; color:#15803d; border-color:#86efac;">✅ Mant. Sí / Alto Rendimiento</span>
-        <span class="legend-chip" style="background:#fee2e2; color:#b91c1c; border-color:#fca5a5;">🚨 Mant. No / Prioridad</span>
+        <span class="legend-chip" style="background:#422a04; color:#ffd166; border-color:#ffb703;">⭐ Fila Dorada: Simulación en Vivo</span>
+        <span class="legend-chip" style="background:#452507; color:#ffd166; border-color:#fb8500;">☀️ Seca</span>
+        <span class="legend-chip" style="background:#092c44; color:#90e0ef; border-color:#00b4d8;">🌧️ Lluvias</span>
+        <span class="legend-chip" style="background:#0a3622; color:#4ade80; border-color:#22c55e;">✅ Mant. Sí / Alto Rendimiento</span>
+        <span class="legend-chip" style="background:#42141a; color:#ff858d; border-color:#ff595e;">🚨 Mant. No / Prioridad</span>
     </div>
     """)
 
@@ -2576,7 +2534,7 @@ with tab_u6:
 # ==========================================================
 render_html(f"""
 <div class="footer-bar">
-    <div>☀️ <b style="color:#fde047;">Solar Analytics</b> · Proyecto Integrador INC-2505 (Semilla {semilla_activa})</div>
-    <div>Elaborado por <b style="color:#bae6fd;">Yair Gustavo Tapia Vazquez (23680100)</b> · TecNM Cuautla</div>
+    <div>☀️ <b style="color:#ffd166;">Solar Analytics</b> · Proyecto Integrador INC-2505 (Semilla {semilla_activa})</div>
+    <div>Elaborado por <b style="color:#90e0ef;">Yair Gustavo Tapia Vazquez (23680100)</b> · TecNM Cuautla</div>
 </div>
 """)
